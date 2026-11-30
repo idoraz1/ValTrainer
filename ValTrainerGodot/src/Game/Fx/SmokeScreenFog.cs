@@ -33,7 +33,7 @@ public partial class SmokeScreenFog : CanvasLayer
         var eye = g.View.Eye;
         foreach (var s in g.Smokes)
         {
-            float d = s.Depth(eye, now);
+            float d = s.Depth(eye, now) * s.ScreenFog;
             if (d > best) { best = d; tint = Tints.TryGetValue(s, out var c) ? c : tint; }
         }
         // ease toward the target so crossing the edge doesn't pop

@@ -8,6 +8,9 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+### Added
+- Viper's Pit, a new Viper drill (suggested on Discord): hold the spike inside Viper's ultimate while defenders retake. A huge toxic cloud covers the site, and everyone in it sees only about 8 m, so they can't see you from outside and every fight is close and sudden: wait in the gas and let them walk into your crosshair. Defenders in the cloud lose health over time (down to 100). One more defender pushes than in Post-Plant. Stay out of the cloud for 8 s and it collapses. It plays like Post-Plant on the real map sites, and the results add your kills inside the Pit, the rounds you kept it up and your average kill distance. Find it on Viper's page in Agents (her X ability). The cloud's size, how far you see in it and the toxin are our own approximations, not measured from the game.
+
 ## [1.24.0] - 2026-11-27
 
 ### Changed

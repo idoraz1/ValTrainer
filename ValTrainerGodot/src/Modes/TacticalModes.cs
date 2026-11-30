@@ -21,15 +21,54 @@ namespace ValTrainer.Modes;
 /// round is decided by whether a defender can still reach and finish the defuse before detonation). Graded on rounds won,
 /// how you won, how fast you kill a defuser after the defuse sound, deaths, and whether you held your spot instead of
 /// peeking before the defuse.</para>
+/// <para><c>postplant:viper</c> is Viper's Pit (suggested on Discord): you hold the spike inside a huge toxic cloud. Everyone
+/// in it is nearsighted (a sight line may cross <see cref="PitSight"/> m of gas, so fights happen up close and people outside
+/// can't see in), defenders in the gas lose health down to <see cref="PitDecayFloor"/>, one extra defender pushes, and the
+/// cloud collapses if you stay out of it for <see cref="PitOutside"/> s. Extra grades: kills in the Pit, rounds you kept it
+/// up, the average kill distance. The Pit's numbers are the trainer's own approximations, not measured.</para>
 /// </summary>
 public sealed class PostPlantMode : TacticalMode
 {
-    public override string Key => "postplant";
+    /// <summary>Agents with a post-plant drill of their own (the Agents screen lists one entry per item).</summary>
+    public static readonly string[] Agents = { "viper" };
+    public readonly string Agent;
+    bool Pit => Agent == "viper";
+
+    public PostPlantMode(string agent = "")
+    {
+        var a = string.IsNullOrWhiteSpace(agent) ? "" : agent.Trim().ToLowerInvariant();
+        Agent = Agents.Contains(a) ? a : "";
+    }
+
+    public override string Key => Agent.Length == 0 ? "postplant" : "postplant:" + Agent;
     public override IReadOnlyCollection<WeaponKind>? WeaponChoice => WeaponSets.Any;
-    public override string Name => L.N("Post-Plant");
-    public override string Description => L.N("The spike is down: hold your post-plant angle while defenders retake. Play the defuse, not the peek.");
-    public override string Category => L.N("Map");
-    public override string? Subtitle => L.F($"{MapSpot.Map} — Post-Plant");
+    public override string Name => Pit ? L.N("Viper's Pit") : L.N("Post-Plant");
+    public override string Description => Pit
+        ? L.N("Hold the spike inside Viper's Pit while defenders push in. In the gas everyone sees only a few metres, so fights are close and sudden. Stay in the cloud or it collapses.")
+        : L.N("The spike is down: hold your post-plant angle while defenders retake. Play the defuse, not the peek.");
+    public override string Category => Pit ? L.N("Agents") : L.N("Map");
+    public override string? Subtitle => Pit ? L.F($"Viper  —  {MapSpot.Map} · Viper's Pit") : L.F($"{MapSpot.Map} — Post-Plant");
+
+    // ---- Viper's Pit (trainer approximations) ----
+    /// <summary>Cloud radius (m): it covers the site around the spike.</summary>
+    public const float PitRadius = 14f;
+    /// <summary>Metres of gas a sight line may cross: two people inside see each other within about this distance.</summary>
+    public const float PitSight = 8f;
+    /// <summary>Seconds you may stay outside the cloud before it collapses.</summary>
+    public const float PitOutside = 8f;
+    /// <summary>Toxin: health per second a defender loses inside the gas, and the floor it stops at.</summary>
+    public const float PitDecayRate = 10f;
+    public const int PitDecayFloor = 100;
+    static readonly SmokeLook PitLook = new(Color.Color8(120, 196, 92), Color.Color8(22, 64, 22), Color.Color8(196, 255, 110), Color.Color8(170, 255, 90),
+        Density: 0.32f, Edge: 2.2f, Swirl: 0.03f);
+    SmokeVolume? pit;
+    SmokeFx? pitFx;
+    SmokeScreenFog? pitFog;
+    float outsideSince = -1f;
+    readonly Dictionary<TacBot, float> decayDebt = new();
+    // Pit stats
+    int pitKills, pitKept, pitCollapsed;
+    readonly List<float> killDist = new();
     protected override string Side => L.N("ATK");
     protected override string OtherSide => L.N("DEF");
 
@@ -48,7 +87,76 @@ public sealed class PostPlantMode : TacticalMode
     readonly List<float> defuserKillMs = new();
     readonly int[] roundsPerKind = new int[3], wonPerKind = new int[3];
 
-    int DefenderCount() => Tier switch { 0 or 1 => 2, 2 => Rng.NextDouble() < 0.5 ? 3 : 2, 3 => 3, _ => Rng.NextDouble() < 0.5 ? 4 : 3 };
+    int DefenderCount() => Tier switch { 0 or 1 => 2, 2 => Rng.NextDouble() < 0.5 ? 3 : 2, 3 => 3, _ => Rng.NextDouble() < 0.5 ? 4 : 3 } + (Pit ? 1 : 0);
+
+    protected override void Setup()
+    {
+        if (Pit)
+        {
+            SmokeAssets.ReadLighting((Node)G);
+            pitFog = SmokeScreenFog.Create(G);
+            G.World.AddChild(pitFog);
+        }
+        base.Setup();
+    }
+
+    /// <summary>A fresh Pit over the spike for the new round (the cloud is already up when the round starts).</summary>
+    void RaisePit()
+    {
+        G.ClearSmokes();
+        if (pitFx != null && GodotObject.IsInstanceValid(pitFx)) pitFx.QueueFree();
+        pitFx = null; pit = null;
+        decayDebt.Clear();
+        outsideSince = -1f;
+        if (!Pit) return;
+        pit = SmokeVolume.Sphere(Spike + new Vector3(0, 0.5f, 0), PitRadius, Now - 2f, float.PositiveInfinity, 1f, 1.5f, "Viper · Viper's Pit");
+        pit.SeeThroughM = PitSight;
+        pit.ScreenFog = 0.45f;
+        G.AddSmoke(pit);
+        pitFx = SmokeFx.Sphere(G, pit, PitLook, 1);
+        G.World.AddChild(pitFx);
+        if (pitFog != null) pitFog.Tints[pit] = PitLook.Dark.Lerp(PitLook.Light, 0.45f);
+    }
+
+    bool PitUp => pit != null && Now < pit.End;
+
+    /// <summary>In the Pit the nearest enemy you can actually see (the gas hides the rest); else the usual nearest head.</summary>
+    public override AimFocus? Focus
+    {
+        get
+        {
+            if (!Pit || !Live || G.Player.Dead) return base.Focus;
+            var seen = Bots.Where(b => b.Alive && G.LineOfSight(G.View.Eye, b.Body.Head)).Select(b => b.Body).ToList();
+            return seen.Count > 0 ? NearestHead(seen) : base.Focus;
+        }
+    }
+    bool InPit(Vector3 feet) => pit != null && H(feet, pit.Center) < pit.Radius - 0.3f && Mathf.Abs(feet.Y - Spike.Y) < pit.Radius * 0.6f;
+
+    /// <summary>Pit rules each frame: the collapse timer while you're out of it, and the toxin on defenders inside.</summary>
+    void UpdatePit(float dt)
+    {
+        if (!PitUp || pit == null) return;
+        if (!G.Player.Dead && !InPit(PlayerFeet))
+        {
+            if (outsideSince < 0) outsideSince = Now;
+            else if (Now - outsideSince >= PitOutside)
+            {
+                pit.DownAt = Now;
+                pitCollapsed++;
+                G.Banner(L.N("VIPER'S PIT COLLAPSED"), UiTheme.Accent);
+                Event("pit_collapsed", RoundT, SpikeLeft);
+            }
+        }
+        else outsideSince = -1f;
+        foreach (var b in Bots)
+        {
+            if (!b.Alive || b.Body.Hp <= PitDecayFloor || !InPit(b.Feet)) continue;
+            float debt = decayDebt.GetValueOrDefault(b) + PitDecayRate * dt;
+            int whole = (int)debt;
+            if (whole > 0) b.Body.Hp = Math.Max(PitDecayFloor, b.Body.Hp - whole);
+            decayDebt[b] = debt - whole;
+        }
+    }
 
     // ---------------------------------------------------------------- round
 
@@ -59,11 +167,18 @@ public sealed class PostPlantMode : TacticalMode
             var opts = Site.Spots[k];
             offers[k] = opts.Length == 0 ? null : opts[Rng.Next(Math.Min(2, opts.Length))];
         }
+        // Viper's Pit: only spots inside the cloud.
+        if (Pit)
+            for (int k = 0; k < 3; k++)
+                if (offers[k] != null && H(offers[k]!.Feet, Spike) > PitRadius - 2.5f)
+                    offers[k] = Site.Spots[k].FirstOrDefault(o => H(o.Feet, Spike) <= PitRadius - 2.5f);
+        if (offers.All(o => o == null)) offers[0] = Site.Spots[0].FirstOrDefault() ?? new PostSpot(TacticalSite.Kinds[0], L.N("Spike"), Spike, false, Spike);
         var avail = Enumerable.Range(0, 3).Where(k => offers[k] != null).ToArray();
         if (kindOffset < 0) kindOffset = Rng.Next(3);
         spotKind = avail[(Round - 1 + kindOffset) % avail.Length];
         PlaceAt(spotKind);
         setupUntil = Now + 3f;
+        RaisePit();
         resolveAt = -1f; firstStagedAt = -1f;
         leftEarly = false; defuseHeard = false; halfPlayed = false;
         for (int k = 0; k < 3; k++) keyWas[k] = false;
@@ -169,12 +284,13 @@ public sealed class PostPlantMode : TacticalMode
                 keyWas[k] = down;
             }
         }
-        else if (!leftEarly && !defuseHeard && !G.Player.Dead && H(PlayerFeet, spot.Feet) > 3f)
+        else if (!leftEarly && !defuseHeard && !G.Player.Dead && (Pit ? !InPit(PlayerFeet) : H(PlayerFeet, spot.Feet) > 3f))
         {
             leftEarly = true;
             Event("left_spot", RoundT, SpikeLeft);
         }
 
+        UpdatePit(dt);
         if (G.Player.Dead)
         {
             if (resolveAt > 0 && Now >= resolveAt) ResolveAfterDeath();
@@ -337,12 +453,18 @@ public sealed class PostPlantMode : TacticalMode
     protected override void OnRoundEnd(bool won)
     {
         if (leftEarly) peekedEarly++; else heldRounds++;
+        if (Pit && PitUp) pitKept++;
     }
 
     // ---------------------------------------------------------------- outcomes
 
     protected override void OnBotKilled(TacBot bot, bool headshot)
     {
+        if (Pit)
+        {
+            killDist.Add(G.View.Eye.DistanceTo(bot.Body.Head));
+            if (PitUp && InPit(PlayerFeet)) pitKills++;
+        }
         if (bot.Plan == Kneel || (Now - DefuseStartedAt < 1.5f && bot.Defuser))
         {
             defusersKilled++;
@@ -424,6 +546,8 @@ public sealed class PostPlantMode : TacticalMode
             if (G == null || !Live || G.Player.Dead) return null;
             if (Now < setupUntil)
                 return L.F($"{spot.DisplayName}  ·  switch: {string.Join("  ", Enumerable.Range(0, 3).Where(k => offers[k] != null).Select(k => $"{k + 1} {L.T(TacticalSite.Kinds[k])}"))}");
+            if (Pit && PitUp && outsideSince >= 0) return L.F($"Back into the Pit: it collapses in {Mathf.Max(0f, PitOutside - (Now - outsideSince)):0.0} s");
+            if (Pit && !defuseHeard && Round <= 2 && RoundT < 9f) return L.N("Stay in the gas: they only see you up close, so let them walk into your crosshair");
             if (!defuseHeard && Round <= 2 && RoundT < 9f) return L.N("Hold the spike — don't peek until you hear the defuse");
             return null;
         }
@@ -434,6 +558,7 @@ public sealed class PostPlantMode : TacticalMode
         if (Site == null) yield break;
         yield return L.F($"Round {Round}   Won {Won}  Lost {Lost}");
         if (Live) yield return L.F($"Your spot: {spot.DisplayName}");
+        if (Pit && Live) yield return PitUp ? L.N("Viper's Pit: up") : L.N("Viper's Pit: collapsed");
     }
 
     protected override void DrawMarkers(CanvasItem c, Camera3D cam, float k)
@@ -458,6 +583,13 @@ public sealed class PostPlantMode : TacticalMode
         var best = Enumerable.Range(0, 3).Where(k => roundsPerKind[k] > 0).OrderByDescending(k => (float)wonPerKind[k] / roundsPerKind[k]).ThenByDescending(k => roundsPerKind[k]).ToList();
         if (best.Count > 1) yield return (L.N("Best spot"), $"{L.T(TacticalSite.Kinds[best[0]])} ({wonPerKind[best[0]]}/{roundsPerKind[best[0]]})");
         if (botSticks > 0) yield return (L.N("Fake defuses seen"), botSticks.ToString());
+        if (Pit)
+        {
+            yield return (L.N("Kills inside the Pit"), pitKills.ToString());
+            if (rounds > 0) yield return (L.N("Pit kept up all round"), L.F($"{pitKept} of {rounds}"));
+            if (pitCollapsed > 0) yield return (L.N("Pit collapsed (you left it)"), pitCollapsed.ToString());
+            if (killDist.Count > 0) yield return (L.N("Avg kill distance"), L.F($"{killDist.Average():0.0} m"));
+        }
         yield return (L.N("Kills / deaths"), $"{Kills} / {Deaths}");
         if (Hits > 0) yield return (L.N("Headshot %"), $"{100f * HeadHits / Hits:0}%");
         yield return (L.N("Accuracy"), $"{Accuracy * 100:0.0}%  ({Hits}/{Shots})");

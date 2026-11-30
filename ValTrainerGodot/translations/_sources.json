@@ -694,6 +694,7 @@
   ],
   "Agents": [
     "src/Modes/DefenseModes.cs:42",
+    "src/Modes/TacticalModes.cs:49",
     "src/Modes/Agents/ControllerDrills.cs:45",
     "src/Modes/Agents/DuelistDrills.cs:40",
     "src/Modes/Agents/DuelistDrills.cs:436",
@@ -785,7 +786,7 @@
     "src/Modes/MovementPlusModes.cs:212"
   ],
   "AIRBORNE — no speed gained, none lost": [
-    "src/Modes/StrafeJumpMode.cs:514"
+    "src/Modes/StrafeJumpMode.cs:516"
   ],
   "Alarmbot went off": [
     "src/Modes/DefenseModes.cs:486"
@@ -804,7 +805,7 @@
     "src/Progress/Challenges.cs:216"
   ],
   "ALL DEFENDERS DOWN": [
-    "src/Modes/TacticalModes.cs:357"
+    "src/Modes/TacticalModes.cs:479"
   ],
   "ALL DOWN in {0:0.00}s": [
     "src/Modes/RecoilModes.cs:348"
@@ -871,7 +872,7 @@
     "src/UI/RewindDraw.cs:355"
   ],
   "ANCHOR": [
-    "src/Agents/AgentDrills.cs:303"
+    "src/Agents/AgentDrills.cs:304"
   ],
   "ANCHORED…": [
     "src/Modes/Agents/HushKit.cs:383"
@@ -973,7 +974,7 @@
     "src/UI/CoachUi.cs:18"
   ],
   "Ascendant – Immortal": [
-    "src/Core/Difficulty.cs:38"
+    "src/Core/Difficulty.cs:40"
   ],
   "Ask GitHub once now whether a newer release is out": [
     "src/UI/SettingsScreen.cs:768"
@@ -1006,8 +1007,8 @@
     "src/Warmup/LockInMatchLog.cs:155"
   ],
   "ATK": [
-    "src/Modes/TacticalModes.cs:33",
-    "src/Modes/TacticalModes.cs:519"
+    "src/Modes/TacticalModes.cs:72",
+    "src/Modes/TacticalModes.cs:651"
   ],
   "Attack through a real choke on any map. Defenders hold real angles and duel you.": [
     "src/Modes/MapModes.cs:54"
@@ -1062,14 +1063,17 @@
   "Avg execute time": [
     "src/Modes/Agents/ControllerDrills.cs:631"
   ],
+  "Avg kill distance": [
+    "src/Modes/TacticalModes.cs:591"
+  ],
   "Avg pop → kill": [
     "src/Modes/Agents/InitiatorDrills.cs:46"
   ],
   "Avg retake time": [
-    "src/Modes/TacticalModes.cs:744"
+    "src/Modes/TacticalModes.cs:876"
   ],
   "Avg speed in the open": [
-    "src/Modes/StrafeJumpMode.cs:534"
+    "src/Modes/StrafeJumpMode.cs:536"
   ],
   "Avg stop by releasing keys": [
     "src/Modes/MovementModes.cs:26"
@@ -1078,7 +1082,7 @@
     "src/Modes/DefenseModes.cs:711"
   ],
   "Avg time seen per crossing": [
-    "src/Modes/StrafeJumpMode.cs:533"
+    "src/Modes/StrafeJumpMode.cs:535"
   ],
   "Avg time seen per peek": [
     "src/Modes/MovementPlusModes.cs:239",
@@ -1090,8 +1094,8 @@
   "Avg time to kill": [
     "src/Modes/DeathmatchMode.cs:466",
     "src/Modes/SheriffMode.cs:342",
-    "src/Modes/TacticalModes.cs:464",
-    "src/Modes/TacticalModes.cs:749",
+    "src/Modes/TacticalModes.cs:596",
+    "src/Modes/TacticalModes.cs:881",
     "src/Modes/TrainingMode.cs:198"
   ],
   "avg {0:0.0} m": [
@@ -1124,6 +1128,9 @@
   "Back behind the corner (A) for the next duel": [
     "src/Modes/MovementModes.cs:225"
   ],
+  "Back into the Pit: it collapses in {0:0.0} s": [
+    "src/Modes/TacticalModes.cs:549"
+  ],
   "BACK TO MENU": [
     "src/UI/Hud.cs:846"
   ],
@@ -1131,10 +1138,10 @@
     "src/Warmup/WarmupCard.cs:191"
   ],
   "Backed out after showing": [
-    "src/Modes/StrafeJumpMode.cs:542"
+    "src/Modes/StrafeJumpMode.cs:544"
   ],
   "BACKED OUT — once you show, commit: keep going": [
-    "src/Modes/StrafeJumpMode.cs:399"
+    "src/Modes/StrafeJumpMode.cs:401"
   ],
   "Badge rank-up in a drill": [
     "src/UI/ProgressScreen.cs:121"
@@ -1217,7 +1224,7 @@
     "src/UI/StatsScreen.cs:311"
   ],
   "Below Rookie": [
-    "src/Core/Difficulty.cs:299",
+    "src/Core/Difficulty.cs:301",
     "src/UI/DrillPreview.cs:490"
   ],
   "BELOW YOUR USUAL RANGE TODAY": [
@@ -1238,7 +1245,7 @@
     "src/UI/StatsScreen.cs:187"
   ],
   "Best spot": [
-    "src/Modes/TacticalModes.cs:459"
+    "src/Modes/TacticalModes.cs:584"
   ],
   "Best spray": [
     "src/Modes/RecoilModes.cs:172"
@@ -1590,13 +1597,13 @@
     "src/UI/SettingsScreen.cs:559"
   ],
   "CLEAN CROSS · seen {0:0} ms · he couldn't get a shot off": [
-    "src/Modes/StrafeJumpMode.cs:444"
+    "src/Modes/StrafeJumpMode.cs:446"
   ],
   "CLEAN CROSS · seen {0:0} ms · {1:0}% speed": [
-    "src/Modes/StrafeJumpMode.cs:445"
+    "src/Modes/StrafeJumpMode.cs:447"
   ],
   "Clean crossings (full speed, kept it through the landing, alive)": [
-    "src/Modes/StrafeJumpMode.cs:531"
+    "src/Modes/StrafeJumpMode.cs:533"
   ],
   "CLEAN JUMP PEEK · OP {0} · landed in cover": [
     "src/Modes/MovementPlusModes.cs:95"
@@ -1623,7 +1630,7 @@
     "src/Modes/SensFinderMode.cs:885"
   ],
   "CLEAR": [
-    "src/Agents/AgentDrills.cs:314"
+    "src/Agents/AgentDrills.cs:315"
   ],
   "Clear one angle at a time": [
     "src/Warmup/LockInWidgets.cs:14"
@@ -2061,16 +2068,16 @@
     "src/Warmup/WarmupPlan.cs:64"
   ],
   "CROSS": [
-    "src/Agents/AgentDrills.cs:309"
+    "src/Agents/AgentDrills.cs:310"
   ],
   "Cross an open gap a rifler is holding: full speed from cover, jump at the edge if you like, keep holding the key through the landing. Slow or stopped in the open, you die.": [
-    "src/Modes/StrafeJumpMode.cs:207"
+    "src/Modes/StrafeJumpMode.cs:209"
   ],
   "cross the gap a few times and stop in cover": [
     "src/Analysis/RunSummary.cs:36"
   ],
   "Cross to the other side: {0} from deep in cover, full speed through the gap ({1} at the edge if you like)": [
-    "src/Modes/StrafeJumpMode.cs:524"
+    "src/Modes/StrafeJumpMode.cs:526"
   ],
   "Crossfire": [
     "src/Modes/TacticalSite.cs:51"
@@ -2152,28 +2159,28 @@
     "src/Modes/CrosshairFinderMode.cs:995"
   ],
   "Crossings he couldn't shoot": [
-    "src/Modes/StrafeJumpMode.cs:537"
+    "src/Modes/StrafeJumpMode.cs:539"
   ],
   "Crossings survived / deaths": [
-    "src/Modes/StrafeJumpMode.cs:532"
+    "src/Modes/StrafeJumpMode.cs:534"
   ],
   "Crossings {0} · clean {1} · deaths {2}": [
-    "src/Modes/StrafeJumpMode.cs:511"
+    "src/Modes/StrafeJumpMode.cs:513"
   ],
   "crossing|clean": [
-    "src/Modes/StrafeJumpMode.cs:435"
+    "src/Modes/StrafeJumpMode.cs:437"
   ],
   "crossing|died": [
-    "src/Modes/StrafeJumpMode.cs:435"
+    "src/Modes/StrafeJumpMode.cs:437"
   ],
   "crossing|jump": [
-    "src/Modes/StrafeJumpMode.cs:434"
+    "src/Modes/StrafeJumpMode.cs:436"
   ],
   "crossing|made it": [
-    "src/Modes/StrafeJumpMode.cs:435"
+    "src/Modes/StrafeJumpMode.cs:437"
   ],
   "crossing|run": [
-    "src/Modes/StrafeJumpMode.cs:434"
+    "src/Modes/StrafeJumpMode.cs:436"
   ],
   "Crouch": [
     "src/Modes/PeekMixMode.cs:35",
@@ -2183,7 +2190,7 @@
     "src/Game/Bots/StrafePlanner.cs:34"
   ],
   "CROUCHING — it slows you down in the open: stand and run across": [
-    "src/Modes/StrafeJumpMode.cs:468"
+    "src/Modes/StrafeJumpMode.cs:470"
   ],
   "cue \"{0}\"": [
     "src/Warmup/WarmupScreen.cs:225"
@@ -2338,8 +2345,8 @@
     "src/World/RoomThemes.cs:192"
   ],
   "DEF": [
-    "src/Modes/TacticalModes.cs:34",
-    "src/Modes/TacticalModes.cs:518"
+    "src/Modes/TacticalModes.cs:73",
+    "src/Modes/TacticalModes.cs:650"
   ],
   "DEFAULT": [
     "src/Modes/CrosshairFinderDraw.cs:140",
@@ -2367,7 +2374,7 @@
     "src/Modes/Agents/ControllerDraw.cs:328"
   ],
   "Defender {0:0} m away, holding the gap": [
-    "src/Modes/StrafeJumpMode.cs:512"
+    "src/Modes/StrafeJumpMode.cs:514"
   ],
   "Defenders flashed": [
     "src/Modes/Agents/InitiatorDrills.cs:44"
@@ -2391,10 +2398,10 @@
     "src/Modes/TacticalCore.cs:396"
   ],
   "Defusers killed": [
-    "src/Modes/TacticalModes.cs:454"
+    "src/Modes/TacticalModes.cs:579"
   ],
   "Defuses: cleared / under fire": [
-    "src/Modes/TacticalModes.cs:741"
+    "src/Modes/TacticalModes.cs:873"
   ],
   "DEFUSING  {0:0.0} / 7.0s": [
     "src/Modes/TacticalCore.cs:420"
@@ -2453,7 +2460,7 @@
     "src/UI/CoachUi.cs:18"
   ],
   "Died peeking early": [
-    "src/Modes/TacticalModes.cs:457"
+    "src/Modes/TacticalModes.cs:582"
   ],
   "DIFFICULTY": [
     "src/UI/DrillPreview.cs:213"
@@ -2544,7 +2551,7 @@
     "src/Warmup/WarmupPlan.cs:169"
   ],
   "DODGE": [
-    "src/Agents/AgentDrills.cs:315"
+    "src/Agents/AgentDrills.cs:316"
   ],
   "Dodged / partial / flashed": [
     "src/Modes/MapModes.cs:611"
@@ -2828,7 +2835,7 @@
     "src/Modes/SensFinderDraw.cs:133"
   ],
   "Elite": [
-    "src/Core/Difficulty.cs:38"
+    "src/Core/Difficulty.cs:40"
   ],
   "ENABLE UPDATES": [
     "src/UI/UpdatesPrompt.cs:116"
@@ -2907,7 +2914,7 @@
     "src/Modes/MapModes.cs:615"
   ],
   "ENTRY": [
-    "src/Agents/AgentDrills.cs:301",
+    "src/Agents/AgentDrills.cs:302",
     "src/Modes/Agents/ControllerDraw.cs:177"
   ],
   "Entry denied": [
@@ -3083,7 +3090,7 @@
     "src/UI/SkinPicker.cs:336"
   ],
   "Fake defuses seen": [
-    "src/Modes/TacticalModes.cs:460"
+    "src/Modes/TacticalModes.cs:585"
   ],
   "Fakes read": [
     "src/Modes/DefenseSound.cs:573"
@@ -3246,7 +3253,7 @@
     "src/UI/SettingsScreen.cs:521"
   ],
   "FLASH": [
-    "src/Agents/AgentDrills.cs:298"
+    "src/Agents/AgentDrills.cs:299"
   ],
   "Flash & Peek": [
     "src/Modes/Agents/InitiatorDrills.cs:26"
@@ -3661,10 +3668,10 @@
     "src/Game/Skins/SkinCatalog.cs:72"
   ],
   "Half defused — it resumes from 3.5 s": [
-    "src/Modes/TacticalModes.cs:734"
+    "src/Modes/TacticalModes.cs:866"
   ],
   "Half-defuse wins / fakes": [
-    "src/Modes/TacticalModes.cs:745"
+    "src/Modes/TacticalModes.cs:877"
   ],
   "Hands warm": [
     "src/Warmup/LockInSetupCheck.cs:22"
@@ -3741,7 +3748,7 @@
     "src/Modes/DefenseModes.cs:683"
   ],
   "Held spot until defuse": [
-    "src/Modes/TacticalModes.cs:456"
+    "src/Modes/TacticalModes.cs:581"
   ],
   "held up": [
     "src/Modes/CrosshairFinderMode.cs:904"
@@ -3889,8 +3896,11 @@
   "Hold the site alone with {0}'s setup: place it, then stall and kill the execute.": [
     "src/Modes/DefenseModes.cs:41"
   ],
+  "Hold the spike inside Viper's Pit while defenders push in. In the gas everyone sees only a few metres, so fights are close and sudden. Stay in the cloud or it collapses.": [
+    "src/Modes/TacticalModes.cs:47"
+  ],
   "Hold the spike — don't peek until you hear the defuse": [
-    "src/Modes/TacticalModes.cs:427"
+    "src/Modes/TacticalModes.cs:551"
   ],
   "Hold your angle and stall the push. Don't chase.": [
     "src/Agents/AgentDrills.cs:264"
@@ -3902,10 +3912,10 @@
     "src/Agents/AgentDrills.cs:258"
   ],
   "Hold {0} to defuse": [
-    "src/Modes/TacticalModes.cs:724"
+    "src/Modes/TacticalModes.cs:856"
   ],
   "Hold {0} to defuse (resumes from half)": [
-    "src/Modes/TacticalModes.cs:724"
+    "src/Modes/TacticalModes.cs:856"
   ],
   "Hollow square": [
     "src/Modes/CrosshairFinderCore.cs:415"
@@ -4097,7 +4107,7 @@
     "src/UI/CoachUi.cs:18"
   ],
   "Iron – Bronze": [
-    "src/Core/Difficulty.cs:35"
+    "src/Core/Difficulty.cs:37"
   ],
   "It drags defenders out of cover toward the blast. Shoot them while they're concussed.": [
     "src/Modes/Agents/HushKit.cs:64"
@@ -4121,7 +4131,7 @@
     "src/UI/MenuScreen.cs:1503"
   ],
   "JIGGLE": [
-    "src/Agents/AgentDrills.cs:310"
+    "src/Agents/AgentDrills.cs:311"
   ],
   "Jiggle": [
     "src/Modes/PeekMixMode.cs:35"
@@ -4139,13 +4149,13 @@
     "src/UI/MenuScreen.cs:343"
   ],
   "JUMP": [
-    "src/Agents/AgentDrills.cs:308"
+    "src/Agents/AgentDrills.cs:309"
   ],
   "Jump": [
     "src/Valorant/Keybinds.cs:349"
   ],
   "Jump crossings survived": [
-    "src/Modes/StrafeJumpMode.cs:535"
+    "src/Modes/StrafeJumpMode.cs:537"
   ],
   "Jump out to see the angle and land back safe. Don't take the fight in the air.": [
     "src/Agents/AgentDrills.cs:248"
@@ -4191,7 +4201,7 @@
     "src/UI/ProfileScreen.cs:761"
   ],
   "KEEP HOLDING {0} THROUGH THE LANDING — no key when you land = the ground brakes you": [
-    "src/Modes/StrafeJumpMode.cs:469"
+    "src/Modes/StrafeJumpMode.cs:471"
   ],
   "Keep my crosshair": [
     "src/Modes/CrosshairFinderMode.cs:1062"
@@ -4334,7 +4344,7 @@
     "src/Modes/MovementPlusModes.cs:334"
   ],
   "KILL — fine, but the drill is the crossing: you had to stop to win that": [
-    "src/Modes/StrafeJumpMode.cs:500"
+    "src/Modes/StrafeJumpMode.cs:502"
   ],
   "Kill, then snap straight to the next target. Don't watch the body drop.": [
     "src/Agents/AgentDrills.cs:250"
@@ -4345,7 +4355,7 @@
   "Kills": [
     "src/Modes/AimPlusLongTaps.cs:258",
     "src/Modes/AimPlusSwitch.cs:206",
-    "src/Modes/StrafeJumpMode.cs:543",
+    "src/Modes/StrafeJumpMode.cs:545",
     "src/Modes/TrainingMode.cs:197",
     "src/Modes/Agents/ControllerDraw.cs:643",
     "src/UI/RewindData.cs:89"
@@ -4358,8 +4368,8 @@
     "src/Modes/DefenseModes.cs:712",
     "src/Modes/DefenseSound.cs:575",
     "src/Modes/MapModes.cs:147",
-    "src/Modes/TacticalModes.cs:461",
-    "src/Modes/TacticalModes.cs:746"
+    "src/Modes/TacticalModes.cs:593",
+    "src/Modes/TacticalModes.cs:878"
   ],
   "kills / min": [
     "src/Warmup/WarmupData.cs:179"
@@ -4375,6 +4385,9 @@
   ],
   "Kills in the air": [
     "src/Modes/Agents/DuelistKits.cs:512"
+  ],
+  "Kills inside the Pit": [
+    "src/Modes/TacticalModes.cs:588"
   ],
   "Kills on blinded enemies": [
     "src/Modes/Agents/InitiatorDrills.cs:45"
@@ -4416,7 +4429,7 @@
     "src/Modes/MovementPlusModes.cs:231"
   ],
   "Landings that braked you": [
-    "src/Modes/StrafeJumpMode.cs:540"
+    "src/Modes/StrafeJumpMode.cs:542"
   ],
   "lands within {0:0}%": [
     "src/Analysis/Assess.cs:168"
@@ -4483,7 +4496,7 @@
     "src/Modes/DeathmatchMode.cs:192"
   ],
   "Last: {0} · seen {1:0} ms · {2:0}% speed · {3}": [
-    "src/Modes/StrafeJumpMode.cs:436"
+    "src/Modes/StrafeJumpMode.cs:438"
   ],
   "Late bullets drifted {0:0.0}° sideways": [
     "src/Analysis/InsightsBuilder.cs:219"
@@ -4818,10 +4831,10 @@
     "src/Modes/Agents/InitiatorDrill.cs:276"
   ],
   "Lost to the defuse": [
-    "src/Modes/TacticalModes.cs:453"
+    "src/Modes/TacticalModes.cs:578"
   ],
   "Lost: died / time": [
-    "src/Modes/TacticalModes.cs:742"
+    "src/Modes/TacticalModes.cs:874"
   ],
   "lots of corrections smaller than two head-widths usually means the sens is a bit high — try 5% lower.": [
     "src/Analysis/Assess.cs:374"
@@ -5019,7 +5032,7 @@
     "src/UI/Hud.cs:1002"
   ],
   "MICRO": [
-    "src/Agents/AgentDrills.cs:304"
+    "src/Agents/AgentDrills.cs:305"
   ],
   "MICRO TEST: OFF": [
     "src/Modes/SensFinderSetup.cs:147"
@@ -5180,7 +5193,7 @@
   "Movement": [
     "src/Analysis/Coach.cs:170",
     "src/Modes/MovementModes.cs:12",
-    "src/Modes/MovementPlusOp.cs:303",
+    "src/Modes/MovementPlusOp.cs:306",
     "src/Modes/PeekMixMode.cs:14"
   ],
   "movement": [
@@ -5986,7 +5999,7 @@
     "src/Modes/MovementPlusModes.cs:234"
   ],
   "OP · {0} · {1:0} M": [
-    "src/Modes/MovementPlusOp.cs:530"
+    "src/Modes/MovementPlusOp.cs:533"
   ],
   "OPEN": [
     "src/UI/SettingsScreen.cs:935",
@@ -6326,6 +6339,15 @@
   "Pink": [
     "src/Valorant/CrosshairCode.cs:79"
   ],
+  "PIT": [
+    "src/Agents/AgentDrills.cs:312"
+  ],
+  "Pit collapsed (you left it)": [
+    "src/Modes/TacticalModes.cs:590"
+  ],
+  "Pit kept up all round": [
+    "src/Modes/TacticalModes.cs:589"
+  ],
   "pivot: elbow + wrist": [
     "src/Modes/SensFinderSetup.cs:259"
   ],
@@ -6384,7 +6406,7 @@
     "src/UI/CoachUi.cs:18"
   ],
   "Platinum – Diamond": [
-    "src/Core/Difficulty.cs:37"
+    "src/Core/Difficulty.cs:39"
   ],
   "PLAY": [
     "src/UI/ProgressWidgets.cs:263"
@@ -6496,7 +6518,7 @@
     "src/Agents/AgentDrills.cs:282"
   ],
   "POP-UP": [
-    "src/Agents/AgentDrills.cs:306"
+    "src/Agents/AgentDrills.cs:307"
   ],
   "Pop-up Reflex": [
     "src/Modes/AimPlusPopup.cs:17"
@@ -6512,10 +6534,10 @@
     "src/UI/CoachUi.cs:600"
   ],
   "POST": [
-    "src/Agents/AgentDrills.cs:311"
+    "src/Agents/AgentDrills.cs:312"
   ],
   "Post-Plant": [
-    "src/Modes/TacticalModes.cs:29"
+    "src/Modes/TacticalModes.cs:45"
   ],
   "posted in #bug-reports on Discord": [
     "src/UI/BugReport.cs:746"
@@ -6640,7 +6662,7 @@
     "src/Modes/Agents/DuelistKits.cs:138"
   ],
   "Pro": [
-    "src/Core/Difficulty.cs:39"
+    "src/Core/Difficulty.cs:41"
   ],
   "PRO MEDIAN": [
     "src/Modes/SensFinderDraw.cs:140"
@@ -6740,7 +6762,7 @@
     "src/UI/CoachUi.cs:19"
   ],
   "Radiant": [
-    "src/Core/Difficulty.cs:39",
+    "src/Core/Difficulty.cs:41",
     "src/UI/CoachUi.cs:18"
   ],
   "Raise a 10.4 m wall up to 15 m away (RMB rotates it). It blocks sight, bullets and movement; they have to shoot a segment down (400 HP, 600 once fortified).": [
@@ -6906,7 +6928,7 @@
     "src/UI/ProfileScreen.cs:767"
   ],
   "RECON": [
-    "src/Agents/AgentDrills.cs:299"
+    "src/Agents/AgentDrills.cs:300"
   ],
   "Recon & Clear": [
     "src/Modes/Agents/InitiatorDrills.cs:78"
@@ -6928,7 +6950,7 @@
     "src/Modes/Agents/HushKit.cs:387"
   ],
   "Regular": [
-    "src/Core/Difficulty.cs:36"
+    "src/Core/Difficulty.cs:38"
   ],
   "Relax your grip and forearm — a tense arm overshoots and can't stop cleanly.": [
     "src/Analysis/Assess.cs:322"
@@ -7065,19 +7087,19 @@
     "src/UI/Hud.cs:710"
   ],
   "RETAKE": [
-    "src/Agents/AgentDrills.cs:312"
+    "src/Agents/AgentDrills.cs:313"
   ],
   "Retake": [
-    "src/Modes/TacticalModes.cs:512"
+    "src/Modes/TacticalModes.cs:644"
   ],
   "Retake the site and defuse while attackers hold their post-plant spots. Hold {0} to defuse (7 s, half at 3.5 s).": [
-    "src/Modes/TacticalModes.cs:515"
+    "src/Modes/TacticalModes.cs:647"
   ],
   "Retake the site — clear the attackers or sneak the defuse": [
-    "src/Modes/TacticalModes.cs:725"
+    "src/Modes/TacticalModes.cs:857"
   ],
   "Retakes won / lost": [
-    "src/Modes/TacticalModes.cs:740"
+    "src/Modes/TacticalModes.cs:872"
   ],
   "RETURNING": [
     "src/Modes/Agents/DuelistKits.cs:1190"
@@ -7176,7 +7198,7 @@
     "src/UI/AgentsScreen.cs:501"
   ],
   "Rookie": [
-    "src/Core/Difficulty.cs:35"
+    "src/Core/Difficulty.cs:37"
   ],
   "ROOM THEME": [
     "src/UI/ThemePicker.cs:51"
@@ -7207,8 +7229,8 @@
     "src/Modes/SensFinderMode.cs:190"
   ],
   "Round {0}   Won {1}  Lost {2}": [
-    "src/Modes/TacticalModes.cs:435",
-    "src/Modes/TacticalModes.cs:733"
+    "src/Modes/TacticalModes.cs:559",
+    "src/Modes/TacticalModes.cs:865"
   ],
   "ROUND {0} / 5": [
     "src/Modes/Agents/ControllerDraw.cs:301",
@@ -7234,7 +7256,7 @@
   ],
   "Rounds won / lost": [
     "src/Modes/MapModes.cs:145",
-    "src/Modes/TacticalModes.cs:450",
+    "src/Modes/TacticalModes.cs:575",
     "src/Modes/Agents/ControllerDrills.cs:620",
     "src/Modes/Agents/DuelistDrills.cs:385",
     "src/Modes/Agents/InitiatorDrill.cs:736"
@@ -7265,7 +7287,7 @@
     "src/Modes/SensFinderDraw.cs:104"
   ],
   "Running crossings survived": [
-    "src/Modes/StrafeJumpMode.cs:536"
+    "src/Modes/StrafeJumpMode.cs:538"
   ],
   "running from the Godot editor": [
     "src/Core/UpdaterInstall.cs:42"
@@ -7894,7 +7916,7 @@
     "src/Game/Skins/SkinLooks.cs:106"
   ],
   "Silver – Gold": [
-    "src/Core/Difficulty.cs:36"
+    "src/Core/Difficulty.cs:38"
   ],
   "Silver-blue storm clouds veined with blue-white lightning": [
     "src/Game/Skins/SkinCatalog.cs:70"
@@ -7917,7 +7939,7 @@
     "src/Modes/Agents/InitiatorDrill.cs:171"
   ],
   "SITE CLEAR — DEFUSE!": [
-    "src/Modes/TacticalModes.cs:716"
+    "src/Modes/TacticalModes.cs:848"
   ],
   "SITE HELD  {0:0.0}s": [
     "src/Modes/DefenseModes.cs:299"
@@ -8083,7 +8105,7 @@
     "src/Modes/Agents/ControllerDrills.cs:642"
   ],
   "SMOKES": [
-    "src/Agents/AgentDrills.cs:300"
+    "src/Agents/AgentDrills.cs:301"
   ],
   "Smokes up when you entered": [
     "src/Modes/Agents/ControllerDraw.cs:641",
@@ -8162,7 +8184,7 @@
     "src/Modes/Agents/DuelistKits.cs:715"
   ],
   "SOUND": [
-    "src/Agents/AgentDrills.cs:313"
+    "src/Agents/AgentDrills.cs:314"
   ],
   "Sound layers": [
     "src/UI/SkinPreview.cs:516"
@@ -8234,6 +8256,7 @@
     "src/Modes/TacticalCore.cs:428"
   ],
   "Spike": [
+    "src/Modes/TacticalModes.cs:175",
     "src/Modes/TacticalSite.cs:206"
   ],
   "SPIKE  {0:0.0}s": [
@@ -8243,22 +8266,22 @@
     "src/Modes/DefenseModes.cs:607"
   ],
   "SPIKE DEFUSED": [
-    "src/Modes/TacticalModes.cs:373",
-    "src/Modes/TacticalModes.cs:403",
-    "src/Modes/TacticalModes.cs:695"
+    "src/Modes/TacticalModes.cs:495",
+    "src/Modes/TacticalModes.cs:525",
+    "src/Modes/TacticalModes.cs:827"
   ],
   "SPIKE DEFUSED — UNDER FIRE": [
-    "src/Modes/TacticalModes.cs:695"
+    "src/Modes/TacticalModes.cs:827"
   ],
   "SPIKE DETONATED": [
-    "src/Modes/TacticalModes.cs:366",
-    "src/Modes/TacticalModes.cs:702"
+    "src/Modes/TacticalModes.cs:488",
+    "src/Modes/TacticalModes.cs:834"
   ],
   "SPIKE DETONATED — THEY RAN OUT OF TIME": [
-    "src/Modes/TacticalModes.cs:414"
+    "src/Modes/TacticalModes.cs:536"
   ],
   "Spike left at defuse": [
-    "src/Modes/TacticalModes.cs:743"
+    "src/Modes/TacticalModes.cs:875"
   ],
   "SPIKE PLANTED": [
     "src/Modes/DefenseModes.cs:448"
@@ -8291,7 +8314,7 @@
     "src/Modes/MovementPlusModes.cs:298"
   ],
   "SPRAY": [
-    "src/Agents/AgentDrills.cs:317",
+    "src/Agents/AgentDrills.cs:318",
     "src/UI/CoachUi.cs:129",
     "src/Warmup/WarmupPlan.cs:168"
   ],
@@ -8431,6 +8454,12 @@
   "STATS": [
     "src/UI/MenuScreen.cs:310"
   ],
+  "Stay in the gas: they only see you up close, so let them walk into your crosshair": [
+    "src/Modes/TacticalModes.cs:550"
+  ],
+  "Stay inside {0}: they only see you up close, so let them walk into your crosshair.": [
+    "src/Agents/AgentDrills.cs:287"
+  ],
   "stays on this PC": [
     "src/UI/ProfileScreen.cs:342"
   ],
@@ -8513,7 +8542,7 @@
     "src/Modes/StrafeDuelMode.cs:32"
   ],
   "Strafe Jump": [
-    "src/Modes/StrafeJumpMode.cs:206"
+    "src/Modes/StrafeJumpMode.cs:208"
   ],
   "Strafe left": [
     "src/Valorant/Keybinds.cs:348"
@@ -8591,7 +8620,7 @@
     "src/Warmup/WarmupPlan.cs:68"
   ],
   "SWITCH": [
-    "src/Agents/AgentDrills.cs:305"
+    "src/Agents/AgentDrills.cs:306"
   ],
   "SWITCH AFTER THE TEST": [
     "src/Game/GameSession.cs:1054",
@@ -8643,7 +8672,7 @@
     "src/Agents/AgentDrills.cs:257"
   ],
   "TAPS": [
-    "src/Agents/AgentDrills.cs:307"
+    "src/Agents/AgentDrills.cs:308"
   ],
   "target": [
     "src/UI/RewindDraw.cs:499"
@@ -8818,7 +8847,7 @@
     "src/UI/SettingsScreen.cs:558"
   ],
   "The spike is down: hold your post-plant angle while defenders retake. Play the defuse, not the peek.": [
-    "src/Modes/TacticalModes.cs:30"
+    "src/Modes/TacticalModes.cs:48"
   ],
   "The title can have at most {0} characters": [
     "src/UI/BugReport.cs:55",
@@ -9109,10 +9138,10 @@
     "src/Modes/DefenseSetup.cs:190"
   ],
   "Too slow out of cover / slowed in the open": [
-    "src/Modes/StrafeJumpMode.cs:539"
+    "src/Modes/StrafeJumpMode.cs:541"
   ],
   "TOO SLOW OUT OF COVER — {0:0.0} of {1:0.0} m/s: start running earlier, full speed takes 0.3 s": [
-    "src/Modes/StrafeJumpMode.cs:470"
+    "src/Modes/StrafeJumpMode.cs:472"
   ],
   "Too slow — the entry survived": [
     "src/Modes/MapModes.cs:543"
@@ -9216,7 +9245,7 @@
     "src/UI/DrillPreview.cs:207"
   ],
   "TRANSFER": [
-    "src/Agents/AgentDrills.cs:318"
+    "src/Agents/AgentDrills.cs:319"
   ],
   "Translated by the community · fixes welcome on ValTrainer's GitHub": [
     "src/UI/SettingsScreen.cs:273"
@@ -9494,7 +9523,7 @@
     "src/Agents/AgentDrills.cs:285"
   ],
   "Use {0}, then take the fight.": [
-    "src/Agents/AgentDrills.cs:290"
+    "src/Agents/AgentDrills.cs:291"
   ],
   "USED": [
     "src/Modes/DefenseModes.cs:657",
@@ -9700,7 +9729,7 @@
     "src/UI/SettingsScreen.cs:835"
   ],
   "Veteran": [
-    "src/Core/Difficulty.cs:37",
+    "src/Core/Difficulty.cs:39",
     "src/UI/ProgressWidgets.cs:596"
   ],
   "Veteran controller who calls in smokes, fire and an orbital strike from above.": [
@@ -9722,6 +9751,21 @@
   ],
   "Viewmodel (first-person gun)": [
     "src/UI/SettingsScreen.cs:523"
+  ],
+  "Viper  —  {0} · Viper's Pit": [
+    "src/Modes/TacticalModes.cs:50"
+  ],
+  "Viper's Pit": [
+    "src/Modes/TacticalModes.cs:45"
+  ],
+  "VIPER'S PIT COLLAPSED": [
+    "src/Modes/TacticalModes.cs:146"
+  ],
+  "Viper's Pit: collapsed": [
+    "src/Modes/TacticalModes.cs:561"
+  ],
+  "Viper's Pit: up": [
+    "src/Modes/TacticalModes.cs:561"
   ],
   "virtual GPU": [
     "src/Core/SysInfo.cs:76"
@@ -9791,10 +9835,10 @@
     "src/UI/SettingsScreen.cs:635"
   ],
   "Walked / crouched across": [
-    "src/Modes/StrafeJumpMode.cs:541"
+    "src/Modes/StrafeJumpMode.cs:543"
   ],
   "WALKING — {0} cuts you to {1:0.0} m/s: run across": [
-    "src/Modes/StrafeJumpMode.cs:467"
+    "src/Modes/StrafeJumpMode.cs:469"
   ],
   "Wall sensor (up to 14 m away) listening to a 9 × 8 m area in front of it. Running or shooting inside it sets off a concussion (2.5 s). Walking past is silent.": [
     "src/Modes/DefenseKit.cs:43"
@@ -10008,7 +10052,7 @@
     "src/Modes/SensFinderCompare.cs:425"
   ],
   "Wins: detonation / kills": [
-    "src/Modes/TacticalModes.cs:451"
+    "src/Modes/TacticalModes.cs:576"
   ],
   "WIRED": [
     "src/Warmup/LockInCheckIn.cs:198"
@@ -10050,7 +10094,7 @@
     "src/Warmup/LockInMatchLog.cs:299"
   ],
   "Won after dying": [
-    "src/Modes/TacticalModes.cs:452"
+    "src/Modes/TacticalModes.cs:577"
   ],
   "Won {0} · lost {1} · timed out {2}": [
     "src/Modes/StrafeDuelMode.cs:221"
@@ -10114,17 +10158,17 @@
     "src/Modes/DefenseSound.cs:527",
     "src/Modes/MapModes.cs:122",
     "src/Modes/MapModes.cs:558",
-    "src/Modes/TacticalModes.cs:382",
-    "src/Modes/TacticalModes.cs:711"
+    "src/Modes/TacticalModes.cs:504",
+    "src/Modes/TacticalModes.cs:843"
   ],
   "You died": [
     "src/Analysis/InsightsBuilder.cs:352"
   ],
   "YOU DIED — he hit you anyway: cross further from his crosshair (jump at the edge)": [
-    "src/Modes/StrafeJumpMode.cs:457"
+    "src/Modes/StrafeJumpMode.cs:459"
   ],
   "YOU DIED — the Op saw too much of you": [
-    "src/Modes/MovementPlusOp.cs:486"
+    "src/Modes/MovementPlusOp.cs:489"
   ],
   "YOU DIED — they hit first": [
     "src/Modes/MovementModes.cs:199"
@@ -10190,7 +10234,7 @@
     "src/UI/ProfileSensHistory.cs:181"
   ],
   "YOU SLOWED DOWN IN THE OPEN — {0:0.0} m/s: keep the key down until you're in cover": [
-    "src/Modes/StrafeJumpMode.cs:471"
+    "src/Modes/StrafeJumpMode.cs:473"
   ],
   "You start moving {0:0} ms later than your raw reaction time (flick onset {1:0} ms vs {2:0} ms in the Reaction Test)": [
     "src/Analysis/Assess.cs:460"
@@ -10539,7 +10583,7 @@
     "src/Analysis/RunSummary.cs:77"
   ],
   "Your spot: {0}": [
-    "src/Modes/TacticalModes.cs:436"
+    "src/Modes/TacticalModes.cs:560"
   ],
   "Your stars are placed from a top-down view of the map.": [
     "src/Agents/AgentRoster.cs:160"
@@ -10640,6 +10684,9 @@
   "{0:0.0} corrections": [
     "src/Analysis/Assess.cs:182"
   ],
+  "{0:0.0} m": [
+    "src/Modes/TacticalModes.cs:591"
+  ],
   "{0:0.0} m off": [
     "src/Modes/Agents/ControllerDraw.cs:633"
   ],
@@ -10662,7 +10709,7 @@
     "src/Modes/Agents/DuelistDrills.cs:388"
   ],
   "{0:0.0} s avg": [
-    "src/Modes/TacticalModes.cs:743"
+    "src/Modes/TacticalModes.cs:875"
   ],
   "{0:0.0} s of enemy sight lines": [
     "src/Modes/Agents/ControllerDrills.cs:632"
@@ -10746,7 +10793,7 @@
   ],
   "{0:0} ms (shorter = safer)": [
     "src/Modes/MovementPlusModes.cs:239",
-    "src/Modes/StrafeJumpMode.cs:533"
+    "src/Modes/StrafeJumpMode.cs:535"
   ],
   "{0:0} ms after the throw": [
     "src/Modes/MapModes.cs:612"
@@ -10881,7 +10928,7 @@
     "src/Modes/DefenseModes.cs:710"
   ],
   "{0:0}% of run speed": [
-    "src/Modes/StrafeJumpMode.cs:534"
+    "src/Modes/StrafeJumpMode.cs:536"
   ],
   "{0:0}% of shots were fired while moving": [
     "src/Analysis/RunSummary.cs:135"
@@ -10998,7 +11045,7 @@
     "src/Modes/Agents/ControllerDraw.cs:391"
   ],
   "{0}  ·  switch: {1}": [
-    "src/Modes/TacticalModes.cs:426"
+    "src/Modes/TacticalModes.cs:548"
   ],
   "{0}  ·  {1} OF {2} LEFT TO MARK": [
     "src/Modes/Agents/ControllerDraw.cs:377"
@@ -11631,7 +11678,7 @@
     "src/Modes/SensFinderCompare.cs:499"
   ],
   "{0} · {1:0.0}s after sound": [
-    "src/Modes/TacticalModes.cs:454"
+    "src/Modes/TacticalModes.cs:579"
   ],
   "{0} · {1} ({2} corner)|{0} · {1} ({2} corners)": [
     "src/Modes/DefenseSound.cs:566"
@@ -11673,10 +11720,10 @@
     "src/Analysis/Assess.cs:291"
   ],
   "{0} — Post-Plant": [
-    "src/Modes/TacticalModes.cs:32"
+    "src/Modes/TacticalModes.cs:50"
   ],
   "{0} — Retake": [
-    "src/Modes/TacticalModes.cs:517"
+    "src/Modes/TacticalModes.cs:649"
   ],
   "{0}% of {1}, over the drills you have history for.": [
     "src/Warmup/WarmupData.cs:278",
@@ -11752,7 +11799,7 @@
     "src/Modes/Agents/InitiatorDrill.cs:609"
   ],
   "{0}: one precise tap at a time, reset between shots.": [
-    "src/Agents/AgentDrills.cs:289"
+    "src/Agents/AgentDrills.cs:290"
   ],
   "{0}: pop the flash": [
     "src/Modes/Agents/InitiatorDrill.cs:611"
@@ -11764,7 +11811,7 @@
     "src/Modes/Agents/InitiatorDrill.cs:610"
   ],
   "{0}: scope early, crosshair where they'll appear, one clean shot.": [
-    "src/Agents/AgentDrills.cs:288"
+    "src/Agents/AgentDrills.cs:289"
   ],
   "{0}: searched {1:0}–{2:0} cm/360": [
     "src/Modes/SensFinderDraw.cs:116"

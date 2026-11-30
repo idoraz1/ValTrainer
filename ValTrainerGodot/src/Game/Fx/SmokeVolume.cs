@@ -24,6 +24,12 @@ public sealed class SmokeVolume
     /// <summary>Metres of smoke a sight line may cross before it is blocked.</summary>
     public const float SeeThrough = 1.5f;
 
+    /// <summary>This volume's own see-through distance (m of it a sight line may cross). <see cref="SeeThrough"/> for
+    /// normal smokes; a huge, thin cloud (Viper's Pit) lets people inside see each other a few metres further.</summary>
+    public float SeeThroughM = SeeThrough;
+    /// <summary>Scale of the inside-the-smoke screen fog (<see cref="SmokeScreenFog"/>); a thin cloud you fight in uses less.</summary>
+    public float ScreenFog = 1f;
+
     public SmokeShape Shape = SmokeShape.Sphere;
     /// <summary>Sphere centre (world).</summary>
     public Vector3 Center;
@@ -124,16 +130,19 @@ public sealed class SmokeVolume
     }
 
     /// <summary>Does this smoke alone block a→b?</summary>
-    public bool Blocks(Vector3 a, Vector3 b, float now, bool full = false) => Inside(a, b, now, full) > SeeThrough;
+    public bool Blocks(Vector3 a, Vector3 b, float now, bool full = false) => Inside(a, b, now, full) > SeeThroughM;
 
-    /// <summary>Is the sight line a→b blocked by these smokes (sphere chords add up)?</summary>
+    /// <summary>Is the sight line a→b blocked by these smokes? Sphere chords add up, each as a share of its own
+    /// see-through distance (all normal smokes: metres against <see cref="SeeThrough"/>).</summary>
     public static bool Blocks(IReadOnlyList<SmokeVolume> smokes, Vector3 a, Vector3 b, float now, bool full = false)
     {
         float sum = 0f;
         for (int i = 0; i < smokes.Count; i++)
         {
-            sum += smokes[i].Inside(a, b, now, full);
-            if (sum > SeeThrough) return true;
+            float m = smokes[i].Inside(a, b, now, full);
+            if (m <= 0f) continue;
+            sum += m / Mathf.Max(0.01f, smokes[i].SeeThroughM);
+            if (sum > 1f) return true;
         }
         return false;
     }

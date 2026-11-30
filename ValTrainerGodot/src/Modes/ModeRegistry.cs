@@ -58,6 +58,7 @@ public static class ModeRegistry
         ["mobility"] = a => new MobilityEntryMode(a),
         ["chamber"] = a => new ChamberMode(a),
         ["anchor"] = a => new AnchorMode(a),
+        ["postplant"] = a => new PostPlantMode(a), // postplant:viper = Viper's Pit (suggested on Discord)
     };
 
     /// <summary>Factory for a mode key: "flick", or "base:argument" for drills in <see cref="WithArg"/> ("flashpeek" alone = default argument).</summary>

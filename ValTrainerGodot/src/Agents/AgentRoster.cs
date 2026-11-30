@@ -199,7 +199,7 @@ public static class AgentRoster
             A("C", "Snake Bite", L.N("A canister that leaves a damaging acid pool."), "postplant"),
             A("Q", "Poison Cloud", L.N("A gas emitter you switch on and off, fuelled by your toxin."), "smokeexec:viper"),
             A("E", "Toxic Screen", L.N("A long gas wall that runs straight through walls, toggled with fuel."), "smokeexec:viper"),
-            A("X", "Viper's Pit", L.N("A huge toxic cloud that hides you and drains enemies inside."), "postplant"),
+            A("X", "Viper's Pit", L.N("A huge toxic cloud that hides you and drains enemies inside."), "postplant:viper"),
             A("", "Toxic", L.N("Your gas eats away at enemies' health while they stay in it.")),
         }),
 

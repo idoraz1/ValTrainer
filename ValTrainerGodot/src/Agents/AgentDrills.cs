@@ -284,6 +284,7 @@ public static class AgentRoutines
             "smokeexec" => L.F($"Smoke off their sightlines with {ab}, then take the site through the gaps."),
             "mobility" => L.F($"Use {ab} to get in fast, stop, and win the first duel."),
             "anchor" => L.F($"Set up {ab}, hold your angle and stall the push until it breaks."),
+            "postplant" => L.F($"Stay inside {ab}: they only see you up close, so let them walk into your crosshair."),
             "chamber" => AgentDrills.Arg(key) == "tdf"
                 ? L.F($"{AgentRoster.ArgName("tdf")}: scope early, crosshair where they'll appear, one clean shot.")
                 : L.F($"{AgentRoster.ArgName("headhunter")}: one precise tap at a time, reset between shots."),
@@ -308,7 +309,7 @@ public static class AgentRoutines
         "jumppeek" => L.N("JUMP"),
         "strafejump" => L.N("CROSS"),
         "jigglepeek" => L.N("JIGGLE"),
-        "postplant" => L.N("POST"),
+        "postplant" => AgentDrills.Arg(key) == "viper" ? L.N("PIT") : L.N("POST"),
         "retake" => L.N("RETAKE"),
         "sound" => L.N("SOUND"),
         "siteclear" => L.N("CLEAR"),
