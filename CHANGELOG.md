@@ -8,6 +8,8 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+## [1.25.0] - 2026-11-30
+
 ### Added
 - Viper's Pit, a new Viper drill (suggested on Discord): hold the spike inside Viper's ultimate while defenders retake. A huge toxic cloud covers the site, and everyone in it sees only about 8 m, so they can't see you from outside and every fight is close and sudden: wait in the gas and let them walk into your crosshair. Defenders in the cloud lose health over time (down to 100). One more defender pushes than in Post-Plant. Stay out of the cloud for 8 s and it collapses. It plays like Post-Plant on the real map sites, and the results add your kills inside the Pit, the rounds you kept it up and your average kill distance. Find it on Viper's page in Agents (her X ability). The cloud's size, how far you see in it and the toxin are our own approximations, not measured from the game.
 
@@ -441,7 +443,8 @@ The first public release of ValTrainer, a free aim, movement and utility trainer
   - Numbers always use "." as the decimal point, whatever your Windows region settings, and user names with non-English characters work.
   - A damaged settings or stats file is kept as `*.corrupt` and ValTrainer starts fresh instead of crashing.
 
-[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.24.0...HEAD
+[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.25.0...HEAD
+[1.25.0]: https://github.com/idoraz1/ValTrainer/compare/v1.24.0...v1.25.0
 [1.24.0]: https://github.com/idoraz1/ValTrainer/compare/v1.23.0...v1.24.0
 [1.23.0]: https://github.com/idoraz1/ValTrainer/compare/v1.22.0...v1.23.0
 [1.22.0]: https://github.com/idoraz1/ValTrainer/compare/v1.21.0...v1.22.0
