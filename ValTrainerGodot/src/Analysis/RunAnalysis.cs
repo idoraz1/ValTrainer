@@ -88,7 +88,8 @@ static class RunAnalysis
         return list;
     }
 
-    /// <summary>One analysed spray (≥ 10 bullets): V = mean vertical error of bullets 4–15 (+ = high), H = their RMS sideways error.</summary>
+    /// <summary>One analysed spray (≥ 10 bullets): V = mean vertical error of bullets 4–10 (+ = high), H = their RMS sideways
+    /// error beyond the gun's own random spread (<see cref="SprayRandomYawVar"/>).</summary>
     internal readonly record struct SprayInfo(float T0, float T1, int Bullets, float V, float H, float DelayMs);
 
     internal static List<SprayInfo> Sprays(Prep p)
@@ -850,7 +851,7 @@ static class RunAnalysis
     }
 
     // =====================================================================================================
-    // A5. Spray (sprays of ≥ 10 bullets; bullets 4–15)
+    // A5. Spray (sprays of ≥ 10 bullets; bullets 4–10)
     // =====================================================================================================
 
     /// <summary>
@@ -868,6 +869,25 @@ static class RunAnalysis
         static float Climb(WeaponDef g) => (g.PitchAt(12) - g.PitchAt(3)) * g.MaxRps / 9f;
         float c = Climb(w), v = Climb(Weapons.Vandal);
         return float.IsFinite(c) && v > 0 ? Math.Clamp(5.5f * c / v, 1.5f, 9f) : 5.5f;
+    }
+
+    /// <summary>Spray bullets the metrics use: 0-based [SprayFrom, SprayTo) = bullets 4–10.</summary>
+    public const int SprayFrom = 3, SprayTo = 10;
+
+    static WeaponDef SprayGun(string mode, string? weapon) =>
+        (Weapons.Parse(weapon) is { } k ? Weapons.Get(k) : null) ?? (mode == "spray_phantom" ? Weapons.Phantom : Weapons.Vandal);
+
+    /// <summary>
+    /// Expected squared sideways offset (deg²) that the error cone alone gives bullet <paramref name="index"/> (0-based) of a
+    /// held spray: cone radius R = the gun's Spread table at that bullet. Standing shots put the bullet at radius R·u² (u
+    /// uniform, <see cref="ValTrainer.Game.PlayerView.Spread"/>), so E[x²] = R²·E[u⁴]/2 = R²/10; moving shots are uniform
+    /// over the disc, R²/4. Hip fire; aimed (×1.15 − 0.13 on the rifles: 1.0° → 1.02°) and crouched cones differ a little,
+    /// and a spray that starts warm has a wider cone, so this slightly under- or over-states the random part.
+    /// </summary>
+    public static float SprayRandomYawVar(WeaponDef gun, int index, bool accurate)
+    {
+        float r = WeaponDef.Lerp(gun.Spread, index);
+        return r * r * (accurate ? 0.1f : 0.25f);
     }
 
     static void Spray(Prep p, Dictionary<string, float> m, List<SprayInfo>? info = null)
@@ -893,12 +913,23 @@ static class RunAnalysis
             return;
         }
         float required = SprayRequired(t.Mode, t.Weapon); // °/s of climb the hand must cancel
+        var gun = SprayGun(t.Mode, t.Weapon);
         var vs = new List<float>(); var hs = new List<float>(); var delays = new List<float>();
         foreach (var s in used)
         {
-            var tail = s.Skip(3).Take(12).ToList();
+            // Bullets 4–10 (1.25; was 4–15): the length people actually spray in VALORANT, where the climb is (Vandal 7.6° by
+            // bullet 8). Sideways: only what the hand could have countered. Every bullet also lands somewhere random in the
+            // gun's error cone, which nobody can control, so its expected share is taken out (a perfect hand scores 0, not
+            // ≈0.3°, which kept Radiant out of reach before).
+            var tail = s.Skip(SprayFrom).Take(SprayTo - SprayFrom).ToList();
             vs.Add(tail.Average(b => b.ErrPitch));
-            hs.Add(MathF.Sqrt(tail.Average(b => b.ErrYaw * b.ErrYaw)));
+            float raw = 0, rnd = 0;
+            for (int k = 0; k < tail.Count; k++)
+            {
+                raw += tail[k].ErrYaw * tail[k].ErrYaw;
+                rnd += SprayRandomYawVar(gun, SprayFrom + k, tail[k].Accurate);
+            }
+            hs.Add(MathF.Sqrt(MathF.Max(0f, (raw - rnd) / tail.Count)));
             // Compensation delay: downward hand speed ≥ 0.5 × required for 50 ms.
             int i0 = p.Gi(s[0].T), i1 = p.Gi(s[^1].T + 0.1);
             int run = 0, found = -1;

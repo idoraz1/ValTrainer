@@ -211,11 +211,12 @@ static class Assess
                 : L.F($"{e:0.0}° off on first sight, {Signed(p)}° vertical");
             Put(Skill.CrosshairPlacement, t, float.IsNaN(e) ? 0.5f * Conf(n, 15) : Conf(n, 15), n, head);
         }
-        // Spray: 0.4 |V|, 0.3 H, 0.3 compensation delay.
+        // Spray (1.25): 0.45 |V|, 0.35 compensation delay, 0.2 H. The vertical climb is fixed and learnable (Vandal 7.6° by
+        // bullet 8 against a 1° random cone); the sideways drift picks its side at random, so it can only be reacted to.
         {
             float n = N(m, "spray.n");
-            float t = Comp((B("spray |V|°", V(m, "spray.v_abs"), Bench.SprayV), .4f), (B("spray H°", V(m, "spray.h"), Bench.SprayH), .3f),
-                (B("pull delay ms", V(m, "spray.delay_ms"), Bench.CompDelayMs, Bench.CompDelayCap), .3f));
+            float t = Comp((B("spray |V|°", V(m, "spray.v_abs"), Bench.SprayV), .45f), (B("spray H°", V(m, "spray.h"), Bench.SprayH), .2f),
+                (B("pull delay ms", V(m, "spray.delay_ms"), Bench.CompDelayMs, Bench.CompDelayCap), .35f));
             var parts = new List<string>();
             if (!float.IsNaN(V(m, "spray.v_abs"))) parts.Add(L.F($"{V(m, "spray.v_abs"):0.0}° vertical"));
             if (!float.IsNaN(V(m, "spray.h"))) parts.Add(L.F($"{V(m, "spray.h"):0.0}° sideways"));
@@ -644,7 +645,7 @@ static class Assess
             Add("SPRAY_VERT", Skill.SprayControl, svAbs > 1.8f ? 2 : 1, sn, 8,
                 L.T(!vert ? "Late recoil compensation" : mixed ? "Inconsistent recoil control" : high ? "Spray climbs over the target" : "Over-pulling your spray"),
                 !vert ? L.F($"You started pulling down {sd:0} ms into the spray (aim for under 300 ms)")
-                    : L.F($"Bullets 4–15 {where}") + (float.IsNaN(sd) ? "" : L.F($"; you started pulling {sd:0} ms in")),
+                    : L.F($"Bullets 4–10 {where}") + (float.IsNaN(sd) ? "" : L.F($"; you started pulling {sd:0} ms in")),
                 L.T(!vert ? "You wait for the climb before reacting to it, so the first bullets after the opener already go high."
                     : mixed ? "Your pull changes from spray to spray — sometimes too little, sometimes too much — so the pattern never settles."
                     : high ? "You start pulling down too late or not hard enough, so the climb carries bullets 4+ over the target."
@@ -653,11 +654,11 @@ static class Assess
                     : high || !vert ? highFix
                     : new[] { L.T("Pull less: match the climb, don't beat it."), L.T("Ease off the pull after bullet 10 — the climb flattens out."), L.T("Watch the chart after each spray and match the grey pattern in reverse.") },
                 new[] { "spray_vandal", "spray_phantom" },
-                !vert ? L.F($"you started pulling down {sd:0} ms into each spray") : L.F($"bullets 4–15 of your sprays {where}"),
+                !vert ? L.F($"you started pulling down {sd:0} ms into each spray") : L.F($"bullets 4–10 of your sprays {where}"),
                 unit: L.T("sprays"));
         }
-        if (sh > 0.9f)
-            Add("SPRAY_HORIZ", Skill.SprayControl, sh > 1.4f ? 2 : 1, sn, 8,
+        if (sh > 0.85f) // 1.25: random cone taken out (was 0.9 / 1.4 with it)
+            Add("SPRAY_HORIZ", Skill.SprayControl, sh > 1.35f ? 2 : 1, sn, 8,
                 L.T("Spray drifts sideways"),
                 L.F($"Late bullets scattered {sh:0.0}° left-right"),
                 L.T("You're not countering the sideways drift that starts around bullet 8."),
@@ -716,7 +717,7 @@ static class Assess
                 Skill.CrosshairPlacement => float.IsNaN(V(m, "xhair.err_deg")) ? L.F($"Great crosshair height ({rank} level): enemies appear within {MathF.Abs(V(m, "xhair.pitch_deg")):0.0}° of head level.")
                     : L.F($"Great crosshair placement ({rank} level): enemies appear only {V(m, "xhair.err_deg"):0.0}° from your crosshair."),
                 Skill.SprayControl => float.IsNaN(vAbs) ? L.F($"Good spray control ({rank} level).")
-                    : L.F($"Good spray control ({rank} level): bullets 4–15 stay within {vAbs:0.0}° vertically."),
+                    : L.F($"Good spray control ({rank} level): bullets 4–10 stay within {vAbs:0.0}° vertically."),
                 Skill.Movement => L.F($"Disciplined movement ({rank} level): {V(m, "move.counter_pct"):0}% of stops counter-strafed."),
                 Skill.Utility => float.IsNaN(turnMs) ? L.F($"Sharp flash dodging ({rank} level): you beat {V(m, "flash.dodge_pct"):0}% of flashes.")
                     : L.F($"Sharp flash dodging ({rank} level): you turn away in {turnMs:0} ms."),

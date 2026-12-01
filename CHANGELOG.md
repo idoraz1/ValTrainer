@@ -8,6 +8,14 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+### Changed
+- Fairer spray control grades in the coach (suggested on Discord). We checked the game's recoil data: the upward climb is fixed and big (the Vandal climbs 7.6° by its 8th bullet, while its random spread is only 1°), so pulling down is a real skill and stays in the coach. The sideways drift picks its side at random, though, and every bullet also lands somewhere random in the gun's spread, which nobody can control. So the coach now:
+  - takes the gun's own random spread out of the sideways score, so it only counts drift you could have countered (before, even a perfect hand scored 0.3° sideways and could never reach Radiant);
+  - weighs the pull-down more (how high or low your spray lands and how early you start pulling) and the sideways drift less;
+  - grades bullets 4–10 instead of 4–15, the length people actually spray in VALORANT.
+
+  Spray grades move up a little for most players; late pull-downs still grade low.
+
 ## [1.25.0] - 2026-11-30
 
 ### Added

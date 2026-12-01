@@ -76,7 +76,7 @@ public static class CoachFake
     static readonly Diagnosis SprayVert = new(
         "SPRAY_VERT", Skill.SprayControl, Severity.Tip,
         "Start pulling down a little earlier",
-        "Bullets 4–15 landed 0.7° high; you started pulling 310 ms into the spray.",
+        "Bullets 4–10 landed 0.7° high; you started pulling 310 ms into the spray.",
         "The Vandal kicks hardest on bullets 2–6. Starting the pull late means you spend the spray catching up.",
         new[] { "Start pulling by bullet 2–3, then keep it steady.", "Watch the first five bullets, not the target." },
         new[] { "spray_vandal" }, 11);
@@ -111,7 +111,7 @@ public static class CoachFake
             new(Skill.Tracking, 1.18f, 0.66f, 96, "39% on target · trailing by 0.6° (170 ms)"),
             new(Skill.Reaction, 2.30f, 0.74f, 30, "Median 214 ms — faster than most Diamonds"),
             new(Skill.CrosshairPlacement, 0.35f, 0.71f, 38, "Enemies appear 2.9° above your crosshair"),
-            new(Skill.SprayControl, 1.55f, 0.55f, 11, "Bullets 4–15 land 0.7° high · clean side-to-side"),
+            new(Skill.SprayControl, 1.55f, 0.55f, 11, "Bullets 4–10 land 0.7° high · clean side-to-side"),
             new(Skill.Movement, 0.60f, 0.69f, 45, "28% of stops counter-strafed · 232 ms average stop"),
             new(Skill.Utility, -1f, 0f, 0, ""),
         };

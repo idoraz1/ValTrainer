@@ -108,8 +108,8 @@ static class RunSummary
                 if (float.IsNaN(v)) break;
                 float t = a.Ratings.TryGetValue(Skill.SprayControl, out var r) ? r.Tier : float.NaN;
                 if (issue) return (L.F($"Over {n:0} sprays your recoil control was {Bench.RankUi(t)} level"), t >= tier - 0.5f);
-                return (v >= 0 ? L.F($"Over {n:0} sprays, bullets 4–15 landed {MathF.Abs(v):0.0}° high with {h:0.0}° of sideways scatter ({Bench.RankUi(t)} level)")
-                    : L.F($"Over {n:0} sprays, bullets 4–15 landed {MathF.Abs(v):0.0}° low with {h:0.0}° of sideways scatter ({Bench.RankUi(t)} level)"), t >= tier - 0.5f);
+                return (v >= 0 ? L.F($"Over {n:0} sprays, bullets 4–10 landed {MathF.Abs(v):0.0}° high with {h:0.0}° of sideways drift ({Bench.RankUi(t)} level)")
+                    : L.F($"Over {n:0} sprays, bullets 4–10 landed {MathF.Abs(v):0.0}° low with {h:0.0}° of sideways drift ({Bench.RankUi(t)} level)"), t >= tier - 0.5f);
             }
             case "reaction":
             {

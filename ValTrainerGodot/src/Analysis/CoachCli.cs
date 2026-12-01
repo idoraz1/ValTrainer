@@ -562,6 +562,29 @@ public static class CoachCli
         // faster than the Vandal's 5.5° in 0.92 s (the pre-1.24 estimates had it at about half the Vandal's), so it now needs
         // ≈5.8°/s; the Odin stays at the 9°/s cap.
         Ok(spectre > 5.5f && spectre < 6.3f && odin > 5.5f && odin <= 9f, F($"spray climb per gun: Vandal 5.5 < Spectre {spectre:0.0}°/s < Odin {odin:0.0}°/s"));
+
+        // 1.25: the spray H metric takes out the error cone's own sideways scatter. Its expected value must match what the
+        // game's cone sampler actually produces (standing and moving), or a perfect hand would still score above 0.
+        var rng = new Random(7);
+        foreach (bool acc in new[] { true, false })
+            for (int k = RunAnalysis.SprayFrom; k < RunAnalysis.SprayTo; k++)
+            {
+                float cone = WeaponDef.Lerp(Weapons.Vandal.Spread, k);
+                double sum = 0; const int draws = 20000;
+                for (int i = 0; i < draws; i++)
+                {
+                    var d = PlayerView.Spread(new Vector3(0, 0, -1), cone, rng, uniform: !acc);
+                    float yaw = Mathf.RadToDeg(Mathf.Atan2(d.X, -d.Z));
+                    sum += yaw * yaw;
+                }
+                float sim = (float)(sum / draws), model = RunAnalysis.SprayRandomYawVar(Weapons.Vandal, k, acc);
+                if (MathF.Abs(sim - model) > 0.06f * model)
+                {
+                    Ok(false, F($"spray random sideways: bullet {k + 1} {(acc ? "standing" : "moving")} cone {cone:0.00}° gives {sim:0.0000} deg², model {model:0.0000}"));
+                    return;
+                }
+            }
+        Ok(true, "spray random sideways: the H correction matches the game's error cone (bullets 4–10, standing and moving)");
     }
 
     /// <summary>"--recordings-selftest": the Rewind recordings keep rules (RecordingStore) on a throwaway temp folder:

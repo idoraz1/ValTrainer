@@ -137,7 +137,7 @@ public static class CoachSkills
         Skill.Tracking => L.N("Keeping the crosshair on a strafing target: time on target, lag behind it and how fast you re-acquire after a reversal."),
         Skill.Reaction => L.N("Raw reaction time to a visual cue (Reaction Test)."),
         Skill.CrosshairPlacement => L.N("Where your crosshair already is when an enemy appears: distance to the head and how far below it you hold."),
-        Skill.SprayControl => L.N("Pulling down against recoil: how far bullets 4–15 drift vertically and sideways, and how early you start pulling."),
+        Skill.SprayControl => L.N("Pulling down against recoil: how far bullets 4–10 drift vertically, how early you start pulling, and sideways drift beyond the gun's own random spread."),
         Skill.Movement => L.N("Stopping before you shoot: counter-strafe use, stop time and shots fired while moving."),
         Skill.Utility => L.N("Dodging flashes: how fast you turn away from the audio cue and how often you still get blinded."),
         _ => "",

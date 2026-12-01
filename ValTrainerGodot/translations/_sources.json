@@ -56,13 +56,13 @@
     "src/UI/ProgressWidgets.cs:616"
   ],
   ", by {0:0.0}° on average": [
-    "src/Analysis/Assess.cs:339"
+    "src/Analysis/Assess.cs:340"
   ],
   ", monitor #{0}": [
     "src/Warmup/LockInSetupCheck.cs:145"
   ],
   ", with {0:0}% counter-strafed": [
-    "src/Analysis/Assess.cs:621"
+    "src/Analysis/Assess.cs:622"
   ],
   ".NET RUNTIME — MIT LICENSE (https://github.com/dotnet/runtime)": [
     "src/UI/AboutLicenses.cs:88"
@@ -170,16 +170,16 @@
     "src/Modes/SensFinderSetup.cs:283"
   ],
   "; average stop {0:0} ms to accurate speed (best ≈ 70)": [
-    "src/Analysis/Assess.cs:620"
+    "src/Analysis/Assess.cs:621"
   ],
   "; you also ran {0:0.00}° ahead of it on average": [
-    "src/Analysis/Assess.cs:516"
+    "src/Analysis/Assess.cs:517"
   ],
   "; you started pulling {0:0} ms in": [
-    "src/Analysis/Assess.cs:647"
+    "src/Analysis/Assess.cs:648"
   ],
   "; {0:0}% within 0.1 s of starting to stop": [
-    "src/Analysis/Assess.cs:602"
+    "src/Analysis/Assess.cs:603"
   ],
   "[{0}] {1} — placed": [
     "src/Modes/DefenseModes.cs:597"
@@ -431,7 +431,7 @@
     "src/Agents/AgentRoster.cs:113"
   ],
   "A tight grip or fingertip-only aiming adds tremor and constant over-corrections.": [
-    "src/Analysis/Assess.cs:533"
+    "src/Analysis/Assess.cs:534"
   ],
   "A trap that slows enemies who walk into its range.": [
     "src/Agents/AgentRoster.cs:209"
@@ -564,10 +564,10 @@
     "src/UI/ProfileSensHistory.cs:291"
   ],
   "Accurate first motions: your flicks land within {0:0}% of the distance.": [
-    "src/Analysis/Assess.cs:732"
+    "src/Analysis/Assess.cs:733"
   ],
   "Accurate flicks ({0} level): they land within {1:0}% of the distance.": [
-    "src/Analysis/Assess.cs:711"
+    "src/Analysis/Assess.cs:712"
   ],
   "ACD": [
     "src/Game/Bots/StrafePlanner.cs:34"
@@ -648,19 +648,19 @@
     "src/Agents/AgentRoster.cs:233"
   ],
   "After every kill, reset the crosshair to head level — not down.": [
-    "src/Analysis/Assess.cs:571"
+    "src/Analysis/Assess.cs:572"
   ],
   "after level {0}": [
     "src/UI/SkinPicker.cs:503"
   ],
   "After the flick you needed {0:0} ms and {1:0.0} corrections to settle (typical for {2}: {3:0} ms, {4:0.0})": [
-    "src/Analysis/Assess.cs:380"
+    "src/Analysis/Assess.cs:381"
   ],
   "After the flick you needed {0:0} ms to settle (typical for {1}: {2:0} ms)": [
-    "src/Analysis/Assess.cs:379"
+    "src/Analysis/Assess.cs:380"
   ],
   "After the target changes direction your correction comes late or overshoots, so you spend time off target.": [
-    "src/Analysis/Assess.cs:548"
+    "src/Analysis/Assess.cs:549"
   ],
   "AGENT": [
     "src/UI/BugReport.cs:334"
@@ -756,7 +756,7 @@
     "src/Modes/Agents/ControllerKit.cs:77"
   ],
   "Aim to land about 90% of the way there and finish with one small micro-adjustment.": [
-    "src/Analysis/Assess.cs:320"
+    "src/Analysis/Assess.cs:321"
   ],
   "Aim training is your biggest lever.": [
     "src/Analysis/CoachCalibration.cs:169"
@@ -1351,7 +1351,7 @@
     "src/UI/MenuScreen.cs:463"
   ],
   "Brake early: the second half of the flick should feel like slowing down, not pushing.": [
-    "src/Analysis/Assess.cs:321"
+    "src/Analysis/Assess.cs:322"
   ],
   "Brass & Navy": [
     "src/Game/Skins/SkinLooks.cs:120"
@@ -1405,11 +1405,11 @@
   "Bullet FX": [
     "src/UI/SkinPreview.cs:518"
   ],
-  "bullets 4–15 of your sprays {0}": [
-    "src/Analysis/Assess.cs:656"
+  "bullets 4–10 of your sprays {0}": [
+    "src/Analysis/Assess.cs:657"
   ],
-  "Bullets 4–15 {0}": [
-    "src/Analysis/Assess.cs:647"
+  "Bullets 4–10 {0}": [
+    "src/Analysis/Assess.cs:648"
   ],
   "Bullets on target": [
     "src/Modes/RecoilModes.cs:171"
@@ -1548,7 +1548,7 @@
     "src/Modes/Agents/HushKit.cs:418"
   ],
   "Chasing the target instead of matching it": [
-    "src/Analysis/Assess.cs:495"
+    "src/Analysis/Assess.cs:496"
   ],
   "CHECK": [
     "src/Modes/SensFinderDraw.cs:193"
@@ -1618,7 +1618,7 @@
     "src/Modes/MovementPlusModes.cs:210"
   ],
   "Clean micro-adjustments ({0} level): you settle on the head in {1:0} ms.": [
-    "src/Analysis/Assess.cs:713"
+    "src/Analysis/Assess.cs:714"
   ],
   "CLEAN PEEK — he couldn't get the shot off": [
     "src/Modes/MovementPlusModes.cs:178"
@@ -1636,7 +1636,7 @@
     "src/Warmup/LockInWidgets.cs:14"
   ],
   "Clear one angle at a time, keeping the crosshair glued to the edge.": [
-    "src/Analysis/Assess.cs:585"
+    "src/Analysis/Assess.cs:586"
   ],
   "Clear one angle at a time; never show yourself to two at once.": [
     "src/Agents/AgentDrills.cs:254"
@@ -1722,7 +1722,7 @@
     "src/UI/SkinPicker.cs:743"
   ],
   "Clicking while the crosshair is still flying": [
-    "src/Analysis/Assess.cs:397"
+    "src/Analysis/Assess.cs:398"
   ],
   "CLOSE": [
     "src/UI/BugReport.cs:1094",
@@ -1744,7 +1744,7 @@
     "src/Modes/CrosshairFinderCore.cs:379"
   ],
   "Clumsy stops": [
-    "src/Analysis/Assess.cs:617",
+    "src/Analysis/Assess.cs:618",
     "src/UI/RewindData.cs:107"
   ],
   "CM / 360 VS PROS": [
@@ -1809,13 +1809,13 @@
     "src/UI/SettingsKeybinds.cs:20"
   ],
   "combined with shaky tracking this points to a slightly high sens — try 5% lower.": [
-    "src/Analysis/Assess.cs:527"
+    "src/Analysis/Assess.cs:528"
   ],
   "Come to a full stop, then shoot. Moving shots miss.": [
     "src/Warmup/WarmupPlan.cs:66"
   ],
   "Commit to one full motion that reaches the head; keep the micro-adjustment tiny.": [
-    "src/Analysis/Assess.cs:343"
+    "src/Analysis/Assess.cs:344"
   ],
   "Comms first": [
     "src/Warmup/LockInWidgets.cs:15"
@@ -2100,7 +2100,7 @@
     "src/Warmup/WarmupPlan.cs:65"
   ],
   "Crosshair at head height: enemies appear within {0:0.0}° vertically.": [
-    "src/Analysis/Assess.cs:735"
+    "src/Analysis/Assess.cs:736"
   ],
   "CROSSHAIR FINDER": [
     "src/Modes/CrosshairFinderDraw.cs:101"
@@ -2143,7 +2143,7 @@
     "src/Modes/CrosshairFinderMode.cs:972"
   ],
   "Crosshair too low": [
-    "src/Analysis/Assess.cs:562",
+    "src/Analysis/Assess.cs:563",
     "src/UI/RewindData.cs:102"
   ],
   "Crosshair {0:0.0}° below head height": [
@@ -2212,11 +2212,11 @@
     "src/Analysis/InsightsBuilder.cs:140"
   ],
   "Curved flicks": [
-    "src/Analysis/Assess.cs:435",
+    "src/Analysis/Assess.cs:436",
     "src/UI/RewindData.cs:101"
   ],
   "Curved flicks that end under the head": [
-    "src/Analysis/Assess.cs:435"
+    "src/Analysis/Assess.cs:436"
   ],
   "CUSTOM": [
     "src/UI/MenuScreen.cs:669",
@@ -2333,7 +2333,7 @@
     "src/Analysis/CoachCalibration.cs:167"
   ],
   "Decisive clicks: you fire {0:0} ms after reaching the target.": [
-    "src/Analysis/Assess.cs:730"
+    "src/Analysis/Assess.cs:731"
   ],
   "dedicated GPU": [
     "src/Core/SysInfo.cs:79"
@@ -2475,8 +2475,8 @@
     "src/UI/SettingsScreen.cs:566"
   ],
   "direction changes": [
-    "src/Analysis/Assess.cs:528",
-    "src/Analysis/Assess.cs:555"
+    "src/Analysis/Assess.cs:529",
+    "src/Analysis/Assess.cs:556"
   ],
   "DIRECTIONS": [
     "src/UI/RewindScreen.cs:265"
@@ -2506,7 +2506,7 @@
     "src/UI/RewindData.cs:135"
   ],
   "Disciplined movement ({0} level): {1:0}% of stops counter-strafed.": [
-    "src/Analysis/Assess.cs:720"
+    "src/Analysis/Assess.cs:721"
   ],
   "DISCORD": [
     "src/UI/MenuScreen.cs:342",
@@ -2572,7 +2572,7 @@
     "src/Modes/CrosshairFinderDraw.cs:214"
   ],
   "Don't hold a movement key while firing — tap the opposite key, then click.": [
-    "src/Analysis/Assess.cs:608"
+    "src/Analysis/Assess.cs:609"
   ],
   "Don't remind me about {0} again (and don't download it)": [
     "src/UI/MenuScreen.cs:237"
@@ -2676,7 +2676,7 @@
     "src/UI/GunPicker.cs:247"
   ],
   "Drill the rhythm: strafe, tap, shoot, strafe.": [
-    "src/Analysis/Assess.cs:626"
+    "src/Analysis/Assess.cs:627"
   ],
   "DRILLS": [
     "src/UI/AgentsScreen.cs:479",
@@ -2789,10 +2789,10 @@
     "src/Progress/Requirements.cs:129"
   ],
   "Ease off as the target slows down; don't keep pushing through.": [
-    "src/Analysis/Assess.cs:522"
+    "src/Analysis/Assess.cs:523"
   ],
   "Ease off the pull after bullet 10 — the climb flattens out.": [
-    "src/Analysis/Assess.cs:654"
+    "src/Analysis/Assess.cs:655"
   ],
   "EASIER": [
     "src/Warmup/WarmupCharts.cs:119",
@@ -2847,22 +2847,22 @@
     "src/UI/SettingsScreen.cs:215"
   ],
   "enemies appeared {0:0.0}° above your crosshair": [
-    "src/Analysis/Assess.cs:574"
+    "src/Analysis/Assess.cs:575"
   ],
   "Enemies appeared {0:0.0}° above your crosshair on average": [
-    "src/Analysis/Assess.cs:564"
+    "src/Analysis/Assess.cs:565"
   ],
   "Enemies appeared {0:0.0}° above your crosshair on average (it was below the head in {1:0}% of sightings)": [
-    "src/Analysis/Assess.cs:563"
+    "src/Analysis/Assess.cs:564"
   ],
   "enemies appeared {0:0.0}° from your crosshair": [
     "src/Analysis/RunSummary.cs:133"
   ],
   "enemies appeared {0:0.0}° to the side of your crosshair": [
-    "src/Analysis/Assess.cs:589"
+    "src/Analysis/Assess.cs:590"
   ],
   "Enemies appeared {0:0.0}° to the side of your crosshair (typical for {1}: {2:0.0}°)": [
-    "src/Analysis/Assess.cs:580"
+    "src/Analysis/Assess.cs:581"
   ],
   "Enemies can shoot her first.": [
     "src/Modes/Agents/InitiatorAbilities.cs:47"
@@ -3102,13 +3102,13 @@
     "src/Modes/MovementPlusModes.cs:27"
   ],
   "Fast flicks ({0} level).": [
-    "src/Analysis/Assess.cs:709"
+    "src/Analysis/Assess.cs:710"
   ],
   "Fast to slow: {0:0}–{1:0} cm/360": [
     "src/Modes/SensFinderSetup.cs:205"
   ],
   "Fast, accurate flicks ({0} level): they land within {1:0}% of the distance.": [
-    "src/Analysis/Assess.cs:710"
+    "src/Analysis/Assess.cs:711"
   ],
   "faster at {0}": [
     "src/Modes/SensFinderMode.cs:886"
@@ -3197,7 +3197,7 @@
     "src/UI/SettingsScreen.cs:636"
   ],
   "Fire as soon as the crosshair touches the head.": [
-    "src/Analysis/Assess.cs:420"
+    "src/Analysis/Assess.cs:421"
   ],
   "fire at least 10 bullets per spray a few times": [
     "src/Analysis/RunSummary.cs:40"
@@ -3278,13 +3278,13 @@
     "src/Modes/MapModes.cs:316"
   ],
   "flashed {0:0}%": [
-    "src/Analysis/Assess.cs:249"
+    "src/Analysis/Assess.cs:250"
   ],
   "Flashed: {0} · flash kills: {1}": [
     "src/Modes/Agents/InitiatorDrills.cs:37"
   ],
   "flashes": [
-    "src/Analysis/Assess.cs:685"
+    "src/Analysis/Assess.cs:686"
   ],
   "Flashes intercepted": [
     "src/Modes/DefenseModes.cs:719"
@@ -3332,18 +3332,18 @@
     "src/Modes/SensFinderMode.cs:886"
   ],
   "flicks": [
-    "src/Analysis/Assess.cs:349",
-    "src/Analysis/Assess.cs:449",
-    "src/Analysis/Assess.cs:470"
+    "src/Analysis/Assess.cs:350",
+    "src/Analysis/Assess.cs:450",
+    "src/Analysis/Assess.cs:471"
   ],
   "flicks and micro-adjustments were close at every step": [
     "src/Modes/SensFinderDraw.cs:160"
   ],
   "Flicks have no micro-adjustment": [
-    "src/Analysis/Assess.cs:356"
+    "src/Analysis/Assess.cs:357"
   ],
   "Flicks that end under the head": [
-    "src/Analysis/Assess.cs:435"
+    "src/Analysis/Assess.cs:436"
   ],
   "flicks {0:+0.00;-0.00} · micro {1:+0.00;-0.00} · tracking {2:+0.00;-0.00}": [
     "src/Modes/SensFinderDraw.cs:226"
@@ -3445,7 +3445,7 @@
     "src/Modes/DeathmatchMode.cs:56"
   ],
   "From bullet 8 on, watch which way the spray drifts and pull the opposite way.": [
-    "src/Analysis/Assess.cs:666"
+    "src/Analysis/Assess.cs:667"
   ],
   "FROM VALORANT": [
     "src/UI/MenuScreen.cs:648"
@@ -3571,10 +3571,10 @@
     "src/UI/CoachUi.cs:18"
   ],
   "Good spray control ({0} level).": [
-    "src/Analysis/Assess.cs:718"
-  ],
-  "Good spray control ({0} level): bullets 4–15 stay within {1:0.0}° vertically.": [
     "src/Analysis/Assess.cs:719"
+  ],
+  "Good spray control ({0} level): bullets 4–10 stay within {1:0.0}° vertically.": [
+    "src/Analysis/Assess.cs:720"
   ],
   "GOT IT": [
     "src/UI/WhatsNewPanel.cs:153"
@@ -3599,10 +3599,10 @@
     "src/Modes/RecoilModes.cs:154"
   ],
   "Great crosshair height ({0} level): enemies appear within {1:0.0}° of head level.": [
-    "src/Analysis/Assess.cs:716"
+    "src/Analysis/Assess.cs:717"
   ],
   "Great crosshair placement ({0} level): enemies appear only {1:0.0}° from your crosshair.": [
-    "src/Analysis/Assess.cs:717"
+    "src/Analysis/Assess.cs:718"
   ],
   "Green": [
     "src/Valorant/CrosshairCode.cs:79"
@@ -3757,7 +3757,7 @@
     "src/UI/SettingsScreen.cs:806"
   ],
   "Hesitation, or your arm runs out of room on wide angles, so every flick ends with a slow drag onto the head.": [
-    "src/Analysis/Assess.cs:340"
+    "src/Analysis/Assess.cs:341"
   ],
   "Hesitations": [
     "src/UI/RewindData.cs:99"
@@ -3839,8 +3839,8 @@
     "src/Progress/ProgressApi.cs:275"
   ],
   "hits": [
-    "src/Analysis/Assess.cs:390",
-    "src/Analysis/Assess.cs:425"
+    "src/Analysis/Assess.cs:391",
+    "src/Analysis/Assess.cs:426"
   ],
   "Hits dodged (speed)": [
     "src/Modes/Agents/DuelistDrills.cs:397"
@@ -3852,7 +3852,7 @@
     "src/UI/SettingsScreen.cs:633"
   ],
   "Hold a head-height line and move the crosshair along it.": [
-    "src/Analysis/Assess.cs:569"
+    "src/Analysis/Assess.cs:570"
   ],
   "Hold a real angle. Hear the flash, turn it off-screen (60–90°+), swing back, win the duel. Shoot Gekko's Dizzy before she spits.": [
     "src/Modes/MapModes.cs:172"
@@ -3967,7 +3967,7 @@
     "src/UI/SupportPrompt.cs:108"
   ],
   "If the flick lands off, make one small correction instead of firing anyway.": [
-    "src/Analysis/Assess.cs:364"
+    "src/Analysis/Assess.cs:365"
   ],
   "If within 10%": [
     "src/Modes/SensFinderMode.cs:889"
@@ -4018,7 +4018,7 @@
     "src/Warmup/WarmupData.cs:279"
   ],
   "Inconsistent recoil control": [
-    "src/Analysis/Assess.cs:645"
+    "src/Analysis/Assess.cs:646"
   ],
   "INFO: OP {0} — he repositions": [
     "src/Modes/MovementPlusModes.cs:202"
@@ -4122,7 +4122,7 @@
     "src/UI/DrillPreview.cs:368"
   ],
   "It took {0:0} ms to get back on after a direction change (typical for {1}: {2:0} ms)": [
-    "src/Analysis/Assess.cs:547"
+    "src/Analysis/Assess.cs:548"
   ],
   "It wouldn't land anywhere": [
     "src/Modes/DefenseSetup.cs:232"
@@ -4219,7 +4219,7 @@
     "src/Modes/StrafeDuelMode.cs:217"
   ],
   "Keep the counter-pull smooth — sudden sideways jerks make it worse.": [
-    "src/Analysis/Assess.cs:667"
+    "src/Analysis/Assess.cs:668"
   ],
   "Keep the crosshair in use": [
     "src/UI/SettingsCrosshair.cs:70"
@@ -4228,7 +4228,7 @@
     "src/Warmup/WarmupPlan.cs:60"
   ],
   "Keep the hand loose after the flick so the correction is quick and small.": [
-    "src/Analysis/Assess.cs:385"
+    "src/Analysis/Assess.cs:386"
   ],
   "Keep the spray going: pull down while you drag onto the next agent.": [
     "src/Agents/AgentDrills.cs:261"
@@ -4243,7 +4243,7 @@
     "src/Modes/CrosshairFinderDraw.cs:485"
   ],
   "Keep your eyes at the centre of the screen and use peripheral vision to spot targets.": [
-    "src/Analysis/Assess.cs:465"
+    "src/Analysis/Assess.cs:466"
   ],
   "KEEP YOUR SENS": [
     "src/UI/ProfileScreen.cs:761"
@@ -4420,10 +4420,10 @@
     "src/Modes/MovementPlusModes.cs:100"
   ],
   "landed {0:0.0}° high": [
-    "src/Analysis/Assess.cs:642"
+    "src/Analysis/Assess.cs:643"
   ],
   "landed {0:0.0}° low": [
-    "src/Analysis/Assess.cs:642"
+    "src/Analysis/Assess.cs:643"
   ],
   "Landings in the open / shots fired in the air": [
     "src/Modes/MovementPlusModes.cs:231"
@@ -4502,14 +4502,14 @@
     "src/Analysis/InsightsBuilder.cs:219"
   ],
   "Late bullets scattered {0:0.0}° left-right": [
-    "src/Analysis/Assess.cs:662"
+    "src/Analysis/Assess.cs:663"
   ],
   "Late flash turns": [
-    "src/Analysis/Assess.cs:676",
+    "src/Analysis/Assess.cs:677",
     "src/UI/RewindData.cs:110"
   ],
   "Late recoil compensation": [
-    "src/Analysis/Assess.cs:645"
+    "src/Analysis/Assess.cs:646"
   ],
   "LATER": [
     "src/UI/MenuScreen.cs:219",
@@ -4576,7 +4576,7 @@
     "src/Modes/TrainingMode.cs:209"
   ],
   "Level the crosshair at head height first, then flick sideways along that line.": [
-    "src/Analysis/Assess.cs:445"
+    "src/Analysis/Assess.cs:446"
   ],
   "LEVEL TRACK": [
     "src/UI/ProgressScreen.cs:350"
@@ -4628,7 +4628,7 @@
     "src/Agents/AgentRoster.cs:86"
   ],
   "Line your mouse pad up with the monitor and sit square to it.": [
-    "src/Analysis/Assess.cs:444"
+    "src/Analysis/Assess.cs:445"
   ],
   "Liquid-metal sentinel who traps, cuts off and disarms attackers.": [
     "src/Agents/AgentRoster.cs:249"
@@ -4819,7 +4819,7 @@
     "src/Modes/CrosshairFinderDraw.cs:211"
   ],
   "Look at the target first, then move — the eyes lead the hand.": [
-    "src/Analysis/Assess.cs:345"
+    "src/Analysis/Assess.cs:346"
   ],
   "Looking up your donation…": [
     "src/UI/SettingsScreen.cs:1061"
@@ -4837,7 +4837,7 @@
     "src/Modes/TacticalModes.cs:874"
   ],
   "lots of corrections smaller than two head-widths usually means the sens is a bit high — try 5% lower.": [
-    "src/Analysis/Assess.cs:374"
+    "src/Analysis/Assess.cs:375"
   ],
   "LOW": [
     "src/UI/CoachUi.cs:97"
@@ -4910,16 +4910,16 @@
     "src/UI/ProfileSensHistory.cs:246"
   ],
   "Make one deliberate correction with your fingers and wrist, then click.": [
-    "src/Analysis/Assess.cs:384"
+    "src/Analysis/Assess.cs:385"
   ],
   "Make the reversal one quick, small adjustment instead of a big swing.": [
-    "src/Analysis/Assess.cs:552"
+    "src/Analysis/Assess.cs:553"
   ],
   "Make this gun your preferred gun: every drill that offers it starts with it (a pick you make for one drill still wins there)": [
     "src/UI/GunPicker.cs:260"
   ],
   "Many small corrections instead of one decisive one — every extra correction costs about 100–150 ms.": [
-    "src/Analysis/Assess.cs:381"
+    "src/Analysis/Assess.cs:382"
   ],
   "MAP": [
     "src/UI/BugReport.cs:334",
@@ -4968,7 +4968,7 @@
     "src/Agents/AgentRoster.cs:207"
   ],
   "Match the target's speed first, then fine-tune the position.": [
-    "src/Analysis/Assess.cs:502"
+    "src/Analysis/Assess.cs:503"
   ],
   "Match your {0} average ({1})": [
     "src/Progress/ProgressApi.cs:273"
@@ -5007,7 +5007,7 @@
     "src/Modes/Agents/ChamberDrill.cs:328"
   ],
   "Median {0:0} ms (typical for {1}: {2:0} ms)": [
-    "src/Analysis/Assess.cs:477"
+    "src/Analysis/Assess.cs:478"
   ],
   "MEDIUM": [
     "src/Modes/SensFinderSetup.cs:275",
@@ -5132,8 +5132,8 @@
     "src/UI/RewindData.cs:88"
   ],
   "misses": [
-    "src/Analysis/Assess.cs:368",
-    "src/Analysis/Assess.cs:409"
+    "src/Analysis/Assess.cs:369",
+    "src/Analysis/Assess.cs:410"
   ],
   "Missing a drill, an agent or a setting? Send your idea to #suggestions on the ValTrainer Discord": [
     "src/UI/MenuScreen.cs:340"
@@ -5206,7 +5206,7 @@
     "src/UI/DrillPreview.cs:533"
   ],
   "Moving bullets are wildly inaccurate in VALORANT — the first shot can land metres off.": [
-    "src/Analysis/Assess.cs:604"
+    "src/Analysis/Assess.cs:605"
   ],
   "moving target": [
     "src/UI/RewindDraw.cs:397"
@@ -5601,10 +5601,10 @@
     "src/UI/ProfileSensHistory.cs:213"
   ],
   "None of your stops were counter-strafed": [
-    "src/Analysis/Assess.cs:619"
+    "src/Analysis/Assess.cs:620"
   ],
   "none of your stops were counter-strafed": [
-    "src/Analysis/Assess.cs:630"
+    "src/Analysis/Assess.cs:631"
   ],
   "none yet": [
     "src/UI/AgentsScreen.cs:486",
@@ -5643,7 +5643,7 @@
     "src/Analysis/RunSummary.cs:42"
   ],
   "Not enough data yet": [
-    "src/Analysis/Assess.cs:266",
+    "src/Analysis/Assess.cs:267",
     "src/UI/CoachUi.cs:706"
   ],
   "not enough data yet": [
@@ -5708,7 +5708,7 @@
     "src/Progress/ProgressApi.cs:297"
   ],
   "Not pre-aiming the angle": [
-    "src/Analysis/Assess.cs:579"
+    "src/Analysis/Assess.cs:580"
   ],
   "NOT RATED": [
     "src/UI/CoachUi.cs:61",
@@ -5793,7 +5793,7 @@
     "src/Modes/TacticalSite.cs:51"
   ],
   "off-target flicks": [
-    "src/Analysis/Assess.cs:327"
+    "src/Analysis/Assess.cs:328"
   ],
   "Off: the panel only opens from the menu's SUPPORT VALTRAINER button": [
     "src/UI/SettingsScreen.cs:787"
@@ -5842,7 +5842,7 @@
     "src/Modes/DefenseSound.cs:571"
   ],
   "On the head but waiting to click": [
-    "src/Analysis/Assess.cs:415"
+    "src/Analysis/Assess.cs:416"
   ],
   "On the kill that wins the round": [
     "src/UI/SettingsScreen.cs:564"
@@ -5891,7 +5891,7 @@
     "src/Warmup/LockInHandoff.cs:141"
   ],
   "one long, slow drag after the flick can mean the sens is a bit low — try 5% higher.": [
-    "src/Analysis/Assess.cs:375"
+    "src/Analysis/Assess.cs:376"
   ],
   "One motion to the head. Stop on it, then click.": [
     "src/Warmup/WarmupPlan.cs:63"
@@ -5966,19 +5966,19 @@
     "src/Modes/CrosshairFinderMode.cs:982"
   ],
   "only your wide flicks (≥ 25°) fall short ({0:0}% vs {1:0}%) — try 5–10% higher sens.": [
-    "src/Analysis/Assess.cs:349"
+    "src/Analysis/Assess.cs:350"
   ],
   "Only {0:0.0}% apart: values this close often come out as no clear difference.": [
     "src/Modes/SensFinderCompare.cs:189"
   ],
   "Only {0:0}% of stops were counter-strafed": [
-    "src/Analysis/Assess.cs:619"
+    "src/Analysis/Assess.cs:620"
   ],
   "only {0:0}% of your off-target flicks overshoot (most stop short)": [
     "src/Analysis/SensAdvisor.cs:40"
   ],
   "only {0:0}% of your stops were counter-strafed": [
-    "src/Analysis/Assess.cs:630"
+    "src/Analysis/Assess.cs:631"
   ],
   "Only {0}": [
     "src/UI/AgentsWidgets.cs:242"
@@ -6130,23 +6130,23 @@
   "Over {0:0} sprays your recoil control was {1} level": [
     "src/Analysis/RunSummary.cs:110"
   ],
-  "Over {0:0} sprays, bullets 4–15 landed {1:0.0}° high with {2:0.0}° of sideways scatter ({3} level)": [
+  "Over {0:0} sprays, bullets 4–10 landed {1:0.0}° high with {2:0.0}° of sideways drift ({3} level)": [
     "src/Analysis/RunSummary.cs:111"
   ],
-  "Over {0:0} sprays, bullets 4–15 landed {1:0.0}° low with {2:0.0}° of sideways scatter ({3} level)": [
+  "Over {0:0} sprays, bullets 4–10 landed {1:0.0}° low with {2:0.0}° of sideways drift ({3} level)": [
     "src/Analysis/RunSummary.cs:112"
   ],
   "over {0} hit|over {0} hits": [
     "src/UI/RewindDraw.cs:573"
   ],
   "Over-checking: you confirm twice. In a real duel the enemy fires in that gap.": [
-    "src/Analysis/Assess.cs:417"
+    "src/Analysis/Assess.cs:418"
   ],
   "Over-flicking: your flicks travel too far": [
-    "src/Analysis/Assess.cs:315"
+    "src/Analysis/Assess.cs:316"
   ],
   "Over-pulling your spray": [
-    "src/Analysis/Assess.cs:645"
+    "src/Analysis/Assess.cs:646"
   ],
   "OVERALL": [
     "src/Modes/SensFinderCompare.cs:455"
@@ -6173,7 +6173,7 @@
     "src/Modes/AimPlusMicroshot.cs:125"
   ],
   "Overshooting strafe reversals": [
-    "src/Analysis/Assess.cs:513"
+    "src/Analysis/Assess.cs:514"
   ],
   "Overshot by {0:0.0}° ({1:0}%)": [
     "src/Analysis/InsightsBuilder.cs:136"
@@ -6428,13 +6428,13 @@
     "src/Analysis/RunSummary.cs:30"
   ],
   "Play Gridshot focusing only on clicking the instant you arrive.": [
-    "src/Analysis/Assess.cs:422"
+    "src/Analysis/Assess.cs:423"
   ],
   "Play Head Flicks at Rookie (untimed) until you reach 85% accuracy, then speed up.": [
-    "src/Analysis/Assess.cs:365"
+    "src/Analysis/Assess.cs:366"
   ],
   "Play Head Flicks one tier lower until most flicks land on or just short of the head.": [
-    "src/Analysis/Assess.cs:323"
+    "src/Analysis/Assess.cs:324"
   ],
   "Play Head Flicks, Strafe Tracking, Peek Practice, Counter-Strafe and Vandal Spray a few times — the coach needs about {0} more run to estimate your rank. Every run is analysed automatically.|Play Head Flicks, Strafe Tracking, Peek Practice, Counter-Strafe and Vandal Spray a few times — the coach needs about {0} more runs to estimate your rank. Every run is analysed automatically.": [
     "src/UI/ProfileScreen.cs:616"
@@ -6461,10 +6461,10 @@
     "src/UI/ProgressScreen.cs:266"
   ],
   "Play Strafe Tracking at Veteran or higher to practise reversals.": [
-    "src/Analysis/Assess.cs:523"
+    "src/Analysis/Assess.cs:524"
   ],
   "Play Strafe Tracking one tier lower until you stay on target 50%+.": [
-    "src/Analysis/Assess.cs:504"
+    "src/Analysis/Assess.cs:505"
   ],
   "Play the one that feels better, or keep mixing them to sharpen the picture.": [
     "src/UI/ProfileSensHistory.cs:261"
@@ -6571,7 +6571,7 @@
     "src/Modes/DefenseSound.cs:514"
   ],
   "Precise first shots ({0} level): {1:0}% of them hit the head.": [
-    "src/Analysis/Assess.cs:712"
+    "src/Analysis/Assess.cs:713"
   ],
   "Precise throwing knives; every kill hands the knives back.": [
     "src/Agents/AgentRoster.cs:54"
@@ -6695,7 +6695,7 @@
     "src/Modes/SensFinderDraw.cs:83"
   ],
   "Pull at a constant speed for the first second; the Vandal climbs about 5°/s.": [
-    "src/Analysis/Assess.cs:643"
+    "src/Analysis/Assess.cs:644"
   ],
   "Pull down and against the pattern; the first bullets matter most.": [
     "src/Agents/AgentDrills.cs:260"
@@ -6707,7 +6707,7 @@
     "src/Modes/RecoilModes.cs:150"
   ],
   "Pull less: match the climb, don't beat it.": [
-    "src/Analysis/Assess.cs:654"
+    "src/Analysis/Assess.cs:655"
   ],
   "Pull the crosshair down against the pattern. The first bullets matter most.": [
     "src/Warmup/WarmupPlan.cs:69"
@@ -6721,11 +6721,11 @@
   "PULLING": [
     "src/Modes/Agents/HushKit.cs:387"
   ],
-  "Pulling down against recoil: how far bullets 4–15 drift vertically and sideways, and how early you start pulling.": [
+  "Pulling down against recoil: how far bullets 4–10 drift vertically, how early you start pulling, and sideways drift beyond the gun's own random spread.": [
     "src/UI/CoachUi.cs:140"
   ],
   "pulls after {0:0} ms": [
-    "src/Analysis/Assess.cs:222"
+    "src/Analysis/Assess.cs:223"
   ],
   "PUNISHED": [
     "src/Modes/MovementPlusModes.cs:333"
@@ -6749,7 +6749,7 @@
     "src/Warmup/LockInHandoff.cs:157"
   ],
   "Quick reactions ({0} level): {1:0} ms median.": [
-    "src/Analysis/Assess.cs:715"
+    "src/Analysis/Assess.cs:716"
   ],
   "QUIT": [
     "src/UI/MenuScreen.cs:311",
@@ -6837,7 +6837,7 @@
     "src/UI/RewindDraw.cs:551"
   ],
   "React to the stop — watch the body, not where you expect it to go.": [
-    "src/Analysis/Assess.cs:521"
+    "src/Analysis/Assess.cs:522"
   ],
   "Reacted in {0:0} ms": [
     "src/Analysis/InsightsBuilder.cs:145",
@@ -6953,10 +6953,10 @@
     "src/Core/Difficulty.cs:38"
   ],
   "Relax your grip and forearm — a tense arm overshoots and can't stop cleanly.": [
-    "src/Analysis/Assess.cs:322"
+    "src/Analysis/Assess.cs:323"
   ],
   "Relax your grip — hold the mouse, don't squeeze it.": [
-    "src/Analysis/Assess.cs:536"
+    "src/Analysis/Assess.cs:537"
   ],
   "Release LMB to shoot   ·   RMB: bounces ({0})": [
     "src/Modes/Agents/InitiatorDrill.cs:603"
@@ -6965,7 +6965,7 @@
     "src/UI/Hud.cs:429"
   ],
   "Releasing the keys and waiting to slow down wastes time every time you peek.": [
-    "src/Analysis/Assess.cs:622"
+    "src/Analysis/Assess.cs:623"
   ],
   "RELOAD": [
     "src/UI/SkinPicker.cs:271"
@@ -7047,7 +7047,7 @@
     "src/Modes/DeathmatchMode.cs:431"
   ],
   "Rest the crosshair on the target before each spray so every spray starts the same way.": [
-    "src/Analysis/Assess.cs:652"
+    "src/Analysis/Assess.cs:653"
   ],
   "RESTART": [
     "src/UI/Hud.cs:712"
@@ -7122,10 +7122,10 @@
     "src/UI/SettingsScreen.cs:1133"
   ],
   "Rhythm-clicking: the click is timed to the motion instead of to the crosshair being on target.": [
-    "src/Analysis/Assess.cs:401"
+    "src/Analysis/Assess.cs:402"
   ],
   "Ride the leading edge of the target, not its centre.": [
-    "src/Analysis/Assess.cs:503"
+    "src/Analysis/Assess.cs:504"
   ],
   "Rifle": [
     "src/UI/GunPicker.cs:296"
@@ -7302,8 +7302,8 @@
     "src/UI/StatsScreen.cs:57"
   ],
   "s of tracking": [
-    "src/Analysis/Assess.cs:508",
-    "src/Analysis/Assess.cs:542"
+    "src/Analysis/Assess.cs:509",
+    "src/Analysis/Assess.cs:543"
   ],
   "SAME": [
     "src/Modes/CrosshairFinderDraw.cs:446"
@@ -7352,7 +7352,7 @@
     "src/UI/SettingsCrosshair.cs:85"
   ],
   "Say \"stop-click\" in your head for a few sessions to break the rhythm.": [
-    "src/Analysis/Assess.cs:406"
+    "src/Analysis/Assess.cs:407"
   ],
   "say it before a fight": [
     "src/Warmup/LockInCheckIn.cs:255"
@@ -7558,7 +7558,7 @@
     "src/Core/I18nCheck.cs:72"
   ],
   "Sensitivity: {0}": [
-    "src/Analysis/Assess.cs:294"
+    "src/Analysis/Assess.cs:295"
   ],
   "sens|BEST": [
     "src/UI/ProfileSensHistory.cs:347"
@@ -7687,7 +7687,7 @@
     "src/UI/RewindData.cs:100"
   ],
   "Shaky tracking": [
-    "src/Analysis/Assess.cs:531"
+    "src/Analysis/Assess.cs:532"
   ],
   "SHAPE": [
     "src/Modes/CrosshairFinderDraw.cs:209",
@@ -7697,10 +7697,10 @@
     "src/UI/SettingsKeybinds.cs:350"
   ],
   "Sharp flash dodging ({0} level): you beat {1:0}% of flashes.": [
-    "src/Analysis/Assess.cs:721"
+    "src/Analysis/Assess.cs:722"
   ],
   "Sharp flash dodging ({0} level): you turn away in {1:0} ms.": [
-    "src/Analysis/Assess.cs:722"
+    "src/Analysis/Assess.cs:723"
   ],
   "SHEAR · wall up": [
     "src/Modes/DefenseModes.cs:490"
@@ -7758,7 +7758,7 @@
     "src/UI/DrillPreview.cs:203"
   ],
   "Shooting while moving": [
-    "src/Analysis/Assess.cs:596"
+    "src/Analysis/Assess.cs:597"
   ],
   "SHOP": [
     "src/UI/SettingsKeybinds.cs:22"
@@ -7820,7 +7820,7 @@
     "src/UI/RewindScreen.cs:265"
   ],
   "shots": [
-    "src/Analysis/Assess.cs:612"
+    "src/Analysis/Assess.cs:613"
   ],
   "Shots before you were on target": [
     "src/UI/RewindData.cs:98"
@@ -7872,8 +7872,8 @@
     "src/UI/SkinPicker.cs:38"
   ],
   "sightings": [
-    "src/Analysis/Assess.cs:575",
-    "src/Analysis/Assess.cs:589"
+    "src/Analysis/Assess.cs:576",
+    "src/Analysis/Assess.cs:590"
   ],
   "SIGHTLINES CUT": [
     "src/Modes/Agents/ControllerDraw.cs:619"
@@ -7925,7 +7925,7 @@
     "src/Warmup/WarmupScreen.cs:206"
   ],
   "Sit just off the cover edge where they'll appear.": [
-    "src/Analysis/Assess.cs:584"
+    "src/Analysis/Assess.cs:585"
   ],
   "Site Anchor": [
     "src/Modes/DefenseModes.cs:36"
@@ -8040,7 +8040,7 @@
     "src/UI/RewindData.cs:95"
   ],
   "Slow reaction time": [
-    "src/Analysis/Assess.cs:476"
+    "src/Analysis/Assess.cs:477"
   ],
   "Slow reactions": [
     "src/UI/RewindData.cs:93"
@@ -8052,16 +8052,16 @@
     "src/Analysis/InsightsBuilder.cs:338"
   ],
   "Slow to re-acquire after a direction change": [
-    "src/Analysis/Assess.cs:546"
+    "src/Analysis/Assess.cs:547"
   ],
   "Slow to start moving": [
-    "src/Analysis/Assess.cs:458"
+    "src/Analysis/Assess.cs:459"
   ],
   "Slow your flicks down about 10% until your accuracy recovers.": [
-    "src/Analysis/Assess.cs:405"
+    "src/Analysis/Assess.cs:406"
   ],
   "Slow, fragmented micro-adjustments": [
-    "src/Analysis/Assess.cs:377"
+    "src/Analysis/Assess.cs:378"
   ],
   "SLOWED": [
     "src/Modes/DefenseModes.cs:683"
@@ -8115,10 +8115,10 @@
     "src/Warmup/LockInWidgets.cs:19"
   ],
   "Smooth beats fast: let small errors go instead of chasing them.": [
-    "src/Analysis/Assess.cs:538"
+    "src/Analysis/Assess.cs:539"
   ],
   "Smooth tracking ({0} level): on target {1:0}% of the time while firing.": [
-    "src/Analysis/Assess.cs:714"
+    "src/Analysis/Assess.cs:715"
   ],
   "SNIPER": [
     "src/Modes/CrosshairFinderDraw.cs:139",
@@ -8328,7 +8328,7 @@
     "src/Analysis/InsightsBuilder.cs:216"
   ],
   "Spray climbs over the target": [
-    "src/Analysis/Assess.cs:645"
+    "src/Analysis/Assess.cs:646"
   ],
   "SPRAY CONTROL": [
     "src/UI/CoachUi.cs:118"
@@ -8346,14 +8346,14 @@
     "src/UI/RewindData.cs:108"
   ],
   "Spray drifts sideways": [
-    "src/Analysis/Assess.cs:661"
+    "src/Analysis/Assess.cs:662"
   ],
   "Spray Transfer": [
     "src/Modes/RecoilModes.cs:276"
   ],
   "sprays": [
-    "src/Analysis/Assess.cs:657",
-    "src/Analysis/Assess.cs:670"
+    "src/Analysis/Assess.cs:658",
+    "src/Analysis/Assess.cs:671"
   ],
   "SPRINT FIRST": [
     "src/Modes/Agents/DuelistKits.cs:327"
@@ -8419,13 +8419,13 @@
     "src/Warmup/WarmupScreen.cs:169"
   ],
   "Start moving the moment you see colour — refine the exact spot while already moving.": [
-    "src/Analysis/Assess.cs:466"
+    "src/Analysis/Assess.cs:467"
   ],
   "START NOW  (SPACE)": [
     "src/Warmup/WarmupCard.cs:94"
   ],
   "Start pulling down by bullet 2–3, steadily — not one big late drag.": [
-    "src/Analysis/Assess.cs:643"
+    "src/Analysis/Assess.cs:644"
   ],
   "Start {0} now": [
     "src/UI/ProfileScreen.cs:542"
@@ -8503,10 +8503,10 @@
     "src/Warmup/LockInWidgets.cs:15"
   ],
   "Stop, then shoot — the crosshair should be still when you click.": [
-    "src/Analysis/Assess.cs:404"
+    "src/Analysis/Assess.cs:405"
   ],
   "Stop, then shoot: counter-strafe and click once you're still.": [
-    "src/Analysis/Assess.cs:607"
+    "src/Analysis/Assess.cs:608"
   ],
   "Stop. Shoot.": [
     "src/Warmup/LockInWidgets.cs:19"
@@ -8524,10 +8524,10 @@
     "src/UI/CoachUi.cs:141"
   ],
   "Stopping short and dragging onto the target": [
-    "src/Analysis/Assess.cs:337"
+    "src/Analysis/Assess.cs:338"
   ],
   "stops": [
-    "src/Analysis/Assess.cs:631"
+    "src/Analysis/Assess.cs:632"
   ],
   "Strafe A/D. A bot appears that moves like a player (ADAD, crouch, stop-shots) and shoots back. Counter-strafe and hit first.": [
     "src/Modes/StrafeDuelMode.cs:33"
@@ -8557,10 +8557,10 @@
     "src/Analysis/SensAdvisor.cs:183"
   ],
   "Straighten the motion: move along the line to the target instead of pivoting around the wrist.": [
-    "src/Analysis/Assess.cs:443"
+    "src/Analysis/Assess.cs:444"
   ],
   "strayed {0:0.0}° vertically — too high in some sprays, too low in others": [
-    "src/Analysis/Assess.cs:641"
+    "src/Analysis/Assess.cs:642"
   ],
   "Streak": [
     "src/Progress/ProgressEngine.cs:111"
@@ -8660,7 +8660,7 @@
     "src/Modes/AimPlusLongTaps.cs:247"
   ],
   "Tap the opposite key for about 80 ms, then release both.": [
-    "src/Analysis/Assess.cs:625"
+    "src/Analysis/Assess.cs:626"
   ],
   "Tap the opposite key to stop dead, then fire. Moving shots miss.": [
     "src/Agents/AgentDrills.cs:251"
@@ -8709,7 +8709,7 @@
     "src/Modes/Agents/DuelistKits.cs:938"
   ],
   "Test again when rested — tiredness costs 20–40 ms.": [
-    "src/Analysis/Assess.cs:483"
+    "src/Analysis/Assess.cs:484"
   ],
   "Tested": [
     "src/Modes/CrosshairFinderMode.cs:1024"
@@ -8754,7 +8754,7 @@
     "src/World/RoomThemes.cs:189"
   ],
   "The click is chained to the flick: you fire the moment your hand stops, not when the crosshair is actually on the head.": [
-    "src/Analysis/Assess.cs:360"
+    "src/Analysis/Assess.cs:361"
   ],
   "The coach was recalibrated in 1.19. Your coach rank is being re-placed; nothing you earned is lost.": [
     "src/UI/ProgressScreen.cs:160"
@@ -8766,7 +8766,7 @@
     "src/Modes/CrosshairHint.cs:68"
   ],
   "The crosshair is parked in open space instead of where enemies will appear.": [
-    "src/Analysis/Assess.cs:581"
+    "src/Analysis/Assess.cs:582"
   ],
   "The crosshair you see while aiming down sights with rifles and SMGs.": [
     "src/Modes/CrosshairFinderDraw.cs:143"
@@ -8775,7 +8775,7 @@
     "src/Warmup/WarmupCharts.cs:159"
   ],
   "The delay is in finding the target or deciding where to go, not in your hands.": [
-    "src/Analysis/Assess.cs:462"
+    "src/Analysis/Assess.cs:463"
   ],
   "The effect fades after a 5 to 15 minute break, so queue right away. One goal and one cue word give you something simple to come back to each round.": [
     "src/Warmup/WarmupScreen.cs:209"
@@ -8793,7 +8793,7 @@
     "src/Modes/Agents/InitiatorDrill.cs:275"
   ],
   "The flick is planned too long, or the arm is tense and brakes late. Undoing an overshoot costs more time than finishing a short flick: you have to stop, reverse and re-aim.": [
-    "src/Analysis/Assess.cs:317"
+    "src/Analysis/Assess.cs:318"
   ],
   "The full Lock-In before ranked": [
     "src/Warmup/WarmupPlan.cs:89"
@@ -8811,7 +8811,7 @@
     "src/UI/SkinPicker.cs:256"
   ],
   "The head is bigger than its centre: click once you're on it, don't chase the exact middle.": [
-    "src/Analysis/Assess.cs:386"
+    "src/Analysis/Assess.cs:387"
   ],
   "the head sits inside the gap": [
     "src/Modes/CrosshairFinderCore.cs:356"
@@ -8876,7 +8876,7 @@
     "src/Modes/SensFinderSetup.cs:201"
   ],
   "The wrist arcs instead of moving in a straight line, or the mouse pad sits at an angle, so flicks curve and land low.": [
-    "src/Analysis/Assess.cs:440"
+    "src/Analysis/Assess.cs:441"
   ],
   "the {0}": [
     "src/Core/Stats.cs:143"
@@ -8900,7 +8900,7 @@
     "src/Modes/MapModes.cs:543"
   ],
   "they ended {0:0.0}° below the head on average": [
-    "src/Analysis/Assess.cs:432"
+    "src/Analysis/Assess.cs:433"
   ],
   "THEY GOT AWAY": [
     "src/Modes/DefenseSound.cs:516"
@@ -8912,7 +8912,7 @@
     "src/Modes/DefenseModes.cs:230"
   ],
   "Think \"flick, confirm, click\" — a split-second check before every shot.": [
-    "src/Analysis/Assess.cs:363"
+    "src/Analysis/Assess.cs:364"
   ],
   "THINK YOUR GOAL": [
     "src/Warmup/LockInHandoff.cs:141"
@@ -9180,7 +9180,7 @@
     "src/Warmup/WarmupPlan.cs:160"
   ],
   "Track with your arm and wrist; keep the fingers quiet.": [
-    "src/Analysis/Assess.cs:537"
+    "src/Analysis/Assess.cs:538"
   ],
   "TRACKING": [
     "src/Modes/SensFinderCompare.cs:446",
@@ -9263,16 +9263,16 @@
     "src/Modes/AimModes.cs:397"
   ],
   "trials": [
-    "src/Analysis/Assess.cs:486"
+    "src/Analysis/Assess.cs:487"
   ],
   "Trickster duelist who fakes, teleports and flashes to strike from odd angles.": [
     "src/Agents/AgentRoster.cs:93"
   ],
   "Trust the first confirmation — speed up the click, not the flick.": [
-    "src/Analysis/Assess.cs:421"
+    "src/Analysis/Assess.cs:422"
   ],
   "try 5–10% lower sens.": [
-    "src/Analysis/Assess.cs:542"
+    "src/Analysis/Assess.cs:543"
   ],
   "Try a name (Sova), an ability (Updraft) or what it does (smoke, flash, wall).": [
     "src/UI/AgentsScreen.cs:210"
@@ -9290,13 +9290,13 @@
     "src/Progress/ProgressApi.cs:278"
   ],
   "Turn at least 90° away, then swing back right after the pop.": [
-    "src/Analysis/Assess.cs:682"
+    "src/Analysis/Assess.cs:683"
   ],
   "Turn on the audio cue — every agent's flash has a distinct sound.": [
-    "src/Analysis/Assess.cs:681"
+    "src/Analysis/Assess.cs:682"
   ],
   "Turn V-Sync off and check your FPS cap and mouse polling rate.": [
-    "src/Analysis/Assess.cs:481"
+    "src/Analysis/Assess.cs:482"
   ],
   "Turned away {0:0} ms after the cue": [
     "src/Analysis/InsightsBuilder.cs:332"
@@ -9305,7 +9305,7 @@
     "src/Core/UpdateCheck.cs:118"
   ],
   "turns in {0:0} ms": [
-    "src/Analysis/Assess.cs:248"
+    "src/Analysis/Assess.cs:249"
   ],
   "TURNTABLE": [
     "src/UI/SkinPicker.cs:252"
@@ -9477,7 +9477,7 @@
     "src/Modes/CrosshairFinderMode.cs:1053"
   ],
   "Use map details at head height (door frames, box edges) as reference points.": [
-    "src/Analysis/Assess.cs:570"
+    "src/Analysis/Assess.cs:571"
   ],
   "Use spike (plant / defuse)": [
     "src/Valorant/Keybinds.cs:351"
@@ -9489,7 +9489,7 @@
     "src/Modes/SensFinderCompare.cs:290"
   ],
   "Use the same pull every time: start by bullet 2–3 and keep a steady speed.": [
-    "src/Analysis/Assess.cs:652"
+    "src/Analysis/Assess.cs:653"
   ],
   "Use this crosshair in ValTrainer": [
     "src/UI/SettingsCrosshair.cs:181"
@@ -9498,7 +9498,7 @@
     "src/UI/Hud.cs:727"
   ],
   "Use your arm, not just the wrist, for wide flicks so the first motion covers the whole distance.": [
-    "src/Analysis/Assess.cs:344"
+    "src/Analysis/Assess.cs:345"
   ],
   "Use your movement ability to enter the site and take the first duel.": [
     "src/Modes/Agents/DuelistDrills.cs:39"
@@ -9550,7 +9550,7 @@
     "src/Warmup/WarmupCharts.cs:256"
   ],
   "Usually fatigue or input lag rather than talent.": [
-    "src/Analysis/Assess.cs:478"
+    "src/Analysis/Assess.cs:479"
   ],
   "UTILITY": [
     "src/UI/CoachUi.cs:120"
@@ -9826,7 +9826,7 @@
     "src/Analysis/InsightsBuilder.cs:151"
   ],
   "Waiting to see the flash instead of reacting to the throw sound.": [
-    "src/Analysis/Assess.cs:678"
+    "src/Analysis/Assess.cs:679"
   ],
   "Walk": [
     "src/Valorant/Keybinds.cs:349"
@@ -9847,10 +9847,10 @@
     "src/Game/Fx/PlayerFlash.cs:261"
   ],
   "Warm up for 5 minutes before playing ranked.": [
-    "src/Analysis/Assess.cs:482"
+    "src/Analysis/Assess.cs:483"
   ],
   "Warm up with the Reaction Test, then Gridshot.": [
-    "src/Analysis/Assess.cs:467"
+    "src/Analysis/Assess.cs:468"
   ],
   "Warm walls and a low orange sun": [
     "src/World/RoomThemes.cs:194"
@@ -9862,12 +9862,12 @@
     "src/Modes/SensFinderDraw.cs:132"
   ],
   "Watch the body for the moment it plants, then reverse immediately.": [
-    "src/Analysis/Assess.cs:551"
+    "src/Analysis/Assess.cs:552"
   ],
   "Watch the chart after each spray and match the grey pattern in reverse.": [
-    "src/Analysis/Assess.cs:643",
-    "src/Analysis/Assess.cs:652",
-    "src/Analysis/Assess.cs:654"
+    "src/Analysis/Assess.cs:644",
+    "src/Analysis/Assess.cs:653",
+    "src/Analysis/Assess.cs:655"
   ],
   "Water controller who covers pushes with moving walls and a bulletproof dome.": [
     "src/Agents/AgentRoster.cs:176"
@@ -9962,10 +9962,10 @@
     "src/Modes/Agents/InitiatorAbilities.cs:59"
   ],
   "When the target changed direction you ran {0:0.00}° past it — {1:0.00}° more than a normal reaction carries you": [
-    "src/Analysis/Assess.cs:515"
+    "src/Analysis/Assess.cs:516"
   ],
   "When you move, slide the crosshair along the wall edge with you.": [
-    "src/Analysis/Assess.cs:586"
+    "src/Analysis/Assess.cs:587"
   ],
   "Where": [
     "src/UI/DrillPreview.cs:201"
@@ -10145,7 +10145,7 @@
     "src/Modes/Agents/ControllerReplay.cs:145"
   ],
   "you also need many corrections / track shakily — try 5–10% lower sens.": [
-    "src/Analysis/Assess.cs:327"
+    "src/Analysis/Assess.cs:328"
   ],
   "You beat {0:0}% of the flashes": [
     "src/Analysis/RunSummary.cs:125"
@@ -10207,28 +10207,28 @@
     "src/Analysis/SensAdvisor.cs:47"
   ],
   "you needed {0:0} ms to get back on after each direction change": [
-    "src/Analysis/Assess.cs:555"
+    "src/Analysis/Assess.cs:556"
   ],
   "You played {0} most recently, so part of the gain may simply be practice.": [
     "src/UI/ProfileSensHistory.cs:273"
   ],
   "You pull down harder than the gun climbs, dragging the spray under the target.": [
-    "src/Analysis/Assess.cs:651"
+    "src/Analysis/Assess.cs:652"
   ],
   "you ran {0:0.00}° ahead of the target": [
-    "src/Analysis/Assess.cs:526"
+    "src/Analysis/Assess.cs:527"
   ],
   "You ran {0:0.00}° ahead of the target on average, as if expecting it to keep going": [
-    "src/Analysis/Assess.cs:517"
+    "src/Analysis/Assess.cs:518"
   ],
   "you ran {0:0.00}° past the target when it changed direction": [
-    "src/Analysis/Assess.cs:526"
+    "src/Analysis/Assess.cs:527"
   ],
   "You react to where the target was instead of matching its speed.": [
-    "src/Analysis/Assess.cs:499"
+    "src/Analysis/Assess.cs:500"
   ],
   "You sat on the target for a median {0:0} ms before firing": [
-    "src/Analysis/Assess.cs:416"
+    "src/Analysis/Assess.cs:417"
   ],
   "YOU SCORE BEST AT {0}": [
     "src/UI/ProfileSensHistory.cs:181"
@@ -10237,55 +10237,55 @@
     "src/Modes/StrafeJumpMode.cs:473"
   ],
   "You start moving {0:0} ms later than your raw reaction time (flick onset {1:0} ms vs {2:0} ms in the Reaction Test)": [
-    "src/Analysis/Assess.cs:460"
+    "src/Analysis/Assess.cs:461"
   ],
   "You start pulling down too late or not hard enough, so the climb carries bullets 4+ over the target.": [
-    "src/Analysis/Assess.cs:650"
+    "src/Analysis/Assess.cs:651"
   ],
   "you started pulling down {0:0} ms into each spray": [
-    "src/Analysis/Assess.cs:656"
+    "src/Analysis/Assess.cs:657"
   ],
   "You started pulling down {0:0} ms into the spray (aim for under 300 ms)": [
-    "src/Analysis/Assess.cs:646"
+    "src/Analysis/Assess.cs:647"
   ],
   "You switched to {0:0.###} {1} session ago — give it at least 5 sessions before re-evaluating. {2}|You switched to {0:0.###} {1} sessions ago — give it at least 5 sessions before re-evaluating. {2}": [
     "src/Analysis/SensAdvisor.cs:112"
   ],
   "you took {0:0} ms and {1:0.0} corrections to settle after each flick": [
-    "src/Analysis/Assess.cs:389"
+    "src/Analysis/Assess.cs:390"
   ],
   "you took {0:0} ms to settle after each flick": [
-    "src/Analysis/Assess.cs:389"
+    "src/Analysis/Assess.cs:390"
   ],
   "you took {0:0} ms to start moving toward each target": [
-    "src/Analysis/Assess.cs:470"
+    "src/Analysis/Assess.cs:471"
   ],
   "you trailed the target by {0:0.00}°": [
-    "src/Analysis/Assess.cs:507"
+    "src/Analysis/Assess.cs:508"
   ],
   "You trailed the target by {0:0.00}° on average": [
-    "src/Analysis/Assess.cs:497"
+    "src/Analysis/Assess.cs:498"
   ],
   "You trailed the target by {0:0.00}° on average, following its motion {1:0} ms late": [
-    "src/Analysis/Assess.cs:496"
+    "src/Analysis/Assess.cs:497"
   ],
   "you turned away from flashes {0:0} ms after the cue": [
-    "src/Analysis/Assess.cs:685"
+    "src/Analysis/Assess.cs:686"
   ],
   "You turned away {0:0} ms after the cue (typical for {1}: {2:0} ms)": [
-    "src/Analysis/Assess.cs:677"
+    "src/Analysis/Assess.cs:678"
   ],
   "You wait for the climb before reacting to it, so the first bullets after the opener already go high.": [
-    "src/Analysis/Assess.cs:648"
+    "src/Analysis/Assess.cs:649"
   ],
   "you waited {0:0} ms on the target before clicking": [
-    "src/Analysis/Assess.cs:425"
+    "src/Analysis/Assess.cs:426"
   ],
   "You were on target {0:0}% of the time you were firing ({1} level on {2})": [
     "src/Analysis/RunSummary.cs:102"
   ],
   "You're anticipating the strafe instead of reacting to it.": [
-    "src/Analysis/Assess.cs:518"
+    "src/Analysis/Assess.cs:519"
   ],
   "YOU'RE AT YOUR USUAL LEVEL · SKIP TO DEATHMATCH": [
     "src/Warmup/WarmupCard.cs:103"
@@ -10297,10 +10297,10 @@
     "src/Warmup/LockInHandoff.cs:71"
   ],
   "You're looking at the floor or body height, so every fight starts with a vertical flick.": [
-    "src/Analysis/Assess.cs:566"
+    "src/Analysis/Assess.cs:567"
   ],
   "You're not countering the sideways drift that starts around bullet 8.": [
-    "src/Analysis/Assess.cs:663"
+    "src/Analysis/Assess.cs:664"
   ],
   "You're not on it now. To switch, set {0} in VALORANT (Settings → General → Mouse).": [
     "src/UI/ProfileSensHistory.cs:278"
@@ -10336,10 +10336,10 @@
     "src/Modes/CrosshairFinderDraw.cs:486"
   ],
   "your aim followed the target {0:0} ms late": [
-    "src/Analysis/Assess.cs:507"
+    "src/Analysis/Assess.cs:508"
   ],
   "Your aim followed the target's motion {0:0} ms late (typical for {1}: {2:0} ms)": [
-    "src/Analysis/Assess.cs:498"
+    "src/Analysis/Assess.cs:499"
   ],
   "Your aim isn't rated yet: play a few more runs to compare it with your rank.": [
     "src/UI/ProfileScreen.cs:301"
@@ -10348,7 +10348,7 @@
     "src/Analysis/CoachCalibration.cs:158"
   ],
   "Your aim speed wobbled {0:0.00}× the target's motion (typical for {1}: {2:0.00})": [
-    "src/Analysis/Assess.cs:532"
+    "src/Analysis/Assess.cs:533"
   ],
   "Your aim was clearly better at {0}. The midpoint {1} ({2:0.0} cm/360) is only worth trying if {3} feels uncomfortable.": [
     "src/Modes/SensFinderCompare.cs:398"
@@ -10375,10 +10375,10 @@
     "src/Modes/CrosshairFinderDraw.cs:505"
   ],
   "your crosshair was below head height in {0:0}% of sightings": [
-    "src/Analysis/Assess.cs:574"
+    "src/Analysis/Assess.cs:575"
   ],
   "Your crosshair was below the head in {0:0}% of sightings": [
-    "src/Analysis/Assess.cs:565"
+    "src/Analysis/Assess.cs:566"
   ],
   "YOUR CROSSHAIR: {0}": [
     "src/Modes/CrosshairFinderDraw.cs:488"
@@ -10406,31 +10406,31 @@
     "src/UI/ProgressOverlays.cs:490"
   ],
   "Your flicks covered {0:0}% of the distance; {1:0}% of the off-target ones stopped short": [
-    "src/Analysis/Assess.cs:338"
+    "src/Analysis/Assess.cs:339"
   ],
   "your flicks curved, wasting {0:0}% of their path": [
-    "src/Analysis/Assess.cs:448"
+    "src/Analysis/Assess.cs:449"
   ],
   "Your flicks ended {0:0.0}° below the head on average": [
-    "src/Analysis/Assess.cs:438"
+    "src/Analysis/Assess.cs:439"
   ],
   "Your flicks land about right in every direction.": [
     "src/UI/RewindDraw.cs:676"
   ],
   "Your flicks start {0:0} ms after the target appears — about {1:0} ms slower than a typical 250 ms reaction (take the Reaction Test for an exact comparison)": [
-    "src/Analysis/Assess.cs:461"
+    "src/Analysis/Assess.cs:462"
   ],
   "your flicks stopped short (covering {0:0}% of the distance)": [
-    "src/Analysis/Assess.cs:348"
+    "src/Analysis/Assess.cs:349"
   ],
   "your flicks tended to end {0:0.0}° below the head": [
-    "src/Analysis/Assess.cs:448"
+    "src/Analysis/Assess.cs:449"
   ],
   "Your flicks wasted {0:0}% of their path by curving instead of going straight": [
-    "src/Analysis/Assess.cs:437"
+    "src/Analysis/Assess.cs:438"
   ],
   "Your flicks wasted {0:0}% of their path; {1}": [
-    "src/Analysis/Assess.cs:436"
+    "src/Analysis/Assess.cs:437"
   ],
   "Your flicks were {0} — {1:0} ms median to hit": [
     "src/Analysis/RunSummary.cs:88"
@@ -10475,7 +10475,7 @@
     "src/Modes/Agents/ControllerDraw.cs:321"
   ],
   "your late bullets scattered {0:0.0}° sideways": [
-    "src/Analysis/Assess.cs:670"
+    "src/Analysis/Assess.cs:671"
   ],
   "your Lock-In vs your usual": [
     "src/Warmup/LockInHandoff.cs:111"
@@ -10485,7 +10485,7 @@
     "src/Warmup/WarmupScreen.cs:194"
   ],
   "your median reaction was {0:0} ms": [
-    "src/Analysis/Assess.cs:486"
+    "src/Analysis/Assess.cs:487"
   ],
   "Your median reaction was {0:0} ms over {1:0} trials ({2} level)": [
     "src/Analysis/RunSummary.cs:119"
@@ -10509,7 +10509,7 @@
     "src/Modes/CrosshairFinderMode.cs:907"
   ],
   "Your pull changes from spray to spray — sometimes too little, sometimes too much — so the pattern never settles.": [
-    "src/Analysis/Assess.cs:649"
+    "src/Analysis/Assess.cs:650"
   ],
   "YOUR RANK IS {0} DIVISION AHEAD OF YOUR AIM|YOUR RANK IS {0} DIVISIONS AHEAD OF YOUR AIM": [
     "src/Analysis/CoachCalibration.cs:157"
@@ -10589,10 +10589,10 @@
     "src/Agents/AgentRoster.cs:160"
   ],
   "Your stops took {0:0} ms on average to reach accurate speed (best ≈ 70)": [
-    "src/Analysis/Assess.cs:621"
+    "src/Analysis/Assess.cs:622"
   ],
   "your stops took {0:0} ms to reach accurate speed": [
-    "src/Analysis/Assess.cs:629"
+    "src/Analysis/Assess.cs:630"
   ],
   "your tracking is shaky (jitter {0:0.00} vs {1:0.00})": [
     "src/Analysis/SensAdvisor.cs:52"
@@ -10601,7 +10601,7 @@
     "src/Analysis/SensAdvisor.cs:52"
   ],
   "your tracking is smooth but behind — try 5% higher sens.": [
-    "src/Analysis/Assess.cs:508"
+    "src/Analysis/Assess.cs:509"
   ],
   "your tracking lags the target ({0:0} ms vs {1:0} ms)": [
     "src/Analysis/SensAdvisor.cs:63"
@@ -10610,7 +10610,7 @@
     "src/Analysis/SensAdvisor.cs:63"
   ],
   "your tracking wobbled ({0:0.00}× the target's motion)": [
-    "src/Analysis/Assess.cs:541"
+    "src/Analysis/Assess.cs:542"
   ],
   "YOUR TRAINING COUNTS": [
     "src/UI/ProgressOverlays.cs:417"
@@ -10757,10 +10757,10 @@
     "src/Modes/DefenseSound.cs:515"
   ],
   "{0:0.0}° sideways": [
-    "src/Analysis/Assess.cs:221"
+    "src/Analysis/Assess.cs:222"
   ],
   "{0:0.0}° vertical": [
-    "src/Analysis/Assess.cs:220"
+    "src/Analysis/Assess.cs:221"
   ],
   "{0:0.0}× radius off": [
     "src/UI/RewindDraw.cs:387"
@@ -10831,31 +10831,31 @@
     "src/Modes/SensFinderCompare.cs:440"
   ],
   "{0:0} of 10 target reversals — play Strafe Tracking": [
-    "src/Analysis/Assess.cs:259"
-  ],
-  "{0:0} of 10 trials — take the Reaction Test": [
-    "src/Analysis/Assess.cs:261"
-  ],
-  "{0:0} of 15 enemy sightings — play Peek Practice or Site Clear": [
-    "src/Analysis/Assess.cs:262"
-  ],
-  "{0:0} of 20 stops, {1:0} of 30 shots — play Counter-Strafe or Peek Duels": [
-    "src/Analysis/Assess.cs:264"
-  ],
-  "{0:0} of 30 flicks (5°+) — play Head Flicks or Spidershot": [
-    "src/Analysis/Assess.cs:257"
-  ],
-  "{0:0} of 30 head-sized targets — play Head Flicks or Strafe Bots": [
-    "src/Analysis/Assess.cs:258"
-  ],
-  "{0:0} of 60 s of tracking — play Strafe Tracking": [
     "src/Analysis/Assess.cs:260"
   ],
-  "{0:0} of 8 flashes — play Flash Dodge": [
+  "{0:0} of 10 trials — take the Reaction Test": [
+    "src/Analysis/Assess.cs:262"
+  ],
+  "{0:0} of 15 enemy sightings — play Peek Practice or Site Clear": [
+    "src/Analysis/Assess.cs:263"
+  ],
+  "{0:0} of 20 stops, {1:0} of 30 shots — play Counter-Strafe or Peek Duels": [
     "src/Analysis/Assess.cs:265"
   ],
+  "{0:0} of 30 flicks (5°+) — play Head Flicks or Spidershot": [
+    "src/Analysis/Assess.cs:258"
+  ],
+  "{0:0} of 30 head-sized targets — play Head Flicks or Strafe Bots": [
+    "src/Analysis/Assess.cs:259"
+  ],
+  "{0:0} of 60 s of tracking — play Strafe Tracking": [
+    "src/Analysis/Assess.cs:261"
+  ],
+  "{0:0} of 8 flashes — play Flash Dodge": [
+    "src/Analysis/Assess.cs:266"
+  ],
   "{0:0} of 8 sprays (10+ bullets) — play Vandal or Phantom Spray": [
-    "src/Analysis/Assess.cs:263"
+    "src/Analysis/Assess.cs:264"
   ],
   "{0:0} pts/min": [
     "src/Analysis/Assess.cs:158"
@@ -10897,10 +10897,10 @@
     "src/Modes/SensFinderCompare.cs:190"
   ],
   "{0:0}% counter-strafed": [
-    "src/Analysis/Assess.cs:237"
+    "src/Analysis/Assess.cs:238"
   ],
   "{0:0}% ended below the head ({1:0.0}° low on average)": [
-    "src/Analysis/Assess.cs:433"
+    "src/Analysis/Assess.cs:434"
   ],
   "{0:0}% first-shot head hits": [
     "src/Analysis/Assess.cs:180"
@@ -10913,7 +10913,7 @@
     "src/Warmup/WarmupSummary.cs:206"
   ],
   "{0:0}% moving shots": [
-    "src/Analysis/Assess.cs:236"
+    "src/Analysis/Assess.cs:237"
   ],
   "{0:0}% of duels ({1}/{2})": [
     "src/Modes/StrafeDuelMode.cs:230"
@@ -10946,50 +10946,50 @@
     "src/Analysis/RunSummary.cs:131"
   ],
   "{0:0}% of your first shots hit the head.": [
-    "src/Analysis/Assess.cs:734"
+    "src/Analysis/Assess.cs:735"
   ],
   "{0:0}% of your flicks ended below the head ({1:0.0}° low on average)": [
-    "src/Analysis/Assess.cs:439"
+    "src/Analysis/Assess.cs:440"
   ],
   "{0:0}% of your misses were fired at {1:0}°/s, before you stopped": [
-    "src/Analysis/Assess.cs:400"
+    "src/Analysis/Assess.cs:401"
   ],
   "{0:0}% of your misses were fired straight off the flick with no correction": [
-    "src/Analysis/Assess.cs:368"
+    "src/Analysis/Assess.cs:369"
   ],
   "{0:0}% of your misses were fired straight off the flick, with no correction": [
-    "src/Analysis/Assess.cs:358"
-  ],
-  "{0:0}% of your misses were fired straight off the flick, {1:0.0}° from the target, with no correction": [
     "src/Analysis/Assess.cs:359"
   ],
+  "{0:0}% of your misses were fired straight off the flick, {1:0.0}° from the target, with no correction": [
+    "src/Analysis/Assess.cs:360"
+  ],
   "{0:0}% of your misses were fired while the crosshair was still moving": [
-    "src/Analysis/Assess.cs:399",
-    "src/Analysis/Assess.cs:409"
+    "src/Analysis/Assess.cs:400",
+    "src/Analysis/Assess.cs:410"
   ],
   "{0:0}% of your off-target flicks ended past the target, by {1:0.0}° ({2:0}% of the distance)": [
-    "src/Analysis/Assess.cs:316"
+    "src/Analysis/Assess.cs:317"
   ],
   "{0:0}% of your off-target flicks overshoot": [
     "src/Analysis/SensAdvisor.cs:38"
   ],
   "{0:0}% of your off-target flicks overshot the target by {1:0.0}°": [
-    "src/Analysis/Assess.cs:326"
+    "src/Analysis/Assess.cs:327"
   ],
   "{0:0}% of your shots were fired at {1:0.0} m/s (only shots under 1.35 m/s are accurate)": [
-    "src/Analysis/Assess.cs:599"
+    "src/Analysis/Assess.cs:600"
   ],
   "{0:0}% of your shots were fired before you had finished stopping": [
-    "src/Analysis/Assess.cs:611"
+    "src/Analysis/Assess.cs:612"
   ],
   "{0:0}% of your shots were fired while moving": [
-    "src/Analysis/Assess.cs:611"
+    "src/Analysis/Assess.cs:612"
   ],
   "{0:0}% of your shots were fired while moving (only shots under 1.35 m/s are accurate)": [
-    "src/Analysis/Assess.cs:598"
+    "src/Analysis/Assess.cs:599"
   ],
   "{0:0}% of your shots were fired within 0.1 s of starting to stop, before you were accurate": [
-    "src/Analysis/Assess.cs:602"
+    "src/Analysis/Assess.cs:603"
   ],
   "{0:0}% of {1}": [
     "src/Warmup/WarmupCard.cs:169"
@@ -11717,7 +11717,7 @@
     "src/Modes/DeathmatchMode.cs:63"
   ],
   "{0} — early signal, only {1:0} of the {2} {3} needed": [
-    "src/Analysis/Assess.cs:291"
+    "src/Analysis/Assess.cs:292"
   ],
   "{0} — Post-Plant": [
     "src/Modes/TacticalModes.cs:50"
