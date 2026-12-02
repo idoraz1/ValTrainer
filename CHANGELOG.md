@@ -8,6 +8,8 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+## [1.25.1] - 2026-12-02
+
 ### Changed
 - Fairer spray control grades in the coach (suggested on Discord). We checked the game's recoil data: the upward climb is fixed and big (the Vandal climbs 7.6° by its 8th bullet, while its random spread is only 1°), so pulling down is a real skill and stays in the coach. The sideways drift picks its side at random, though, and every bullet also lands somewhere random in the gun's spread, which nobody can control. So the coach now:
   - takes the gun's own random spread out of the sideways score, so it only counts drift you could have countered (before, even a perfect hand scored 0.3° sideways and could never reach Radiant);
@@ -451,7 +453,8 @@ The first public release of ValTrainer, a free aim, movement and utility trainer
   - Numbers always use "." as the decimal point, whatever your Windows region settings, and user names with non-English characters work.
   - A damaged settings or stats file is kept as `*.corrupt` and ValTrainer starts fresh instead of crashing.
 
-[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.25.0...HEAD
+[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.25.1...HEAD
+[1.25.1]: https://github.com/idoraz1/ValTrainer/compare/v1.25.0...v1.25.1
 [1.25.0]: https://github.com/idoraz1/ValTrainer/compare/v1.24.0...v1.25.0
 [1.24.0]: https://github.com/idoraz1/ValTrainer/compare/v1.23.0...v1.24.0
 [1.23.0]: https://github.com/idoraz1/ValTrainer/compare/v1.22.0...v1.23.0
