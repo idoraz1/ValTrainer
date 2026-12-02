@@ -14,7 +14,7 @@ Windows 10/11 · free and open source · English, Français, Español, Portuguê
 
 **Discord:** [discord.gg/Y6UKUX89C8](https://discord.gg/Y6UKUX89C8): release news, bug reports, suggestions, help and voice chats by rank.
 
-**Support:** ValTrainer is free, with no ads and no account. If it helps your game, you can
+**Support:** ValTrainer is free, with no ads in the app and no account. If it helps your game, you can
 [buy me a coffee](https://buymeacoffee.com/idoraz1) or support it on [Ko-fi](https://ko-fi.com/idoraz1).
 
 | | |
