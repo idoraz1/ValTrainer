@@ -41,7 +41,7 @@ public static class AppInfo
     /// <summary>The issue-template chooser (bug report / feature request).</summary>
     public static string NewIssueUrl => RepoUrl + "/issues/new/choose";
     /// <summary>The project's website (downloads).</summary>
-    public const string Website = "https://valtrainer.github.io/";
+    public const string Website = "https://valtrainer.dev/";
     /// <summary>GitHub REST: newest published release (drafts and prereleases are excluded by GitHub).</summary>
     public static string LatestReleaseApi => $"https://api.github.com/repos/{GitHubRepo}/releases/latest";
 

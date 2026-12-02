@@ -10,7 +10,7 @@ what holds you back and how to fix it.
 
 Windows 10/11 · free and open source · English, Français, Español, Português (Brasil), Deutsch · fan-made, not affiliated with Riot Games
 
-**Website:** [valtrainer.github.io](https://valtrainer.github.io/): features, clips, download and FAQ. Also on [itch.io](https://idoraz1.itch.io/valtrainer).
+**Website:** [valtrainer.dev](https://valtrainer.dev/): features, clips, download and FAQ. Also on [itch.io](https://idoraz1.itch.io/valtrainer).
 
 **Discord:** [discord.gg/Y6UKUX89C8](https://discord.gg/Y6UKUX89C8): release news, bug reports, suggestions, help and voice chats by rank.
 

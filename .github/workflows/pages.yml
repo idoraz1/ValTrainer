@@ -1,6 +1,6 @@
 name: Website
 
-# The website moved to https://valtrainer.github.io/ (repo Valtrainer/valtrainer.github.io). This publishes
+# The website moved to https://valtrainer.dev/ (repo Valtrainer/valtrainer.github.io). This publishes
 # site-redirect/ at the old address https://idoraz1.github.io/ValTrainer/ so old links keep working.
 on:
   push:

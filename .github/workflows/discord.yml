@@ -72,7 +72,7 @@ jobs:
                 description: $notes,
                 color: 16729685,
                 fields: [
-                  { name: "Download", value: ("[Website](https://valtrainer.github.io) · [GitHub](" + $url + ") · [itch.io](https://idoraz1.itch.io/valtrainer)"), inline: false }
+                  { name: "Download", value: ("[Website](https://valtrainer.dev) · [GitHub](" + $url + ") · [itch.io](https://idoraz1.itch.io/valtrainer)"), inline: false }
                 ],
                 footer: { text: "Free VALORANT aim, movement and utility trainer for Windows" }
               }]

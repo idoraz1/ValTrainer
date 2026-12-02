@@ -186,7 +186,7 @@ If you change a rule or a benchmark, update the spec in the same pull request.
 docs/images/             README screenshots
 installer/               Inno Setup script for the Windows installer
 signpath/                SignPath artifact configurations for code signing (see Code signing)
-site-redirect/           forwards the old website address to valtrainer.github.io (see Website)
+site-redirect/           forwards the old website address to valtrainer.dev (see Website)
 tools/
   build-release.ps1      release build: installer, portable zip, SHA256SUMS.txt
   version.ps1            print or bump the version; release notes from CHANGELOG.md
@@ -448,7 +448,7 @@ of the repo with a different `AppId` and `AppName` in `installer\ValTrainer.iss`
 
 ## Website
 
-The website <https://valtrainer.github.io/> lives in its own repository,
+The website <https://valtrainer.dev/> (served from valtrainer.github.io) lives in its own repository,
 [Valtrainer/valtrainer.github.io](https://github.com/Valtrainer/valtrainer.github.io): a static site (plain HTML, CSS and
 JavaScript, no build step, no frameworks, no trackers or cookies) that GitHub Pages publishes on every push to its
 `main` branch.

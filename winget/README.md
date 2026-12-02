@@ -26,7 +26,7 @@ winget validate --manifest winget\manifests\v\Valtrainer\ValTrainer\<version>
 ```
 
 If `winget` is not on PATH, run `%LOCALAPPDATA%\Microsoft\WindowsApps\winget.exe`. `PrivacyUrl` points at
-https://valtrainer.github.io/code-signing-policy.html. That page must be live before you submit, because the winget-pkgs
+https://valtrainer.dev/code-signing-policy.html. That page must be live before you submit, because the winget-pkgs
 pipeline checks every URL.
 
 ## First submission (once)
