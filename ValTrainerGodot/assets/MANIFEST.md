@@ -12,6 +12,7 @@ The import cache (`.godot/imported`) is ≈ 250 MB.
 | `assets/characters/animations/` | Universal Animation Library (Standard), imported as **AnimationLibrary** | Quaternius, CC0 |
 | `assets/weapons/` | 26 FBX (21 guns + 5 accessories) and 21 normalized wrapper scenes, one per VALORANT gun | Quaternius Ultimate Gun Pack, CC0 |
 | `assets/audio/` | gunshots, reloads, impacts, footsteps, UI | Free Firearm Sound Library / OpenGameArt / Kenney, CC0 |
+| `assets/ui/splash.png` | startup loading screen / boot splash (logo, wordmark, "LOADING…") | made for ValTrainer from `icon.png` |
 
 ---
 

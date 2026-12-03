@@ -12,8 +12,10 @@ run/main_scene="res://Main.tscn"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.png"
 run/max_fps=0
-boot_splash/show_image=false
 boot_splash/bg_color=Color(0.0588, 0.098, 0.137, 1)
+boot_splash/image="res://assets/ui/splash.png"
+boot_splash/stretch_mode=1
+boot_splash/use_filter=true
 
 [display]
 
@@ -46,5 +48,5 @@ anti_aliasing/quality/msaa_3d=2
 anti_aliasing/quality/screen_space_aa=0
 lights_and_shadows/directional_shadow/size=4096
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
-environment/defaults/default_clear_color=Color(0.58, 0.69, 0.8, 1)
+environment/defaults/default_clear_color=Color(0.0588, 0.098, 0.137, 1)
 textures/default_filters/anisotropic_filtering_level=4

@@ -63,6 +63,37 @@ public partial class Main : Node
             GetTree().Quit();
             return;
         }
+        // The loading screen goes up first and is drawn before the slow part of startup (VALORANT import, fonts, the first
+        // menu), so the window shows the logo instead of an empty colour. Headless runs (dev tools, CI) skip it.
+        if (DisplayServer.GetName() != "headless")
+        {
+            loading = new LoadingScreen();
+            AddChild(loading);
+            AfterFrame(StartupDisplay);
+            return;
+        }
+        StartupDisplay();
+    }
+
+    LoadingScreen? loading;
+    /// <summary>Startup has decided whether this run may write data (until then: no saving, no update polling).</summary>
+    bool started;
+
+    /// <summary>Runs <paramref name="next"/> (deferred) once the current frame has been drawn.</summary>
+    void AfterFrame(Action next)
+    {
+        void Once()
+        {
+            RenderingServer.FramePostDraw -= Once;
+            Callable.From(next).CallDeferred();
+        }
+        RenderingServer.FramePostDraw += Once;
+    }
+
+    /// <summary>Startup, part 1: settings, the VALORANT import and the window mode. With the loading screen up, it is
+    /// drawn once more at the final window size before part 2.</summary>
+    void StartupDisplay()
+    {
         // Old builds stored Easy/Normal/Hard; map once onto the 5 rank tiers.
         if (Settings.Tier < 0 || Settings.Tier > 4) Settings.Tier = Settings.Difficulty switch { 0 => 0, 2 => 3, _ => 2 };
         Reimport();
@@ -72,10 +103,17 @@ public partial class Main : Node
         L.Init(Settings);            // UI language: Settings → Language, Auto = VALORANT's → Windows' → English (dev: --lang, --riot-locale)
         if (!OS.GetCmdlineUserArgs().Concat(OS.GetCmdlineArgs()).Contains("--dev")) ApplyDisplay();
         GetTree().Root.Title = "ValTrainer";
+        if (loading != null) { AfterFrame(Startup); return; }
+        Startup();
+    }
 
+    /// <summary>Startup, part 2: dev tools, progression, prompts and the first screen (which covers the loading screen).</summary>
+    void Startup()
+    {
         var args = OS.GetCmdlineUserArgs().Concat(OS.GetCmdlineArgs()).ToArray();
         Dev = args.Contains("--dev");
         AppSettings.ReadOnly = !SavesData; // dev/automated runs never write the user's settings (quit, F11, result buttons, coach "Try it" …)
+        started = true;
         // Progression (progress.json; dev runs never write it): level, stars and the skin unlocks. New unlocks re-skin live guns.
         Progression.Progress.Init();
         Progression.Progress.Unlocked += _ => Game.Weapon.GunSkins.NotifyChanged();
@@ -195,6 +233,8 @@ public partial class Main : Node
         if (make != null) StartMode(make, freePlay: Dev && CmdLine.Has("--free-play"));
         else if (updating) SetScreen(new UpdatingScreen());
         else ShowMenu();
+        loading?.QueueFree(); // the first screen is up (it was added on top of the loading screen)
+        loading = null;
         if (updating) return;
         // Dev-only: "--screen settings|keybinds|about|stats" opens that screen directly (MenuScreen handles "profile").
         switch (Dev ? CmdLine.After("--screen")?.ToLowerInvariant() : null)
@@ -331,7 +371,7 @@ public partial class Main : Node
 
     public override void _Process(double delta)
     {
-        if (singleInstanceExit) return;
+        if (singleInstanceExit || !started) return;
         SingleInstance.Poll(); // a second launch asked this copy to come to the front (no-op unless this copy holds the lock)
         UpdateCheck.Poll(); // picks up the background update check's answer (cheap when idle)
         Updater.Poll();     // background update download / install (cheap when idle)
@@ -354,7 +394,7 @@ public partial class Main : Node
 
     public override void _Input(InputEvent e)
     {
-        if (singleInstanceExit) return;
+        if (singleInstanceExit || !started) return;
         if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.F11 })
         {
             Settings.WindowModeOverride = WindowMode == 2 ? 1 : 2;
@@ -373,6 +413,6 @@ public partial class Main : Node
 
     public override void _Notification(int what)
     {
-        if (what == NotificationWMCloseRequest && !singleInstanceExit) Settings.Save();
+        if (what == NotificationWMCloseRequest && !singleInstanceExit && started) Settings.Save();
     }
 }
