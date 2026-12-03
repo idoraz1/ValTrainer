@@ -106,6 +106,11 @@ public sealed class WeaponController
         ? (Scoped && Def.AdsSkipsSpinUp ? Def.MaxRps : Mathf.Lerp(Def.Rps, Def.MaxRps, Spin))
         : Def.Rps * (Scoped ? Def.AdsRpsMul : 1f);
 
+    /// <summary>A bolt gun (Operator, Marshal) is still working the bolt after a shot: it can't fire yet, so it can't be
+    /// scoped either (a scope that is up but won't fire reads as a misfire; Discord bug report, v1.25.2). The
+    /// interval bound guards against a stale schedule.</summary>
+    public bool Cycling(float now) => Def.UnscopeOnShot && now < nextShotAt && nextShotAt - now <= Def.Interval * 1.5f;
+
     /// <summary>New round / respawn: no leftover recoil.</summary>
     public void ResetRecoil()
     {

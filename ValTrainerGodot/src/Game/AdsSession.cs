@@ -113,7 +113,10 @@ public partial class GameSession
     void UpdateAds(float dt)
     {
         var w = weaponDef!;
-        Gun!.Scoped = (ForcedScope ?? adsHeld) && !abilityInHand && !Gun.Reloading && w.Zoom > 1f && (!w.Scope || Gun.EquipLeft <= 0);
+        // A bolt gun scopes back in only once the bolt is done (a right click during it still counts: the scope comes up
+        // the moment the gun can fire), never while a click would do nothing.
+        Gun!.Scoped = (ForcedScope ?? adsHeld) && !abilityInHand && !Gun.Reloading && w.Zoom > 1f && (!w.Scope || Gun.EquipLeft <= 0)
+            && !Gun.Cycling(Now);
         Mover.Ads = Gun.Scoped;
         if (!Gun.Scoped || w.Zoom2 <= 0f) scope2 = false;
         float zoom = scope2 ? w.Zoom2 : w.Zoom;
