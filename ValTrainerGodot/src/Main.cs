@@ -69,6 +69,7 @@ public partial class Main : Node
         {
             loading = new LoadingScreen();
             AddChild(loading);
+            startupClock.Restart();
             AfterFrame(StartupDisplay);
             return;
         }
@@ -76,6 +77,13 @@ public partial class Main : Node
     }
 
     LoadingScreen? loading;
+    /// <summary>Startup step times (ms) for the log line "startup: …"; the loading bar's steps are sized from them.</summary>
+    readonly System.Diagnostics.Stopwatch startupClock = System.Diagnostics.Stopwatch.StartNew();
+    long msDisplay, msSetup;
+    /// <summary>How far the loading bar is after each startup step: the share of a typical startup (loading screen to the
+    /// first screen's first frame) done by then, from the "startup:" log lines (2026-12: display ~190 ms, setup ~47 ms,
+    /// first screen ~265 ms, its first frame ~180 ms).</summary>
+    const float LoadAfterDisplay = 0.28f, LoadAfterSetup = 0.35f;
     /// <summary>Startup has decided whether this run may write data (until then: no saving, no update polling).</summary>
     bool started;
 
@@ -103,11 +111,12 @@ public partial class Main : Node
         L.Init(Settings);            // UI language: Settings → Language, Auto = VALORANT's → Windows' → English (dev: --lang, --riot-locale)
         if (!OS.GetCmdlineUserArgs().Concat(OS.GetCmdlineArgs()).Contains("--dev")) ApplyDisplay();
         GetTree().Root.Title = "ValTrainer";
-        if (loading != null) { AfterFrame(Startup); return; }
+        msDisplay = startupClock.ElapsedMilliseconds;
+        if (loading != null) { loading.Progress = LoadAfterDisplay; AfterFrame(Startup); return; }
         Startup();
     }
 
-    /// <summary>Startup, part 2: dev tools, progression, prompts and the first screen (which covers the loading screen).</summary>
+    /// <summary>Startup, part 2: dev tools, progression, prompts and the update check.</summary>
     void Startup()
     {
         var args = OS.GetCmdlineUserArgs().Concat(OS.GetCmdlineArgs()).ToArray();
@@ -223,6 +232,15 @@ public partial class Main : Node
             }
             DisplayServer.WindowSetPosition(DisplayServer.ScreenGetPosition(Monitor) + new Vector2I(60, 60));
         }
+        msSetup = startupClock.ElapsedMilliseconds;
+        if (loading != null) { loading.Progress = LoadAfterSetup; AfterFrame(StartupScreen); return; }
+        StartupScreen();
+    }
+
+    /// <summary>Startup, part 3: the first screen (menu, a dev drill or "Updating ValTrainer…").</summary>
+    void StartupScreen()
+    {
+        var args = OS.GetCmdlineUserArgs().Concat(OS.GetCmdlineArgs()).ToArray();
         ApplyFps();
         int i = Array.IndexOf(args, "--mode");
         var make = i >= 0 && i + 1 < args.Length ? ModeRegistry.Find(args[i + 1]) : null;
@@ -233,8 +251,19 @@ public partial class Main : Node
         if (make != null) StartMode(make, freePlay: Dev && CmdLine.Has("--free-play"));
         else if (updating) SetScreen(new UpdatingScreen());
         else ShowMenu();
-        loading?.QueueFree(); // the first screen is up (it was added on top of the loading screen)
-        loading = null;
+        long msScreen = startupClock.ElapsedMilliseconds;
+        if (loading != null)
+        {
+            // The loading screen stays on top, at 100%, for the first screen's first frame (shaders and glyphs are made
+            // then: the frame shows when they are done), then goes.
+            var done = loading;
+            loading = null;
+            MoveChild(done, -1);
+            done.Progress = 1f;
+            AfterFrame(done.QueueFree);
+        }
+        AfterFrame(() => Log.Info($"startup: display {msDisplay} ms, setup {msSetup - msDisplay} ms, first screen {msScreen - msSetup} ms, " +
+                                  $"its first frame {startupClock.ElapsedMilliseconds - msScreen} ms (total {startupClock.ElapsedMilliseconds} ms since the loading screen)"));
         if (updating) return;
         // Dev-only: "--screen settings|keybinds|about|stats" opens that screen directly (MenuScreen handles "profile").
         switch (Dev ? CmdLine.After("--screen")?.ToLowerInvariant() : null)
