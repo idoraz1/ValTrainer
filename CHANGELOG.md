@@ -8,6 +8,14 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+## [1.25.2] - 2026-12-03
+
+### Added
+- A loading screen when ValTrainer starts, with a progress bar and a percentage, instead of an empty blue window for a moment while it loads your settings, your VALORANT import and the menu.
+
+### Changed
+- The website moved to [valtrainer.dev](https://valtrainer.dev/); the app's links point there now (the old address still redirects).
+
 ## [1.25.1] - 2026-12-02
 
 ### Changed
@@ -453,7 +461,8 @@ The first public release of ValTrainer, a free aim, movement and utility trainer
   - Numbers always use "." as the decimal point, whatever your Windows region settings, and user names with non-English characters work.
   - A damaged settings or stats file is kept as `*.corrupt` and ValTrainer starts fresh instead of crashing.
 
-[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.25.1...HEAD
+[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.25.2...HEAD
+[1.25.2]: https://github.com/idoraz1/ValTrainer/compare/v1.25.1...v1.25.2
 [1.25.1]: https://github.com/idoraz1/ValTrainer/compare/v1.25.0...v1.25.1
 [1.25.0]: https://github.com/idoraz1/ValTrainer/compare/v1.24.0...v1.25.0
 [1.24.0]: https://github.com/idoraz1/ValTrainer/compare/v1.23.0...v1.24.0
