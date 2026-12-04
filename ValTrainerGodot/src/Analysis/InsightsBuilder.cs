@@ -332,10 +332,9 @@ static partial class InsightsBuilder
                         c.Add(e.T - e.B / 1000f - 0.5f, e.T + 0.6f, "FLASH_SLOW", L.F($"Turned away {e.B:0} ms after the cue"));
                     break;
                 case "stop":
-                    // Assess CLUMSY_MOVE: stops that weren't counter-strafed, or slow to reach accurate speed.
-                    if (e.B < 0.5f || e.A + Bench.StopOffsetMs > 200)
-                        c.Add(e.T - e.A / 1000f - 0.5f, e.T + Post, "CLUMSY_MOVE",
-                            e.B < 0.5f ? L.F($"Stopped without counter-strafing ({e.A:0} ms)") : L.F($"Slow stop: {e.A:0} ms to accurate speed"));
+                    // Assess CLUMSY_MOVE: stops slow to reach accurate speed (released keys or a counter-strafe alike).
+                    if (e.A + Bench.StopOffsetMs > 200)
+                        c.Add(e.T - e.A / 1000f - 0.5f, e.T + Post, "CLUMSY_MOVE", L.F($"Slow stop: {e.A:0} ms to accurate speed"));
                     break;
                 case "kill":
                 {

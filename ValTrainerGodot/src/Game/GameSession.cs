@@ -514,7 +514,12 @@ public partial class GameSession : Node3D, IGame
     static readonly bool DevAutoFire = OS.GetCmdlineUserArgs().Concat(OS.GetCmdlineArgs()).Contains("--autofire");
     static readonly string? SimProfile = ArgAfter("--simaim");
     /// <summary>Dev-only "--duration N" shortens timed runs for automated tests.</summary>
-    float RunDuration => DurationOverride ?? (Main.I.Dev && float.TryParse(ArgAfter("--duration"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var d) ? d : Mode.Duration);
+    float RunDuration => DurationOverride ?? (Main.I.Dev && float.TryParse(ArgAfter("--duration"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var d) ? d : Mode.Duration * LengthShare);
+    /// <summary>The player's drill length (pause menu) for this run: 1 in routines (warm-up steps set their own length),
+    /// demos and untimed drills.</summary>
+    public float LengthShare => Demo || OnFinished != null || !Mode.Timed ? 1f : Main.I.Settings.DrillLengthShare;
+    /// <summary>This timed run is set shorter than the drill's own length by the player (practice: no bests).</summary>
+    public bool ShortRun => DurationOverride == null && LengthShare < 1f;
     ValTrainer.Analysis.SimAim? Sim => Demo ? sim ??= new ValTrainer.Analysis.SimAim(DemoProfile, Mode.Key, Mode.SimKind, weaponDef) { UseAlt = true }
         : Main.I.Dev && SimProfile != null ? sim ??= new ValTrainer.Analysis.SimAim(SimProfile, Mode.Key, Mode.SimKind, weaponDef) { UseAlt = true } : null;
     bool simAltWas, spinWas;

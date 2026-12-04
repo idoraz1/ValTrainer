@@ -100,7 +100,7 @@ public sealed partial class DeathmatchMode : MapMode
         string key = $"{MapSpot.Key}:{G.Solid.Count}";
         nav = BotNav.For(key, G.Solid, MapSpot.StartFeet);
         spawns = DeathmatchSpawns.For(key, MapSpot, G.Solid, nav);
-        if ((G as GameSession)?.DurationOverride is { } ov && killTargetArg == null) killTarget = KillsFor(ov);
+        if (G is GameSession gs && (gs.DurationOverride != null || gs.ShortRun) && killTargetArg == null) killTarget = KillsFor(gs.RunLength); // routine step or drill length
         int n = BotCount(nav.Area, Tier);
         for (int i = 0; i < n; i++) bots.Add(new Bot(this, i));
         // First spawn: you at a random spawn point (the session spawns you at SpawnFeet after Setup), then the bots out of

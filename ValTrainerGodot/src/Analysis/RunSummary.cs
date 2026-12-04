@@ -133,12 +133,10 @@ static class RunSummary
         if (!float.IsNaN(xe) && topId is not ("XHAIR_WIDE" or "XHAIR_LOW")) bits.Add(L.F($"enemies appeared {xe:0.0}° from your crosshair"));
         float mv = V(m, "move.moving_shot_pct");
         if (!float.IsNaN(mv) && topId != "RUN_GUN") bits.Add(L.F($"{mv:0}% of shots were fired while moving"));
-        float cs = V(m, "move.counter_pct");
-        if (!float.IsNaN(cs) && topId != "CLUMSY_MOVE") bits.Add(L.F($"{cs:0}% of stops were counter-strafed"));
         if (bits.Count == 0) return ("", false);
         // "…, but <problem>" only when the facts listed are good ones; otherwise "…; also, <problem>".
         bool good = !(fsh < Bench.ValueAt(tier, Bench.FirstShotHitPct) && nf >= 3) && !(XhairRef(m, xe) > Bench.ValueAt(tier, Bench.XhairErrDeg))
-                    && !(mv >= 15) && !(cs < 40);
+                    && !(mv >= 15);
         return (Cap(string.Join(", ", bits.Take(3))), good);
     }
 

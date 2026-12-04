@@ -254,9 +254,11 @@ public partial class Hud : Control
         }
         if (s.UnlimitedAmmo)
             TC(UiTheme.HudWide, L.Upper(L.T("Unlimited ammo · practice")), cx, top + bh + 40 * k, UiTheme.Fs(12, k), UiTheme.Dim);
+        else if (s.ShortRun)
+            TC(UiTheme.HudWide, L.Upper(L.F($"{LengthName(s.LengthShare)} length · practice")), cx, top + bh + 40 * k, UiTheme.Fs(12, k), UiTheme.Dim);
 
         // timer
-        float remain = m.Timed ? Mathf.Max(0, m.Duration - s.Now) : s.Now;
+        float remain = m.Timed ? Mathf.Max(0, s.RunLength - s.Now) : s.Now; // the run's length: drill length, routine steps
         int secs = m.Timed ? Mathf.CeilToInt(remain) : (int)remain;
         var tr = new Rect2(cx - tw / 2, top, tw, bh);
         DrawRect(tr, UiTheme.Plate);
@@ -270,7 +272,7 @@ public partial class Hud : Control
         ScaledTextC(UiTheme.Display, clock, new Vector2(cx, Gfx.Mid(top + bh / 2, fs)), fs, clockCol, sc);
         if (m.Timed)
         {
-            float frac = m.Duration > 0 ? remain / m.Duration : 0;
+            float frac = s.RunLength > 0 ? remain / s.RunLength : 0;
             DrawRect(new Rect2(tr.Position.X, tr.End.Y - 2 * k, tw * frac, 2 * k), hurry ? UiTheme.Accent : UiTheme.Text);
         }
 
@@ -704,7 +706,10 @@ public partial class Hud : Control
     {
         var m = s.Mode;
         var app = Main.I;
-        var panel = new Rect2(size.X / 2 - 290 * k, size.Y / 2 - 390 * k, 580 * k, 780 * k);
+        // Drill length (Discord suggestion): timed drills the player started themselves (routines set their own lengths).
+        bool lenRow = m.Timed && s.OnFinished == null && !s.Demo;
+        float extra = lenRow ? 92 * k : 0;
+        var panel = new Rect2(size.X / 2 - 290 * k, size.Y / 2 - 390 * k - extra / 2, 580 * k, 780 * k + extra);
         float bx = panel.Position.X + 90 * k, bw = panel.Size.X - 180 * k, bh = 56 * k;
         float y = panel.Position.Y + 156 * k;
         OverlayButton(L.N("RESUME"), VButton.Look.Primary, new Rect2(bx, y, bw, bh), k, s.Resume);
@@ -843,6 +848,24 @@ public partial class Hud : Control
         xhView.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         overlay!.AddChild(xhClip);
         y = xhY + ab + 26 * k;
+        float lenY = y + 30 * k;
+        var lenRect = new Rect2(bx + ab + 8 * k, lenY, bw - 2 * ab - 16 * k, ab);
+        if (lenRow)
+        {
+            // ◀ FULL · 60 S ▶: applies at once (the clock and the end of this run follow it); full again on the last step
+            void StepLength(int d)
+            {
+                var opts = AppSettings.DrillLengths;
+                int i = Array.IndexOf(opts, app.Settings.DrillLengthShare);
+                app.Settings.DrillLength = opts[((i + d) % opts.Length + opts.Length) % opts.Length];
+                app.Settings.Save();
+            }
+            // ◀ makes it longer, ▶ shorter (the list runs full → ¼)
+            OverlayButton("", VButton.Look.Arrow, new Rect2(bx, lenY, ab, ab), k, () => StepLength(-1)).Dir = -1;
+            OverlayButton("", VButton.Look.Arrow, new Rect2(bx + bw - ab, lenY, ab, ab), k, () => StepLength(1)).Dir = 1;
+            OverlayButton("", VButton.Look.Ghost, lenRect, k, () => StepLength(1)).Modulate = new Color(1, 1, 1, 0);
+            y = lenY + ab + 26 * k;
+        }
         OverlayButton(L.N("BACK TO MENU"), VButton.Look.Secondary, new Rect2(bx, y, bw, bh), k, Main.I.ShowMenu);
 
         var pauseTier = Difficulty.Get(s.Tier);
@@ -907,9 +930,26 @@ public partial class Hud : Control
             Gfx.TextFit(d, UiTheme.Display, xName, tx, Gfx.Mid(top + xs / 2f, xs), xs, UiTheme.Text, tw);
             Gfx.TextFit(d, UiTheme.HudWide, xSub, tx, Gfx.Mid(top + xs + 4 * k + xt / 2f, xt), xt, UiTheme.Dim, tw);
 
+            // drill length
+            if (lenRow)
+            {
+                Gfx.TextC(d, UiTheme.HudWide, "DRILL LENGTH", cx, lenY - 12 * k, ls, UiTheme.Dim);
+                d.DrawRect(lenRect, new Color(0.03f, 0.06f, 0.09f, 0.9f));
+                float share = app.Settings.DrillLengthShare;
+                int secsLen = Mathf.RoundToInt(m.Duration * share), ls2 = UiTheme.Fs(22, k);
+                string clock = secsLen >= 60 && secsLen % 60 == 0 ? $"{secsLen / 60}:00" : secsLen >= 60 ? $"{secsLen / 60}:{secsLen % 60:00}" : $"{secsLen} S";
+                string lenText = L.Upper(LengthName(share)) + " · " + L.Raw(clock);
+                Gfx.TextFit(d, UiTheme.Display, lenText, lenRect.GetCenter().X - Mathf.Min(Gfx.RawW(UiTheme.Display, lenText, ls2), lenRect.Size.X - 8 * k) / 2,
+                    Gfx.Mid(lenRect.GetCenter().Y, ls2), ls2, share < 1f ? UiTheme.Warn : UiTheme.Text, lenRect.Size.X - 8 * k);
+                if (share < 1f) Gfx.TextC(d, UiTheme.HudWide, L.T("SHORT RUNS ARE PRACTICE: NOT SAVED TO YOUR BESTS"), cx, lenY + ab + 16 * k, UiTheme.Fs(10, k), UiTheme.Faint);
+            }
+
             Gfx.TextC(d, UiTheme.HudWide, pauseKeys, cx, pr.End.Y - 26 * k, ls, UiTheme.Faint);
         };
     }
+
+    /// <summary>Drill length as shown: "Full", "1/2", "1/3", "1/4".</summary>
+    static string LengthName(float share) => share >= 0.999f ? L.T("Full") : share > 0.49f ? "1/2" : share > 0.3f ? "1/3" : "1/4";
 
     // ---------------- results ----------------
 
@@ -929,7 +969,7 @@ public partial class Hud : Control
             : s.PrevBest;
         int badge = rec?.Badge ?? m.Badge();
         int score = rec?.Score ?? m.Score;
-        bool first = prev < 0, pb = !first && score > prev && !s.UnlimitedAmmo; // unlimited ammo: practice, never a best
+        bool first = prev < 0, pb = !first && score > prev && !s.UnlimitedAmmo && !s.ShortRun; // unlimited ammo / short runs: practice, never a best
         var tier = Difficulty.Get(tierId);
         string scoreText = score.ToString("#,0", Inv);
         // display text below is translated here (gun names stay English) and drawn through the Gfx helpers, whose
@@ -941,6 +981,7 @@ public partial class Hud : Control
         string chip = pb ? L.T("NEW PERSONAL BEST") + (showGun ? $" · {gunUp}" : "")
             : showGun && gun != m.Weapon ? L.F($"FIRST RUN WITH THE {gunUp} AT {tierUp}") : L.F($"FIRST RUN AT {tierUp}");
         if (s.UnlimitedAmmo) chip = L.T("UNLIMITED AMMO · PRACTICE, NOT SAVED TO YOUR BESTS");
+        else if (s.ShortRun) chip = L.F($"{L.Upper(LengthName(s.LengthShare))} LENGTH · PRACTICE, NOT SAVED TO YOUR BESTS");
         string bestOf = showGun ? L.F($"{tier.DisplayName} best with the {gunName}") : L.F($"{tier.DisplayName} best");
         string prevText = pb ? L.F($"previous best {prev.ToString("#,0", Inv)}") : $"{bestOf}: {prev.ToString("#,0", Inv)}  ({(score - prev).ToString("+#,0;-#,0;0", Inv)})";
         // badges are calibrated on the drill's own gun (and the Phantom where it's the Vandal): other guns are unrated

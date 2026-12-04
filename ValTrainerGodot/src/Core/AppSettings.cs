@@ -65,6 +65,14 @@ public sealed class AppSettings
     public HashSet<string>? MinimapOffDrills;
     /// <summary>Minimap orientation (Settings → Gameplay): false = rotating with your view (VALORANT's default), true = fixed, north up.</summary>
     public bool MinimapFixed;
+    /// <summary>Drill length (pause menu; Discord suggestion "time controls for every event"): the share of a timed drill's
+    /// own length a run lasts, one of <see cref="DrillLengths"/>. Shortened runs are practice: a score and the coach review,
+    /// but no stats.json entry or personal best (a per-minute score isn't comparable). Routines and demos ignore it.</summary>
+    public float DrillLength = 1f;
+    public static readonly float[] DrillLengths = { 1f, 0.5f, 1f / 3f, 0.25f };
+    /// <summary><see cref="DrillLength"/> snapped to one of <see cref="DrillLengths"/> (a hand-edited settings.json can't
+    /// make a 0-second or longer-than-full run).</summary>
+    public float DrillLengthShare => DrillLengths.OrderBy(v => MathF.Abs(v - DrillLength)).First();
     /// <summary>Renderer (Settings → Graphics): auto / vulkan / d3d12 / opengl. Set by the player or stepped down by
     /// <see cref="Core.RendererGuard"/> after a graphics crash. Null = auto (Vulkan, Godot's fallbacks).</summary>
     public string? Renderer;

@@ -236,7 +236,7 @@ public static class CoachCli
         var rg = Mk("counterstrafe");
         for (int k = 0; k < 40; k++)
         {
-            rg.Events.Add(new TelemetryEvent(k + 0.5f, "stop", G(112, 6), rng.NextDouble() < 0.15 ? 1 : 0));
+            rg.Events.Add(new TelemetryEvent(k + 0.5f, "stop", G(170, 6), rng.NextDouble() < 0.15 ? 1 : 0)); // slow stops
             rg.Shots.Add(new ShotSample { T = k + 0.45f, Zone = -1, Speed = rng.NextDouble() < 0.45 ? 4.2f : 0.4f, FocusRadius = 0.6f });
         }
         Case("run-and-gun", rg, "RUN_GUN", "CLUMSY_MOVE");
@@ -247,6 +247,15 @@ public static class CoachCli
             disc.Shots.Add(new ShotSample { T = k + 0.75f, Zone = 0, Speed = 0.3f, FocusRadius = 0.6f });
         }
         Case("disciplined movement", disc);
+        // Releasing the keys (no counter-strafes) but stopping in time and shooting still: nothing to fix (Discord "val
+        // movement": how you stop isn't graded).
+        var rel = Mk("counterstrafe");
+        for (int k = 0; k < 40; k++)
+        {
+            rel.Events.Add(new TelemetryEvent(k + 0.5f, "stop", G(105, 4), 0));
+            rel.Shots.Add(new ShotSample { T = k + 0.75f, Zone = 0, Speed = 0.3f, FocusRadius = 0.6f });
+        }
+        Case("released-key stops", rel);
         // Flash: late turns vs quick.
         var fl = Mk("flashmap"); for (int k = 0; k < 10; k++) fl.Events.Add(new TelemetryEvent(k * 8, "flash", 1, G(720, 60)));
         Case("late flash turns", fl, "FLASH_SLOW");

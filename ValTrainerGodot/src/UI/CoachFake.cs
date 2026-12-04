@@ -50,14 +50,14 @@ public static class CoachFake
 
     static readonly Diagnosis Clumsy = new(
         "CLUMSY_MOVE", Skill.Movement, Severity.Minor,
-        "Clumsy stops",
-        "Only 28% of your stops were counter-strafed; average stop 232 ms (best ≈ 160 ms).",
-        "Releasing the key lets your agent slide to a stop, so the first bullet often leaves while you're still inaccurate.",
+        "Slow stops",
+        "Your stops took 232 ms on average to reach accurate speed (best ≈ 70), with 28% counter-strafed.",
+        "Every extra moment spent stopping is a moment the enemy can shoot first.",
         new[]
         {
-            "Tap the opposite key for about 80 ms, then release both.",
+            "Let go of the keys sooner, as you reach the angle, not after.",
             "Only shoot once the speed meter turns green.",
-            "Drill the rhythm slowly: A … D-tap … click.",
+            "Tapping the opposite key stops you a little faster still; use it if it feels natural.",
         },
         new[] { "counterstrafe", "peekduel" }, 45);
 
@@ -112,7 +112,7 @@ public static class CoachFake
             new(Skill.Reaction, 2.30f, 0.74f, 30, "Median 214 ms — faster than most Diamonds"),
             new(Skill.CrosshairPlacement, 0.35f, 0.71f, 38, "Enemies appear 2.9° above your crosshair"),
             new(Skill.SprayControl, 1.55f, 0.55f, 11, "Bullets 4–10 land 0.7° high · clean side-to-side"),
-            new(Skill.Movement, 0.60f, 0.69f, 45, "28% of stops counter-strafed · 232 ms average stop"),
+            new(Skill.Movement, 0.60f, 0.69f, 45, "232 ms average stop · 28% counter-strafed"),
             new(Skill.Utility, -1f, 0f, 0, ""),
         };
         p.Problems = new() { XhairLow, OverFlick, NoMicro, Clumsy, TrackBehind, SprayVert };

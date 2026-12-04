@@ -8,6 +8,15 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+### Added
+- Drill length in the pause menu (suggested on Discord): play timed drills at full length, 1/2, 1/3 or 1/4. Short runs still get a score and the coach review, but they're practice: they don't count for your personal bests or stats, because a 15-second score can't be compared with a full minute. Warm-up routines keep their own lengths.
+
+### Changed
+- The coach no longer marks you down for not counter-strafing (suggested on Discord). In VALORANT, letting go of the keys stops you almost as fast, so the movement grade now looks at what matters: whether you stop before you shoot, and how long your stops take. The Counter-Strafe drill now just asks you to stop, either way, before you shoot.
+
+### Fixed
+- The Operator and Marshal sometimes didn't fire (reported on Discord): right-clicking while the bolt was still cycling brought the scope back up, so the gun looked ready but the click did nothing. The scope now comes up when the gun can fire again.
+
 ## [1.25.2] - 2026-12-03
 
 ### Added

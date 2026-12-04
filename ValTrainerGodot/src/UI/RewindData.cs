@@ -104,7 +104,7 @@ public static class RewindData
         "TRACK_BEHIND" => L.N("Trailing the target"),
         "TRACK_OVERRUN" => L.N("Running past the target"),
         "RUN_GUN" => L.N("Shots while moving"),
-        "CLUMSY_MOVE" => L.N("Clumsy stops"),
+        "CLUMSY_MOVE" => L.N("Slow stops"),
         "SPRAY_VERT" => L.N("Spray drifting up"),
         "SPRAY_HORIZ" => L.N("Spray drifting sideways"),
         "FLASH_SLOW" => L.N("Late flash turns"),

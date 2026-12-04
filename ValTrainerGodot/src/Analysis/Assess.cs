@@ -223,19 +223,20 @@ static class Assess
             if (!float.IsNaN(V(m, "spray.delay_ms"))) parts.Add(L.F($"pulls after {V(m, "spray.delay_ms"):0} ms"));
             Put(Skill.SprayControl, t, Conf(n, 8), n, string.Join(", ", parts));
         }
-        // Movement: 0.4 moving shots, 0.3 counter-strafe use, 0.3 stop time.
+        // Movement: 0.55 moving shots, 0.45 stop time. How you stop (releasing the keys or counter-strafing) isn't graded:
+        // in VALORANT both stop fast (Discord "val movement", 2026-12): stopping before the shot is the skill.
         {
             float shots = N(m, "move.shots"), stops = N(m, "move.stops");
             float stop = V(m, "move.stop_ms");
             float t = stops < MinStops ? float.NaN
-                : Comp((B("moving shots %", V(m, "move.moving_shot_pct"), Bench.MovingShotPct), .4f), (B("counter-strafed %", V(m, "move.counter_pct"), Bench.CounterPct), .3f),
-                    (B("stop ms (release → accurate)", stop, Bench.StopMs), .3f));
+                : Comp((B("moving shots %", V(m, "move.moving_shot_pct"), Bench.MovingShotPct), .55f),
+                    (B("stop ms (release → accurate)", stop, Bench.StopMs), .45f));
             var cs = new List<float>();
             if (shots > 0) cs.Add(Conf(shots, 30));
             if (stops > 0) cs.Add(Conf(stops, 20));
             var parts = new List<string>();
             if (!float.IsNaN(V(m, "move.moving_shot_pct"))) parts.Add(L.F($"{V(m, "move.moving_shot_pct"):0}% moving shots"));
-            if (!float.IsNaN(V(m, "move.counter_pct"))) parts.Add(L.F($"{V(m, "move.counter_pct"):0}% counter-strafed"));
+            if (!float.IsNaN(stop)) parts.Add(L.F($"stops in {stop:0} ms"));
             Put(Skill.Movement, t, cs.Count == 0 ? 0 : cs.Average(), shots + stops, string.Join(", ", parts));
         }
         // Utility (flash): 0.6 turn-away, 0.4 outcome.
@@ -605,30 +606,29 @@ static class Assess
                 L.T("Moving bullets are wildly inaccurate in VALORANT — the first shot can land metres off."),
                 new[]
                 {
-                    L.T("Stop, then shoot: counter-strafe and click once you're still."),
-                    L.T("Don't hold a movement key while firing — tap the opposite key, then click."),
+                    L.T("Stop, then shoot: let go of the keys (or tap the opposite one) and click once you're still."),
+                    L.T("Don't hold a movement key while firing."),
                 },
                 new[] { "counterstrafe", "peekduel", "strafeduel" },
                 moving ? L.F($"{mv:0}% of your shots were fired while moving") : L.F($"{early:0}% of your shots were fired before you had finished stopping"),
                 unit: L.T("shots"));
         float cs = V(m, "move.counter_pct"), stopMs = V(m, "move.stop_ms"), stopAdj = stopMs + Bench.StopOffsetMs;
-        bool fewCounter = cs < 40, slowStop = stopAdj > 200;
-        if (fewCounter || slowStop)
-            Add("CLUMSY_MOVE", Skill.Movement, cs < 20 || stopAdj > 240 ? 2 : 1, N(m, "move.stops"), 20,
-                L.T("Clumsy stops"),
-                fewCounter
-                    ? (cs < 0.5f ? L.T("None of your stops were counter-strafed") : L.F($"Only {cs:0}% of stops were counter-strafed"))
-                      + (float.IsNaN(stopMs) ? "" : L.F($"; average stop {stopMs:0} ms to accurate speed (best ≈ 70)"))
-                    : L.F($"Your stops took {stopMs:0} ms on average to reach accurate speed (best ≈ 70)") + (float.IsNaN(cs) ? "" : L.F($", with {cs:0}% counter-strafed")),
-                L.T("Releasing the keys and waiting to slow down wastes time every time you peek."),
+        // Only slow stops are a problem: releasing the keys and counter-strafing both stop fast in VALORANT (Discord "val
+        // movement", 2026-12), so how you stop isn't judged, just how long it takes. The counter-strafe share is a fact
+        // in the text, never the finding.
+        bool slowStop = stopAdj > 200;
+        if (slowStop)
+            Add("CLUMSY_MOVE", Skill.Movement, stopAdj > 240 ? 2 : 1, N(m, "move.stops"), 20,
+                L.T("Slow stops"),
+                L.F($"Your stops took {stopMs:0} ms on average to reach accurate speed (best ≈ 70)") + (float.IsNaN(cs) ? "" : L.F($", with {cs:0}% counter-strafed")),
+                L.T("Every extra moment spent stopping is a moment the enemy can shoot first."),
                 new[]
                 {
-                    L.T("Tap the opposite key for about 80 ms, then release both."),
-                    L.T("Drill the rhythm: strafe, tap, shoot, strafe."),
+                    L.T("Let go of the keys sooner, as you reach the angle, not after."),
+                    L.T("Tapping the opposite key stops you a little faster still; use it if it feels natural."),
                 },
                 new[] { "counterstrafe", "strafeduel" },
-                !fewCounter ? L.F($"your stops took {stopMs:0} ms to reach accurate speed")
-                    : cs < 0.5f ? L.T("none of your stops were counter-strafed") : L.F($"only {cs:0}% of your stops were counter-strafed"),
+                L.F($"your stops took {stopMs:0} ms to reach accurate speed"),
                 unit: L.T("stops"));
 
         // ---- spray ----
@@ -718,7 +718,8 @@ static class Assess
                     : L.F($"Great crosshair placement ({rank} level): enemies appear only {V(m, "xhair.err_deg"):0.0}° from your crosshair."),
                 Skill.SprayControl => float.IsNaN(vAbs) ? L.F($"Good spray control ({rank} level).")
                     : L.F($"Good spray control ({rank} level): bullets 4–10 stay within {vAbs:0.0}° vertically."),
-                Skill.Movement => L.F($"Disciplined movement ({rank} level): {V(m, "move.counter_pct"):0}% of stops counter-strafed."),
+                Skill.Movement => float.IsNaN(V(m, "move.stop_ms")) ? L.F($"Disciplined movement ({rank} level).")
+                    : L.F($"Disciplined movement ({rank} level): you stop in {V(m, "move.stop_ms"):0} ms."),
                 Skill.Utility => float.IsNaN(turnMs) ? L.F($"Sharp flash dodging ({rank} level): you beat {V(m, "flash.dodge_pct"):0}% of flashes.")
                     : L.F($"Sharp flash dodging ({rank} level): you turn away in {turnMs:0} ms."),
                 _ => "",

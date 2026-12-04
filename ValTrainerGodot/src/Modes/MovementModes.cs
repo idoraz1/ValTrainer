@@ -37,7 +37,7 @@ public sealed class CounterStrafeMode : MovementMode
     public override string Key => "counterstrafe";
     public override IReadOnlyCollection<WeaponKind>? WeaponChoice => WeaponSets.Any;
     public override string Name => L.N("Counter-Strafe");
-    public override string Description => L.N("Strafe A/D. A bot appears while you run: tap the opposite key to stop, then one-tap.");
+    public override string Description => L.N("Strafe A/D. A bot appears while you run: stop (let go, or tap the opposite key), then one-tap.");
 
     public override IEnumerable<Box> ExtraSolids => new[]
     {
