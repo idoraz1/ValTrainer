@@ -1,0 +1,28 @@
+name: Supabase keep-alive
+
+# Supabase pauses a free project after 7 days without activity (email 2026-12-04 about valtrainer-supporters, the
+# database behind supporter codes and the Discord /supporter role). Donations can be quiet for longer than that, so
+# this runs a tiny read every 3 days. It uses the project's publishable key (public by design: it is the same kind of
+# key a web page ships) and the tables refuse it (RLS, no grants), so the request reads nothing; it still reaches
+# Postgres, which is what counts as activity. Any HTTP answer from the database (401 "permission denied") is a pass.
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query the supporter database
+        run: |
+          code=$(curl -s -o body.txt -w "%{http_code}" \
+            "https://ktnsibbyxctiktqmjnxk.supabase.co/rest/v1/supporter_codes?select=code&limit=1" \
+            -H "apikey: sb_publishable_Xzx5Y3329jlziYFW2pEXJg_gTJ0WC6q")
+          echo "HTTP $code"; cat body.txt; echo
+          # 200 (rows or []) or 401/403 with a Postgres error code means the database answered; anything else
+          # (5xx, a paused project's 540) fails the run so it shows up in Actions.
+          case "$code" in 200|401|403) exit 0 ;; *) exit 1 ;; esac
