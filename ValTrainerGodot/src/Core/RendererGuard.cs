@@ -80,7 +80,13 @@ public static class RendererGuard
         try
         {
             string exe = OS.GetExecutablePath();
-            var psi = new ProcessStartInfo(exe) { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(exe) ?? "" };
+            // a run from source (godot --path <dir>) keeps the caller's folder, so a relative --path still resolves
+            bool fromSource = System.Environment.GetCommandLineArgs().Contains("--path");
+            var psi = new ProcessStartInfo(exe)
+            {
+                UseShellExecute = false,
+                WorkingDirectory = fromSource ? System.Environment.CurrentDirectory : Path.GetDirectoryName(exe) ?? "",
+            };
             if (want == OpenGl) { psi.ArgumentList.Add("--rendering-method"); psi.ArgumentList.Add("gl_compatibility"); }
             else { psi.ArgumentList.Add("--rendering-driver"); psi.ArgumentList.Add(want); }
             foreach (var a in System.Environment.GetCommandLineArgs().Skip(1)) psi.ArgumentList.Add(a);
