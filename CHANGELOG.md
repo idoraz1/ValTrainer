@@ -8,6 +8,8 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-06
+
 ### Added
 - Ceramic, a new free Core skin: glossy white ceramic with red enamel lines on a graphite frame. On the Vandal and Phantom it's a full 3D model of its own; on every other gun it's a white-and-graphite finish with a red seam.
 
@@ -475,7 +477,8 @@ The first public release of ValTrainer, a free aim, movement and utility trainer
   - Numbers always use "." as the decimal point, whatever your Windows region settings, and user names with non-English characters work.
   - A damaged settings or stats file is kept as `*.corrupt` and ValTrainer starts fresh instead of crashing.
 
-[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.26.0...HEAD
+[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.27.0...HEAD
+[1.27.0]: https://github.com/idoraz1/ValTrainer/compare/v1.26.0...v1.27.0
 [1.26.0]: https://github.com/idoraz1/ValTrainer/compare/v1.25.2...v1.26.0
 [1.25.2]: https://github.com/idoraz1/ValTrainer/compare/v1.25.1...v1.25.2
 [1.25.1]: https://github.com/idoraz1/ValTrainer/compare/v1.25.0...v1.25.1
