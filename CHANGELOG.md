@@ -8,6 +8,8 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+## [1.26.0] - 2026-12-06
+
 ### Added
 - Drill length in the pause menu (suggested on Discord): play timed drills at full length, 1/2, 1/3 or 1/4. Short runs still get a score and the coach review, but they're practice: they don't count for your personal bests or stats, because a 15-second score can't be compared with a full minute. Warm-up routines keep their own lengths.
 
@@ -470,7 +472,8 @@ The first public release of ValTrainer, a free aim, movement and utility trainer
   - Numbers always use "." as the decimal point, whatever your Windows region settings, and user names with non-English characters work.
   - A damaged settings or stats file is kept as `*.corrupt` and ValTrainer starts fresh instead of crashing.
 
-[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.25.2...HEAD
+[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.26.0...HEAD
+[1.26.0]: https://github.com/idoraz1/ValTrainer/compare/v1.25.2...v1.26.0
 [1.25.2]: https://github.com/idoraz1/ValTrainer/compare/v1.25.1...v1.25.2
 [1.25.1]: https://github.com/idoraz1/ValTrainer/compare/v1.25.0...v1.25.1
 [1.25.0]: https://github.com/idoraz1/ValTrainer/compare/v1.24.0...v1.25.0
