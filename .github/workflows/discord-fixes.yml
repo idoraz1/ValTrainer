@@ -50,6 +50,7 @@ jobs:
       VERSION: ${{ inputs.version }}
       EXTRA: ${{ inputs.threads }}
       EXTRA_ADDED: ${{ inputs.added }}
+      EVENT: ${{ github.event_name }}
       DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
     steps:
       - name: Check the bot token
@@ -79,6 +80,9 @@ jobs:
           RANGE=$([ -n "$PREV" ] && echo "$PREV..$TAG" || echo "$TAG")
           # "fix:<id>" for bug reports (Fixes-Discord), "add:<id>" for suggestions (Adds-Discord).
           MSGS=$(git log "$RANGE" --format=%B)
+          # A manual run with thread ids marks only those: the release run already marked the commit trailers, and
+          # marking them again posts a second "Fixed in" reply in each of those threads.
+          if [ "$EVENT" = workflow_dispatch ] && [ -n "${EXTRA:-}${EXTRA_ADDED:-}" ]; then MSGS=""; fi
           ITEMS=$( { echo "$MSGS" | grep -ioE 'fixes-discord:[0-9 ,]+' | grep -oE '[0-9]{15,25}' | sed 's/^/fix:/'
                      echo "$MSGS" | grep -ioE 'adds-discord:[0-9 ,]+' | grep -oE '[0-9]{15,25}' | sed 's/^/add:/'
                      echo "${EXTRA:-}" | grep -oE '[0-9]{15,25}' | sed 's/^/fix:/'
