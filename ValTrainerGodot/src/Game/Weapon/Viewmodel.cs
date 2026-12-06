@@ -804,12 +804,12 @@ public partial class Viewmodel : Node3D
     }
 
     /// <summary>The modelled skin of a gun + look ("vandalfoundry", "phantomorrery", ...), or null = the family model with the
-    /// procedural skin shader. Only the Apex lines on the Vandal and Phantom have their own models (v1.19).</summary>
+    /// procedural skin shader. The Apex lines (v1.19) and Ceramic (v1.27) have their own Vandal and Phantom models.</summary>
     internal static string? ModelFor(WeaponKind k, GunSkin? s)
     {
         if (s == null || k is not (WeaponKind.Vandal or WeaponKind.Phantom)) return null;
         string line = s.Id.Split('/')[0]; // a variant ("foundry/blueflame") wears its line's model, re-coloured (ModelVariant)
-        return line is "foundry" or "aurora" or "orrery" ? $"{k.ToString().ToLowerInvariant()}{line}" : null;
+        return line is "foundry" or "aurora" or "orrery" or "ceramic" ? $"{k.ToString().ToLowerInvariant()}{line}" : null;
     }
 
     string? modelName;

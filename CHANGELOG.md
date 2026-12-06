@@ -8,6 +8,9 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+### Added
+- Ceramic, a new free Core skin: glossy white ceramic with red enamel lines on a graphite frame. On the Vandal and Phantom it's a full 3D model of its own; on every other gun it's a white-and-graphite finish with a red seam.
+
 ## [1.26.0] - 2026-12-06
 
 ### Added

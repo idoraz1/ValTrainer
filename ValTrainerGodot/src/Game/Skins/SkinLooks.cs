@@ -8,10 +8,10 @@ namespace ValTrainer.Game.Skins;
 /// Skins 3 (docs/research/skins3-contracts.md): the level-1 viewmodel look, effect palette and variants of each of the 15
 /// lines, by line id, and the Apex level-2 look transform (<see cref="Animated"/>). <b>Owner: Skins visuals agent</b> (with
 /// GunSkins.cs's <see cref="SkinPattern"/> and the viewmodel shader). The catalogue (<see cref="SkinCatalog"/>, Skins
-/// data/UI agent) reads looks only from here and sets names/blurbs itself (<c>Look(id) with { Name = …, Blurb = … }</c>), so
+/// data/UI agent) reads looks only from here and sets names/blurbs itself (<c>Look(id) with { Name = â€¦, Blurb = â€¦ }</c>), so
 /// the two agents never edit the same lines.
 /// <para>Every look is our own procedural shader finish (no textures, no Riot art, no AI-made asset): the Signature and
-/// Apex patterns 17–26 are drawn in viewmodel.gdshaderinc after the concept art in
+/// Apex patterns 17â€“26 are drawn in viewmodel.gdshaderinc after the concept art in
 /// Desktop\ValTrainer-support\higgsfield\concepts-v1 (reference only, never shipped). The glow energies are set so the
 /// patterns read at a glance on bright maps too (skins-2 playtest: too faint). A pattern's colour slots (A..D, Glow) are
 /// documented on its <see cref="SkinPattern"/> member.</para>
@@ -21,8 +21,8 @@ public static class SkinLooks
     static SkinFinish F(string hex, float metallic, float roughness, float specular = 0.5f) => SkinFinish.Of(hex, metallic, roughness, specular);
     static FxPalette Pal(string main, string accent, string alt) => FxPalette.Of(main, accent, alt);
 
-    /// <summary>The 15 line ids in catalogue order: Core (5), Signature (7), Apex (3).</summary>
-    public static readonly string[] Core = { "carbon", "desertcamo", "anodized", "damascus", "twotone" };
+    /// <summary>The 16 line ids in catalogue order: Core (6), Signature (7), Apex (3).</summary>
+    public static readonly string[] Core = { "carbon", "desertcamo", "anodized", "damascus", "twotone", "ceramic" };
     public static readonly string[] Signature = { "glasswork", "thunderhead", "basalt", "oscilloscope", "rally", "frostbite", "hive" };
     public static readonly string[] Apex = { "foundry", "aurora", "orrery" };
 
@@ -40,6 +40,11 @@ public static class SkinLooks
         // Two-tone: light sand furniture (the body surfaces) on a dark polymer receiver
         ["twotone"] = new("twotone", "", "", SkinPattern.Solid, F("#CDBF9F", 0f, 0.6f),
             Trim: F("#1E2024", 0.1f, 0.5f), Hardware: F("#141518", 0.6f, 0.45f), Wear: 0.35f),
+        // Ceramic (v1.27): glossy off-white ceramic behind a graphite front, a red enamel seam where they meet, graphite
+        // frame. The Vandal and Phantom wear its modelled bodies (Viewmodel.ModelFor); every other gun this finish.
+        ["ceramic"] = new("ceramic", "", "", SkinPattern.Split, F("#ECE7DE", 0.02f, 0.22f, 0.7f), F("#2A2C31", 0.5f, 0.4f),
+            F("#D2202A", 0.05f, 0.25f, 0.7f), Trim: F("#2A2C31", 0.55f, 0.45f), Hardware: F("#1C1D21", 0.7f, 0.4f), Wear: 0.05f)
+            { Mid = 0.6f },
 
         // ---- Signature: static look + sounds, bullet FX, kill FX, inspect flourish ----
         ["glasswork"] = new("glasswork", "", "", SkinPattern.Glass, F("#B0B4BA", 0.9f, 0.22f), F("#000000", 0f, 0.05f, 0.9f),
@@ -120,7 +125,7 @@ public static class SkinLooks
         ["foundry"] = L.N("Molten"), ["aurora"] = L.N("Borealis"), ["orrery"] = L.N("Brass & Navy"),
     };
 
-    /// <summary>The level-1 look of a line (Name/Blurb empty: the catalogue fills them). Unknown id → a plain dark look.</summary>
+    /// <summary>The level-1 look of a line (Name/Blurb empty: the catalogue fills them). Unknown id â†’ a plain dark look.</summary>
     public static GunSkin Look(string id) => looks.TryGetValue(id, out var g) ? g : new GunSkin(id, "", "", SkinPattern.Solid, F("#2B2E33", 0f, 0.55f));
 
     /// <summary>The Apex level-2 look transform (<c>SkinFeature.Animated | Reactive</c>): turns on the pattern's motion

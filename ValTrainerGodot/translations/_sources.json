@@ -158,7 +158,7 @@
     "src/Modes/SensFinderSetup.cs:282"
   ],
   "5 LEVELS · FINISHER · VARIANTS": [
-    "src/Game/Skins/SkinCatalog.cs:112"
+    "src/Game/Skins/SkinCatalog.cs:113"
   ],
   "5 stars, 2 × {0} · 4.75 m · 14 s · anywhere on the map": [
     "src/Modes/Agents/ControllerKit.cs:86"
@@ -902,7 +902,7 @@
     "src/Modes/Agents/InitiatorAbilities.cs:50"
   ],
   "Apex": [
-    "src/Game/Skins/SkinCatalog.cs:104"
+    "src/Game/Skins/SkinCatalog.cs:105"
   ],
   "Applies on next drill": [
     "src/UI/SettingsScreen.cs:490",
@@ -1023,7 +1023,7 @@
     "src/UI/SettingsScreen.cs:580"
   ],
   "Aurora": [
-    "src/Game/Skins/SkinCatalog.cs:79"
+    "src/Game/Skins/SkinCatalog.cs:80"
   ],
   "Auto (Vulkan)": [
     "src/UI/SettingsScreen.cs:42"
@@ -1186,7 +1186,7 @@
     "src/Warmup/WarmupSummary.cs:69"
   ],
   "Basalt": [
-    "src/Game/Skins/SkinCatalog.cs:71"
+    "src/Game/Skins/SkinCatalog.cs:72"
   ],
   "Base": [
     "src/Game/Skins/SkinCatalog.cs:32",
@@ -1289,13 +1289,13 @@
     "src/Modes/Agents/ControllerDraw.cs:311"
   ],
   "Blue Flame": [
-    "src/Game/Skins/SkinLooks.cs:88"
+    "src/Game/Skins/SkinLooks.cs:93"
   ],
   "Boost distance": [
     "src/Modes/Agents/DuelistKits.cs:511"
   ],
   "Borealis": [
-    "src/Game/Skins/SkinLooks.cs:120"
+    "src/Game/Skins/SkinLooks.cs:125"
   ],
   "bot": [
     "src/UI/RewindDraw.cs:397"
@@ -1351,10 +1351,10 @@
     "src/Analysis/Assess.cs:323"
   ],
   "Brass & Navy": [
-    "src/Game/Skins/SkinLooks.cs:120"
+    "src/Game/Skins/SkinLooks.cs:125"
   ],
   "Brass and navy enamel with star charts and planetary rings round the barrel": [
-    "src/Game/Skins/SkinCatalog.cs:80"
+    "src/Game/Skins/SkinCatalog.cs:81"
   ],
   "Breaching initiator who flashes and stuns straight through walls.": [
     "src/Agents/AgentRoster.cs:102"
@@ -1387,7 +1387,7 @@
     "src/UI/CoachUi.cs:18"
   ],
   "Bronze & Green": [
-    "src/Game/Skins/SkinLooks.cs:112"
+    "src/Game/Skins/SkinLooks.cs:117"
   ],
   "Brushed teal anodised alloy": [
     "src/Game/Skins/SkinCatalog.cs:64"
@@ -1479,7 +1479,7 @@
     "src/Warmup/WarmupScreen.cs:208"
   ],
   "Cast iron with molten orange glowing through the cracks": [
-    "src/Game/Skins/SkinCatalog.cs:78"
+    "src/Game/Skins/SkinCatalog.cs:79"
   ],
   "CATEGORY": [
     "src/UI/BugReport.cs:864"
@@ -1498,6 +1498,9 @@
   ],
   "Centre target, then a random one. Flick out and back; higher tiers are smaller and wider.": [
     "src/Modes/AimModes.cs:193"
+  ],
+  "Ceramic": [
+    "src/Game/Skins/SkinCatalog.cs:67"
   ],
   "Challenge": [
     "src/Progress/ProgressApi.cs:287"
@@ -1536,7 +1539,7 @@
     "src/UI/SettingsScreen.cs:82"
   ],
   "Charcoal hex columns over dim red magma seams": [
-    "src/Game/Skins/SkinCatalog.cs:71"
+    "src/Game/Skins/SkinCatalog.cs:72"
   ],
   "CHARGE {0}/3 · BOUNCES {1}": [
     "src/Modes/Agents/InitiatorDrill.cs:660"
@@ -1997,7 +2000,7 @@
     "src/UI/SettingsScreen.cs:421"
   ],
   "Core": [
-    "src/Game/Skins/SkinCatalog.cs:104"
+    "src/Game/Skins/SkinCatalog.cs:105"
   ],
   "Core skins are a finish only: no levels, sounds or effects. Free from the start.": [
     "src/UI/SkinLevelTrack.cs:336"
@@ -2052,7 +2055,7 @@
     "src/Modes/MovementPlusModes.cs:303"
   ],
   "Crimson": [
-    "src/Game/Skins/SkinLooks.cs:97"
+    "src/Game/Skins/SkinLooks.cs:102"
   ],
   "Crisp": [
     "src/Warmup/LockInWidgets.cs:19"
@@ -2280,7 +2283,7 @@
     "src/UI/SettingsScreen.cs:224"
   ],
   "Dark frosted ice with green and violet northern lights flowing through it": [
-    "src/Game/Skins/SkinCatalog.cs:79"
+    "src/Game/Skins/SkinCatalog.cs:80"
   ],
   "Dark grey walls, a night sky, low glare": [
     "src/World/RoomThemes.cs:190"
@@ -3403,7 +3406,7 @@
     "src/UI/SettingsScreen.cs:1070"
   ],
   "Foundry": [
-    "src/Game/Skins/SkinCatalog.cs:78"
+    "src/Game/Skins/SkinCatalog.cs:79"
   ],
   "FOV": [
     "src/Warmup/LockInSetupCheck.cs:131"
@@ -3435,7 +3438,7 @@
     "src/Game/BuySession.cs:63"
   ],
   "FREE · A FINISH": [
-    "src/Game/Skins/SkinCatalog.cs:110"
+    "src/Game/Skins/SkinCatalog.cs:111"
   ],
   "Free, fan-made aim trainer · open source (GPL-3.0) · not affiliated with Riot Games": [
     "src/UI/SettingsScreen.cs:699"
@@ -3460,7 +3463,7 @@
     "src/UI/Hud.cs:903"
   ],
   "Frostbite": [
-    "src/Game/Skins/SkinCatalog.cs:74"
+    "src/Game/Skins/SkinCatalog.cs:75"
   ],
   "FUEL {0:0}": [
     "src/Modes/Agents/ControllerDraw.cs:491"
@@ -3553,7 +3556,10 @@
     "src/Core/UpdateCheck.cs:245"
   ],
   "Glasswork": [
-    "src/Game/Skins/SkinCatalog.cs:69"
+    "src/Game/Skins/SkinCatalog.cs:70"
+  ],
+  "Glossy white ceramic panels with red enamel lines on a graphite frame": [
+    "src/Game/Skins/SkinCatalog.cs:67"
   ],
   "Glows when you fire": [
     "src/UI/SkinLevelTrack.cs:51"
@@ -3569,7 +3575,7 @@
     "src/UI/CoachUi.cs:21"
   ],
   "Gold": [
-    "src/Game/Skins/SkinLooks.cs:99",
+    "src/Game/Skins/SkinLooks.cs:104",
     "src/UI/CoachUi.cs:18"
   ],
   "Good spray control ({0} level).": [
@@ -3667,7 +3673,7 @@
     "src/UI/AgentsScreen.cs:373"
   ],
   "Gunmetal with glowing green waveforms, a graticule and small dials": [
-    "src/Game/Skins/SkinCatalog.cs:72"
+    "src/Game/Skins/SkinCatalog.cs:73"
   ],
   "Half defused — it resumes from 3.5 s": [
     "src/Modes/TacticalModes.cs:866"
@@ -3848,7 +3854,7 @@
     "src/Modes/Agents/DuelistDrills.cs:397"
   ],
   "Hive": [
-    "src/Game/Skins/SkinCatalog.cs:75"
+    "src/Game/Skins/SkinCatalog.cs:76"
   ],
   "Hold": [
     "src/UI/SettingsScreen.cs:633"
@@ -3960,7 +3966,7 @@
     "src/Modes/SensFinderCore.cs:431"
   ],
   "Ice": [
-    "src/Game/Skins/SkinLooks.cs:101"
+    "src/Game/Skins/SkinLooks.cs:106"
   ],
   "If both feel fine and neither wins clearly, the midpoint {0} ({1:0.0} cm/360) is a reasonable middle.": [
     "src/Modes/SensFinderCompare.cs:399"
@@ -5153,7 +5159,7 @@
     "src/UI/AboutLicenses.cs:93"
   ],
   "Molten": [
-    "src/Game/Skins/SkinLooks.cs:120"
+    "src/Game/Skins/SkinLooks.cs:125"
   ],
   "Moment {0} of {1}: {2}": [
     "src/UI/RewindScreen.cs:375"
@@ -5171,7 +5177,7 @@
     "src/UI/RewindDraw.cs:658"
   ],
   "Motorsport livery: white, red and blue stripes and a number-7 roundel": [
-    "src/Game/Skins/SkinCatalog.cs:73"
+    "src/Game/Skins/SkinCatalog.cs:74"
   ],
   "MOUSE DPI": [
     "src/UI/Hud.cs:908"
@@ -6087,10 +6093,10 @@
     "src/Modes/Agents/DuelistKits.cs:1423"
   ],
   "Orrery": [
-    "src/Game/Skins/SkinCatalog.cs:80"
+    "src/Game/Skins/SkinCatalog.cs:81"
   ],
   "Oscilloscope": [
-    "src/Game/Skins/SkinCatalog.cs:72"
+    "src/Game/Skins/SkinCatalog.cs:73"
   ],
   "OTHER": [
     "src/UI/BugReport.cs:335"
@@ -6193,7 +6199,7 @@
     "src/Modes/Agents/DuelistKits.cs:510"
   ],
   "Pale blue frozen metal with frost crystals and ice fractures": [
-    "src/Game/Skins/SkinCatalog.cs:74"
+    "src/Game/Skins/SkinCatalog.cs:75"
   ],
   "PART 1 RESULT · MOST VISIBLE FOR YOU": [
     "src/Modes/CrosshairFinderDraw.cs:269"
@@ -6765,7 +6771,7 @@
     "src/Agents/AgentRoster.cs:237"
   ],
   "Rally": [
-    "src/Game/Skins/SkinCatalog.cs:73"
+    "src/Game/Skins/SkinCatalog.cs:74"
   ],
   "Ran out of bullets": [
     "src/Modes/Agents/ChamberDrill.cs:337"
@@ -7197,7 +7203,7 @@
     "src/UI/SettingsScreen.cs:499"
   ],
   "Rose Gold": [
-    "src/Game/Skins/SkinLooks.cs:109"
+    "src/Game/Skins/SkinLooks.cs:114"
   ],
   "ROTATED": [
     "src/Modes/DefenseModes.cs:655"
@@ -7882,7 +7888,7 @@
     "src/UI/AgentsScreen.cs:486"
   ],
   "Signature": [
-    "src/Game/Skins/SkinCatalog.cs:104"
+    "src/Game/Skins/SkinCatalog.cs:105"
   ],
   "SIGNATURE DRILLS": [
     "src/UI/AgentsScreen.cs:438"
@@ -7906,13 +7912,13 @@
     "src/UI/CoachUi.cs:18"
   ],
   "Silver & Black": [
-    "src/Game/Skins/SkinLooks.cs:106"
+    "src/Game/Skins/SkinLooks.cs:111"
   ],
   "Silver – Gold": [
     "src/Core/Difficulty.cs:38"
   ],
   "Silver-blue storm clouds veined with blue-white lightning": [
-    "src/Game/Skins/SkinCatalog.cs:70"
+    "src/Game/Skins/SkinCatalog.cs:71"
   ],
   "SIMPLE TO GAME-LIKE": [
     "src/Warmup/WarmupScreen.cs:206"
@@ -8199,7 +8205,7 @@
     "src/Game/Skins/SkinCatalog.cs:52"
   ],
   "SOUNDS · EFFECTS · INSPECT": [
-    "src/Game/Skins/SkinCatalog.cs:111"
+    "src/Game/Skins/SkinCatalog.cs:112"
   ],
   "Sounds, bullet & kill effects, inspect": [
     "src/Game/Skins/SkinCatalog.cs:38"
@@ -8371,7 +8377,7 @@
     "src/Agents/AgentRoster.cs:214"
   ],
   "Stained-glass panels in lead came, jewel tones lit from within": [
-    "src/Game/Skins/SkinCatalog.cs:69"
+    "src/Game/Skins/SkinCatalog.cs:70"
   ],
   "Standard dot": [
     "src/Modes/CrosshairFinderTabs.cs:274"
@@ -8991,7 +8997,7 @@
     "src/Modes/DefenseKit.cs:61"
   ],
   "Thunderhead": [
-    "src/Game/Skins/SkinCatalog.cs:70"
+    "src/Game/Skins/SkinCatalog.cs:71"
   ],
   "TIE {0:+0.0;-0.0}σ": [
     "src/Modes/SensFinderDraw.cs:222"
@@ -9248,7 +9254,7 @@
     "src/UI/SettingsScreen.cs:273"
   ],
   "Translucent amber honeycomb lit from within, in a bronze frame": [
-    "src/Game/Skins/SkinCatalog.cs:75"
+    "src/Game/Skins/SkinCatalog.cs:76"
   ],
   "TRAPWIRE · caught one": [
     "src/Modes/DefenseModes.cs:488"
@@ -9711,7 +9717,7 @@
     "src/UI/SkinPicker.cs:501"
   ],
   "Verdigris": [
-    "src/Game/Skins/SkinLooks.cs:92"
+    "src/Game/Skins/SkinLooks.cs:97"
   ],
   "Version": [
     "src/UI/SettingsScreen.cs:713"
@@ -9998,7 +10004,7 @@
     "src/Valorant/CrosshairCode.cs:79"
   ],
   "White Hot": [
-    "src/Game/Skins/SkinLooks.cs:90"
+    "src/Game/Skins/SkinLooks.cs:95"
   ],
   "WHY IT HAPPENS": [
     "src/UI/ProfileScreen.cs:519"

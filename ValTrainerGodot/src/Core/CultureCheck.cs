@@ -772,7 +772,7 @@ public static class CultureCheck
     static void SkinChecks()
     {
         var ids = GunSkins.All.Select(x => x.Id).ToList();
-        Check("skin catalogue: 15 lines, ids unique, lowercase ASCII, none is 'factory'", ids.Count == 15 && ids.Distinct().Count() == ids.Count
+        Check("skin catalogue: 16 lines, ids unique, lowercase ASCII, none is 'factory'", ids.Count == 16 && ids.Distinct().Count() == ids.Count
             && ids.All(id => id.Length > 0 && id.All(c => c is >= 'a' and <= 'z' or >= '0' and <= '9')) && !ids.Contains(GunSkins.FactoryId), string.Join(",", ids));
         var patterns = Enum.GetValues<SkinPattern>();
         Check("every line's pattern is a SkinPattern id (the shader's numbers are never reused)", GunSkins.All.All(x => Enum.IsDefined(x.Pattern))
@@ -889,7 +889,7 @@ public static class CultureCheck
         Check("every line has its tier's level count (Core 1, Signature 1, Apex 5); levels numbered 1..n",
             lines.All(l => l.MaxLevel == Levels(l.Edition) && l.Levels.Select(x => x.N).SequenceEqual(Enumerable.Range(1, l.MaxLevel))),
             string.Join(",", lines.Where(l => l.MaxLevel != Levels(l.Edition)).Select(l => l.Id)));
-        Check("tiers: 5 Core, 7 Signature, 3 Apex, in SkinLooks' order, grouped Core → Signature → Apex",
+        Check("tiers: 6 Core, 7 Signature, 3 Apex, in SkinLooks' order, grouped Core → Signature → Apex",
             lines.Where(l => l.Edition == Edition.Core).Select(l => l.Id).SequenceEqual(SkinLooks.Core)
             && lines.Where(l => l.Edition == Edition.Signature).Select(l => l.Id).SequenceEqual(SkinLooks.Signature)
             && lines.Where(l => l.Edition == Edition.Apex).Select(l => l.Id).SequenceEqual(SkinLooks.Apex)

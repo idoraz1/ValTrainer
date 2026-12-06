@@ -5,7 +5,7 @@ using ValTrainer.Progression;
 namespace ValTrainer.Game.Skins;
 
 /// <summary>
-/// The skin catalogue (skins3-contracts.md §1–2): 15 lines in three tiers of our own, Core (5), Signature (7) and Apex (3).
+/// The skin catalogue (skins3-contracts.md §1–2): 16 lines in three tiers of our own, Core (6), Signature (7) and Apex (3).
 /// Every look is our own procedural shader finish from <see cref="SkinLooks"/>: no Riot assets, names or look-alikes. Display
 /// texts are English data (L.N), translated where shown. Unlock requirements are NOT here: Progress owns them
 /// (<see cref="UnlockTable"/>).
@@ -64,6 +64,7 @@ public static class SkinCatalog
         Core("anodized", L.N("Anodized Teal"), L.N("Brushed teal anodised alloy")),
         Core("damascus", L.N("Damascus Steel"), L.N("Folded steel in wavy light and dark layers")),
         Core("twotone", L.N("Two-Tone Polymer"), L.N("Dark polymer with light furniture")),
+        Core("ceramic", L.N("Ceramic"), L.N("Glossy white ceramic panels with red enamel lines on a graphite frame")),
 
         // ---- Signature: one level with its own sounds, bullet and kill effects, inspect and banner ----
         Signature("glasswork", L.N("Glasswork"), L.N("Stained-glass panels in lead came, jewel tones lit from within")),
