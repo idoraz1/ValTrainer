@@ -8,6 +8,9 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+### Added
+- Playlists: build your own drill routines (2 to 15 drills in any order, from every category including the agent drills, with a length for deathmatch) on the new PLAYLISTS tab next to LOCK-IN, play them back to back with the same drill cards and results as a Lock-In, and share them with a short code that starts with VT- (paste a friend's code to add it; nothing starts until you press PLAY). Two example playlists are included.
+
 ## [1.27.0] - 2026-12-06
 
 ### Added

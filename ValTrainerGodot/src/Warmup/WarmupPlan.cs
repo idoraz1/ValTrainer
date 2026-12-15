@@ -47,6 +47,10 @@ public sealed record WarmupPreset(string Key, string Name, string Blurb, int Shi
 {
     /// <summary>Extra label on the setup screen (e.g. "for practice days, not right before ranked").</summary>
     public string Note { get; init; } = "";
+    /// <summary>A player-made playlist (<see cref="Playlists"/>, key "pl:&lt;id&gt;"): no check-in, no ready offer, no
+    /// breathing, no goal and cue hand-off, neutral wording; it ends on the results (<see cref="WarmupSummary"/>). Energy
+    /// stays 0 in its record, so it is never a Lock-In (<see cref="LockInMatchLog.IsLockIn"/>).</summary>
+    public bool Custom { get; init; }
     public bool AllowShift => ShiftSteps > 0;
 }
 
@@ -127,6 +131,7 @@ public static class WarmupPresets
     public static WarmupPreset Get(string? key) =>
         All.FirstOrDefault(p => p.Key.Equals(MapLegacy(key), StringComparison.OrdinalIgnoreCase))
         ?? Agents.AgentRoutines.Find(key) // agent Lock-Ins ("agent:jett") from the Agents screen
+        ?? Playlists.Find(key) // player-made playlists ("pl:<id>")
         ?? All.First(p => p.Key == DefaultKey);
 
     /// <summary>Start offsets the shifter offers (%): the research doesn't support more than about 10% before play.</summary>
@@ -246,13 +251,14 @@ public sealed class WarmupPlan
     public const float QuickStep = 8f, QuickDm = 12f, QuickEase = 5f;
     /// <summary>Countdown + step card overhead per step (s), for the time estimate.</summary>
     public const float StepOverhead = 10f;
-    /// <summary>Check-in and the goal card (s), for the time estimate. Breathing isn't counted (most players skip it).</summary>
+    /// <summary>Check-in and the goal card (s), for the time estimate. Breathing isn't counted (most players skip it).
+    /// Playlists have neither.</summary>
     public const float FrameSeconds = 30f;
     /// <summary>Wall-clock minutes: a soft reminder at 15, "you're ready, go queue" at 20.</summary>
     public const float RemindMinutes = 15f, ReadyMinutes = 20f;
 
     public float PlaySeconds => Steps.Sum(s => s.Seconds);
-    public float EstimatedSeconds => PlaySeconds + Steps.Count * StepOverhead + FrameSeconds;
+    public float EstimatedSeconds => PlaySeconds + Steps.Count * StepOverhead + (Preset.Custom ? 0 : FrameSeconds);
     public int ShiftedCount => Steps.Count(s => s.Shifted);
     public float ShiftedSeconds => Steps.Where(s => s.Shifted).Sum(s => s.Seconds);
     public float RealSeconds => PlaySeconds - ShiftedSeconds;

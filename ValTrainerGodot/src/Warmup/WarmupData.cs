@@ -36,11 +36,16 @@ public sealed class WarmupStepResult
     [System.Text.Json.Serialization.JsonIgnore] public bool Shifted => MathF.Abs(OffsetPct) > 0.01f;
 }
 
-/// <summary>One finished Lock-In or older warm-up (warmups.json).</summary>
+/// <summary>One finished Lock-In, older warm-up or played playlist (warmups.json).</summary>
 public sealed class WarmupRecord
 {
     public DateTime When;
+    /// <summary>Routine key: a Lock-In preset, "agent:&lt;agent&gt;" or "pl:&lt;id&gt;" for a playlist (<see cref="IsPlaylist"/>).</summary>
     public string Preset = "";
+    /// <summary>A playlist's name as it was played (kept when the playlist is renamed or deleted later); "" otherwise.</summary>
+    public string Name = "";
+    /// <summary>A played playlist, not a Lock-In: kept out of the Lock-In history, readiness trend, match log and XP bonus.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public bool IsPlaylist => Playlists.IsKey(Preset);
     public int Tier;
     public float BaseSens;
     public string Shift = "off";
@@ -86,6 +91,9 @@ public sealed class WarmupStore
     public int BreathSeconds = 90;
     public List<WarmupRecord> Warmups = new();
 
+    /// <summary>The Lock-Ins and older warm-ups only (played playlists left out), oldest first.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public List<WarmupRecord> LockIns => Warmups.Where(w => !w.IsPlaylist).ToList();
+
     static readonly JsonSerializerOptions Json = new() { IncludeFields = true, WriteIndented = true };
     static string FilePath => Path.Combine(Paths.DataDir, "warmups.json");
     [System.Text.Json.Serialization.JsonIgnore] bool readFailed;
@@ -112,6 +120,7 @@ public sealed class WarmupStore
                 var s = JsonSerializer.Deserialize<WarmupStore>(File.ReadAllText(path), Json) ?? new WarmupStore();
                 s.Warmups ??= new();
                 s.Warmups.RemoveAll(w => w == null || w.Steps == null);
+                foreach (var w in s.Warmups) { w.Preset ??= ""; w.Name ??= ""; }
                 s.Goal ??= "";
                 s.Cue ??= "";
                 if (s.Version < CurrentVersion) s.Migrate();

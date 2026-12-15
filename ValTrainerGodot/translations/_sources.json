@@ -20,17 +20,17 @@
     "src/Warmup/WarmupCharts.cs:223"
   ],
   "(first time)": [
-    "src/Warmup/WarmupSummary.cs:133"
+    "src/Warmup/WarmupSummary.cs:153"
   ],
   "(last Lock-Ins {0})": [
-    "src/Warmup/WarmupSummary.cs:133"
+    "src/Warmup/WarmupSummary.cs:153"
   ],
   "(off screen)": [
     "src/UI/RewindDraw.cs:166",
     "src/UI/RewindView3D.cs:387"
   ],
   "(sens {0} → {1})": [
-    "src/Warmup/WarmupSummary.cs:114"
+    "src/Warmup/WarmupSummary.cs:134"
   ],
   "(the plain average is {0})": [
     "src/Modes/SensFinderCompare.cs:500"
@@ -80,7 +80,7 @@
     "src/UI/BugReport.cs:904"
   ],
   "15 MINUTES IN · THE REST IS OPTIONAL · FINISH WHEN YOU LIKE": [
-    "src/Warmup/WarmupCard.cs:216"
+    "src/Warmup/WarmupCard.cs:232"
   ],
   "1: not at all": [
     "src/Warmup/LockInMatchLog.cs:312"
@@ -355,8 +355,11 @@
   "a pinpoint, like most pros use": [
     "src/Modes/CrosshairFinderTabs.cs:272"
   ],
+  "A playlist can have at most {0} drills": [
+    "src/Warmup/Playlists.cs:157"
+  ],
   "A quick Lock-In when time is tight": [
-    "src/Warmup/WarmupPlan.cs:81"
+    "src/Warmup/WarmupPlan.cs:85"
   ],
   "A quick puff of smoke you can bend while it flies; it fades fast.": [
     "src/Agents/AgentRoster.cs:51"
@@ -380,7 +383,7 @@
     "src/Agents/AgentRoster.cs:193"
   ],
   "A SHORT ROUTINE BEFORE RANKED · {0} TIER · EVERYTHING AT YOUR REAL SENS · ENDS WITH YOUR GOAL AND CUE": [
-    "src/Warmup/WarmupScreen.cs:65"
+    "src/Warmup/WarmupScreen.cs:66"
   ],
   "A short teleport to a spot you can see.": [
     "src/Agents/AgentRoster.cs:192"
@@ -443,7 +446,7 @@
     "src/Agents/AgentRoster.cs:218"
   ],
   "A warm-up wakes up skill you already have. About 10 to 15 minutes at the sens you play with is enough; longer mostly adds fatigue.": [
-    "src/Warmup/WarmupScreen.cs:205"
+    "src/Warmup/WarmupScreen.cs:208"
   ],
   "A water smoke you can shield so it stops bullets.": [
     "src/Agents/AgentRoster.cs:180"
@@ -520,7 +523,7 @@
     "src/Modes/CrosshairFinderDraw.cs:162"
   ],
   "ABOVE YOUR USUAL RANGE": [
-    "src/Warmup/WarmupData.cs:278"
+    "src/Warmup/WarmupData.cs:287"
   ],
   "ACCOUNT": [
     "src/UI/ProgressScreen.cs:82"
@@ -592,13 +595,13 @@
     "src/UI/AgentsWidgets.cs:523"
   ],
   "adaptive": [
-    "src/Warmup/WarmupSummary.cs:203"
+    "src/Warmup/WarmupSummary.cs:230"
   ],
   "ADAPTIVE: LEVEL HELD": [
     "src/Warmup/WarmupCharts.cs:222"
   ],
   "ADAPTIVE: TARGETS ADJUST TO KEEP YOU NEAR 80% HITS": [
-    "src/Warmup/WarmupCard.cs:126"
+    "src/Warmup/WarmupCard.cs:127"
   ],
   "adapts to ~80% hits": [
     "src/Warmup/WarmupPlan.cs:32"
@@ -611,6 +614,9 @@
   ],
   "Add a title ({0}+ characters) and say what happened ({1}+ characters)": [
     "src/UI/BugReport.cs:53"
+  ],
+  "Add at least {0} drills": [
+    "src/Warmup/Playlists.cs:156"
   ],
   "ADD CODES IN SETTINGS": [
     "src/UI/MenuScreen.cs:739"
@@ -1132,7 +1138,7 @@
     "src/UI/Hud.cs:869"
   ],
   "BACK TO YOUR REAL SENS FROM HERE ON": [
-    "src/Warmup/WarmupCard.cs:191"
+    "src/Warmup/WarmupCard.cs:201"
   ],
   "Backed out after showing": [
     "src/Modes/StrafeJumpMode.cs:544"
@@ -1179,11 +1185,14 @@
   "Bank it off a wall into the site.": [
     "src/Modes/Agents/InitiatorAbilities.cs:33"
   ],
+  "bars: each drill vs your usual level": [
+    "src/Warmup/WarmupSummary.cs:85"
+  ],
   "bars: each drill vs your usual level · boxes: adaptive drills": [
-    "src/Warmup/WarmupSummary.cs:69"
+    "src/Warmup/WarmupSummary.cs:85"
   ],
   "bars: each drill vs your usual level · line: sensitivity": [
-    "src/Warmup/WarmupSummary.cs:69"
+    "src/Warmup/WarmupSummary.cs:84"
   ],
   "Basalt": [
     "src/Game/Skins/SkinCatalog.cs:72"
@@ -1225,7 +1234,7 @@
     "src/UI/DrillPreview.cs:490"
   ],
   "BELOW YOUR USUAL RANGE TODAY": [
-    "src/Warmup/WarmupData.cs:280"
+    "src/Warmup/WarmupData.cs:289"
   ],
   "Bends left (LMB) or right (RMB) and pops 0.6 s after it leaves your hand.": [
     "src/Modes/Agents/InitiatorAbilities.cs:27"
@@ -1313,7 +1322,7 @@
     "src/Modes/SensFinderCompare.cs:486"
   ],
   "BOTS": [
-    "src/Warmup/WarmupPlan.cs:164"
+    "src/Warmup/WarmupPlan.cs:169"
   ],
   "bots and movement": [
     "src/Warmup/WarmupPlan.cs:33"
@@ -1428,13 +1437,13 @@
     "src/Modes/SensFinderCompare.cs:434"
   ],
   "C-STRAFE": [
-    "src/Warmup/WarmupPlan.cs:165"
+    "src/Warmup/WarmupPlan.cs:170"
   ],
   "CALIBRATION": [
     "src/Warmup/WarmupPlan.cs:21"
   ],
   "CALIBRATION TODAY": [
-    "src/Warmup/WarmupCard.cs:208"
+    "src/Warmup/WarmupCard.cs:224"
   ],
   "Calls a lingering laser down onto a spot you choose.": [
     "src/Agents/AgentRoster.cs:167"
@@ -1464,7 +1473,8 @@
   "CANCEL": [
     "src/UI/BugReport.cs:817",
     "src/UI/BugReport.cs:1094",
-    "src/UI/ProfileScreen.cs:381"
+    "src/UI/ProfileScreen.cs:381",
+    "src/Warmup/PlaylistEditor.cs:92"
   ],
   "Cancelled": [
     "src/UI/SettingsKeybinds.cs:233"
@@ -1476,7 +1486,7 @@
     "src/UI/StatsScreen.cs:73"
   ],
   "CARRY IT INTO THE MATCH": [
-    "src/Warmup/WarmupScreen.cs:208"
+    "src/Warmup/WarmupScreen.cs:211"
   ],
   "Cast iron with molten orange glowing through the cracks": [
     "src/Game/Skins/SkinCatalog.cs:79"
@@ -1692,6 +1702,9 @@
   "Click the moment you see the crosshair": [
     "src/Modes/CrosshairFinderMode.cs:1013"
   ],
+  "click to add to the end": [
+    "src/Warmup/PlaylistEditor.cs:108"
+  ],
   "CLICK TO CONTINUE": [
     "src/Modes/CrosshairFinderDraw.cs:513",
     "src/Modes/SensFinderCompare.cs:408",
@@ -1792,8 +1805,14 @@
   "Code changes": [
     "src/Modes/CrosshairFinderMode.cs:1032"
   ],
+  "Code copied: {0}": [
+    "src/Warmup/PlaylistsScreen.cs:109"
+  ],
   "Code of the crosshair ValTrainer uses now": [
     "src/UI/SettingsScreen.cs:238"
+  ],
+  "codes start with VT-": [
+    "src/Warmup/PlaylistsScreen.cs:199"
   ],
   "COLLECTION · ORIGINAL FINISHES MADE FOR VALTRAINER · COSMETIC ONLY": [
     "src/UI/SkinPicker.cs:166"
@@ -1808,7 +1827,7 @@
     "src/Analysis/Assess.cs:529"
   ],
   "Come to a full stop, then shoot. Moving shots miss.": [
-    "src/Warmup/WarmupPlan.cs:66"
+    "src/Warmup/WarmupPlan.cs:70"
   ],
   "Commit to one full motion that reaches the head; keep the micro-adjustment tiny.": [
     "src/Analysis/Assess.cs:345"
@@ -1963,6 +1982,9 @@
   "COPY CALIBRATION LINE": [
     "src/UI/ProfileScreen.cs:314"
   ],
+  "COPY CODE": [
+    "src/Warmup/PlaylistsScreen.cs:311"
+  ],
   "COPY CROSSHAIR CODE": [
     "src/UI/MenuScreen.cs:703",
     "src/UI/MenuScreen.cs:708"
@@ -2061,7 +2083,7 @@
     "src/Warmup/LockInWidgets.cs:19"
   ],
   "Crisp flicks at your real speed. Land on the head first.": [
-    "src/Warmup/WarmupPlan.cs:64"
+    "src/Warmup/WarmupPlan.cs:68"
   ],
   "CROSS": [
     "src/Agents/AgentDrills.cs:310"
@@ -2093,7 +2115,7 @@
     "src/Warmup/LockInWidgets.cs:14"
   ],
   "Crosshair at head height. Let it meet the target, then shoot.": [
-    "src/Warmup/WarmupPlan.cs:65"
+    "src/Warmup/WarmupPlan.cs:69"
   ],
   "Crosshair at head height: enemies appear within {0:0.0}° vertically.": [
     "src/Analysis/Assess.cs:737"
@@ -2117,7 +2139,7 @@
     "src/UI/RewindData.cs:103"
   ],
   "Crosshair on the edge at head height before they appear.": [
-    "src/Warmup/WarmupPlan.cs:67"
+    "src/Warmup/WarmupPlan.cs:71"
   ],
   "Crosshair on the edge at head height before they swing.": [
     "src/Agents/AgentDrills.cs:252"
@@ -2189,7 +2211,7 @@
     "src/Modes/StrafeJumpMode.cs:470"
   ],
   "cue \"{0}\"": [
-    "src/Warmup/WarmupScreen.cs:225"
+    "src/Warmup/WarmupScreen.cs:229"
   ],
   "CURRENT": [
     "src/Modes/SensFinderDraw.cs:243",
@@ -2313,6 +2335,9 @@
   "Deathmatch": [
     "src/Modes/DeathmatchMode.cs:55"
   ],
+  "Deathmatch length": [
+    "src/Warmup/PlaylistEditor.cs:225"
+  ],
   "Deathmatch: {0} kill, {1} per minute.|Deathmatch: {0} kills, {1} per minute.": [
     "src/Warmup/LockInHandoff.cs:186"
   ],
@@ -2347,7 +2372,7 @@
   "DEFAULT": [
     "src/Modes/CrosshairFinderDraw.cs:140",
     "src/UI/GunPicker.cs:489",
-    "src/Warmup/WarmupScreen.cs:92"
+    "src/Warmup/WarmupScreen.cs:94"
   ],
   "Default": [
     "src/UI/SettingsScreen.cs:51",
@@ -2361,7 +2386,7 @@
     "src/Modes/CrosshairFinderTabs.cs:273"
   ],
   "default · every drill at your sens": [
-    "src/Warmup/WarmupScreen.cs:144"
+    "src/Warmup/WarmupScreen.cs:146"
   ],
   "defaults": [
     "src/UI/MenuScreen.cs:648"
@@ -2404,7 +2429,8 @@
   ],
   "DELETE": [
     "src/UI/SettingsCrosshair.cs:197",
-    "src/UI/SettingsCrosshair.cs:208"
+    "src/UI/SettingsCrosshair.cs:208",
+    "src/Warmup/PlaylistsScreen.cs:313"
   ],
   "DELETE ALL": [
     "src/UI/SettingsScreen.cs:1146",
@@ -2413,6 +2439,12 @@
   ],
   "Delete from ValTrainer (click twice)": [
     "src/UI/SettingsCrosshair.cs:216"
+  ],
+  "DELETE IT?": [
+    "src/Warmup/PlaylistsScreen.cs:297"
+  ],
+  "Deleted \"{0}\"": [
+    "src/Warmup/PlaylistsScreen.cs:304"
   ],
   "Deleted automatically: problems you fixed, and runs older than {0} days.": [
     "src/UI/SettingsScreen.cs:1136"
@@ -2423,7 +2455,7 @@
   "DEMO DATA": [
     "src/UI/ProgressScreen.cs:36",
     "src/Warmup/LockInHandoff.cs:73",
-    "src/Warmup/WarmupSummary.cs:51"
+    "src/Warmup/WarmupSummary.cs:64"
   ],
   "Describe the problem and send it to #bug-reports on the ValTrainer Discord. You see everything before it's sent": [
     "src/UI/SettingsScreen.cs:817"
@@ -2547,7 +2579,7 @@
     "src/Modes/MapModes.cs:613"
   ],
   "DM": [
-    "src/Warmup/WarmupPlan.cs:169"
+    "src/Warmup/WarmupPlan.cs:174"
   ],
   "DODGE": [
     "src/Agents/AgentDrills.cs:316"
@@ -2664,7 +2696,7 @@
   ],
   "DRILL": [
     "src/UI/StatsScreen.cs:57",
-    "src/Warmup/WarmupSummary.cs:187"
+    "src/Warmup/WarmupSummary.cs:214"
   ],
   "DRILL DEFAULT": [
     "src/UI/DrillPreview.cs:307",
@@ -2677,13 +2709,20 @@
   "DRILL LENGTH": [
     "src/UI/Hud.cs:936"
   ],
+  "DRILL {0} OF {1}": [
+    "src/Warmup/WarmupCard.cs:150"
+  ],
   "DRILLS": [
     "src/UI/AgentsScreen.cs:479",
     "src/UI/ProfileSensHistory.cs:325",
-    "src/Warmup/WarmupSummary.cs:86"
+    "src/Warmup/PlaylistEditor.cs:108",
+    "src/Warmup/WarmupSummary.cs:106"
   ],
   "drills for the gunfights the role takes most, from opening duels to post-plant holds.": [
     "src/UI/AgentsScreen.cs:226"
+  ],
+  "DRILLS IN ORDER": [
+    "src/Warmup/PlaylistEditor.cs:158"
   ],
   "drills played with the agent's own utility: flash and swing, recon and clear, smoke and execute, dash in, anchor a site.": [
     "src/UI/AgentsScreen.cs:225"
@@ -2725,7 +2764,7 @@
     "src/UI/AgentsWidgets.cs:130"
   ],
   "DUELS": [
-    "src/Warmup/WarmupPlan.cs:167"
+    "src/Warmup/WarmupPlan.cs:172"
   ],
   "Duels won / lost": [
     "src/Modes/MovementModes.cs:232"
@@ -2738,6 +2777,9 @@
   ],
   "E {0}: aim the marker (HOLD CLICK out / RIGHT-CLICK in), E throws · Q {1}: CLICK sends the wave, HOLD CLICK steers it, RIGHT-CLICK stops it": [
     "src/Modes/Agents/ControllerKit.cs:113"
+  ],
+  "e.g. Rifle warm-up": [
+    "src/Warmup/PlaylistEditor.cs:148"
   ],
   "Each DPI includes every sens you played at it (your cm/360 changes with the DPI); FULL SETUP keeps them apart.": [
     "src/UI/ProfileSensHistory.cs:202"
@@ -2806,7 +2848,7 @@
     "src/Warmup/WarmupCharts.cs:157"
   ],
   "Easy drills first, then drills that adapt to keep you near 8 of 10 hits, then bots and a deathmatch. Its last minute is easier, so the session ends on a good note.": [
-    "src/Warmup/WarmupScreen.cs:207"
+    "src/Warmup/WarmupScreen.cs:210"
   ],
   "easy start, one tier down": [
     "src/Warmup/WarmupPlan.cs:31"
@@ -2816,6 +2858,15 @@
   ],
   "Eat a soul orb to turn intangible and reposition.": [
     "src/Agents/AgentRoster.cs:83"
+  ],
+  "EDIT": [
+    "src/Warmup/PlaylistsScreen.cs:310"
+  ],
+  "EDIT A COPY": [
+    "src/Warmup/PlaylistsScreen.cs:310"
+  ],
+  "EDIT PLAYLIST": [
+    "src/Warmup/PlaylistEditor.cs:88"
   ],
   "eDPI / cm per 360": [
     "src/UI/MenuScreen.cs:670"
@@ -2970,7 +3021,10 @@
     "src/UI/DrillPreview.cs:254"
   ],
   "ESC PAUSES · IN A DRILL, ESC → BACK TO MENU ENDS THE LOCK-IN": [
-    "src/Warmup/WarmupCard.cs:239"
+    "src/Warmup/WarmupCard.cs:256"
+  ],
+  "ESC PAUSES · IN A DRILL, ESC → BACK TO MENU ENDS THE PLAYLIST": [
+    "src/Warmup/WarmupCard.cs:256"
   ],
   "Esc — back to menu   ·   F11 — toggle windowed / borderless   ·   Shift-click the custom sensitivity arrows for ±0.001": [
     "src/UI/SettingsScreen.cs:126"
@@ -3008,7 +3062,7 @@
     "src/Warmup/LockInHandoff.cs:140"
   ],
   "every drill at your sens": [
-    "src/Warmup/WarmupSummary.cs:48"
+    "src/Warmup/WarmupSummary.cs:56"
   ],
   "Every drill is at your real sens and runs at its normal length except the deathmatch.": [
     "src/UI/AgentsScreen.cs:553"
@@ -3023,7 +3077,7 @@
     "src/UI/ProfileSensHistory.cs:209"
   ],
   "Every skill, then a long deathmatch": [
-    "src/Warmup/WarmupPlan.cs:100"
+    "src/Warmup/WarmupPlan.cs:104"
   ],
   "Every skin line, its levels and how to unlock them": [
     "src/UI/ProgressScreen.cs:334"
@@ -3042,6 +3096,13 @@
   ],
   "Everything you played before 1.19 was credited with the same rules as from now on": [
     "src/UI/ProgressOverlays.cs:421"
+  ],
+  "EXAMPLE": [
+    "src/Warmup/PlaylistsScreen.cs:278",
+    "src/Warmup/PlaylistsScreen.cs:282"
+  ],
+  "EXAMPLES": [
+    "src/Warmup/PlaylistsScreen.cs:178"
   ],
   "EXECUTE": [
     "src/Modes/Agents/ControllerDraw.cs:456",
@@ -3151,7 +3212,7 @@
     "src/Modes/SensFinderDraw.cs:48"
   ],
   "Find a rhythm. Land on each target, then click.": [
-    "src/Warmup/WarmupPlan.cs:61"
+    "src/Warmup/WarmupPlan.cs:65"
   ],
   "Finder": [
     "src/Progress/ProgressEngine.cs:142"
@@ -3166,10 +3227,10 @@
     "src/Modes/CrosshairFinderTabs.cs:272"
   ],
   "Finish a Lock-In to see how each one compares with your usual.": [
-    "src/Warmup/WarmupScreen.cs:219"
+    "src/Warmup/WarmupScreen.cs:223"
   ],
   "FINISH NOW": [
-    "src/Warmup/WarmupCard.cs:97"
+    "src/Warmup/WarmupCard.cs:98"
   ],
   "Finish strong · bots are easier now": [
     "src/Modes/DeathmatchMode.cs:425"
@@ -3300,7 +3361,7 @@
   "FLICK": [
     "src/UI/CoachUi.cs:126",
     "src/UI/RewindDraw.cs:365",
-    "src/Warmup/WarmupPlan.cs:163"
+    "src/Warmup/WarmupPlan.cs:168"
   ],
   "Flick": [
     "src/UI/RewindDraw.cs:552"
@@ -3400,7 +3461,7 @@
     "src/UI/SettingsScreen.cs:208"
   ],
   "for practice days, not right before ranked": [
-    "src/Warmup/WarmupPlan.cs:115"
+    "src/Warmup/WarmupPlan.cs:119"
   ],
   "Found it! Your code is filled in above and applied": [
     "src/UI/SettingsScreen.cs:1070"
@@ -3555,6 +3616,9 @@
   "GitHub rate limit reached (HTTP {0}), try again later": [
     "src/Core/UpdateCheck.cs:245"
   ],
+  "Give the playlist a name": [
+    "src/Warmup/Playlists.cs:154"
+  ],
   "Glasswork": [
     "src/Game/Skins/SkinCatalog.cs:70"
   ],
@@ -3622,7 +3686,7 @@
     "src/World/RoomThemes.cs:193"
   ],
   "GRID": [
-    "src/Warmup/WarmupPlan.cs:161"
+    "src/Warmup/WarmupPlan.cs:166"
   ],
   "GRID {0:0.0}°": [
     "src/UI/RewindDraw.cs:156"
@@ -3807,13 +3871,16 @@
     "src/Modes/SensFinderDraw.cs:134"
   ],
   "Higher than {0} of your last {1} Lock-In (vs your usual).|Higher than {0} of your last {1} Lock-Ins (vs your usual).": [
-    "src/Warmup/WarmupSummary.cs:163"
+    "src/Warmup/WarmupSummary.cs:190"
+  ],
+  "Higher than {0} of your last {1} run of this playlist (vs your usual).|Higher than {0} of your last {1} runs of this playlist (vs your usual).": [
+    "src/Warmup/WarmupSummary.cs:186"
   ],
   "HIGHER {0:+0.0;-0.0}σ": [
     "src/Modes/SensFinderDraw.cs:222"
   ],
   "HIGHER → YOUR SENS": [
-    "src/Warmup/WarmupScreen.cs:145"
+    "src/Warmup/WarmupScreen.cs:147"
   ],
   "Hip fire with every gun: {0}.": [
     "src/UI/CrosshairView.cs:420"
@@ -3992,14 +4059,26 @@
   "Immortal controller who keeps smoking after death and fights back from it.": [
     "src/Agents/AgentRoster.cs:169"
   ],
+  "IMPORT": [
+    "src/Warmup/PlaylistsScreen.cs:220"
+  ],
+  "IMPORT A CODE": [
+    "src/Warmup/PlaylistsScreen.cs:199"
+  ],
   "Import Profile Code": [
     "src/Modes/CrosshairFinderMode.cs:1031"
+  ],
+  "Imported \"{0}\" ({1} drills). Press PLAY to start it": [
+    "src/Warmup/PlaylistsScreen.cs:131"
   ],
   "IMPORTED FROM VALORANT": [
     "src/UI/SettingsScreen.cs:596"
   ],
   "IMPORTED FROM VALORANT · CHANGE ANY BIND FOR VALTRAINER · BINDS YOU DON'T CHANGE FOLLOW YOUR GAME": [
     "src/UI/SettingsScreen.cs:83"
+  ],
+  "Importing only adds the playlist to your list. Nothing starts until you press PLAY.": [
+    "src/Warmup/PlaylistsScreen.cs:224"
   ],
   "Improve clarity / Bloom": [
     "src/UI/SettingsScreen.cs:646"
@@ -4014,6 +4093,9 @@
   "IN HAND": [
     "src/UI/SkinPicker.cs:253"
   ],
+  "IN TOTAL": [
+    "src/Warmup/PlaylistEditor.cs:258"
+  ],
   "IN USE": [
     "src/UI/SettingsCrosshair.cs:171"
   ],
@@ -4023,7 +4105,7 @@
     "src/Modes/SensFinderMode.cs:890"
   ],
   "IN YOUR USUAL RANGE": [
-    "src/Warmup/WarmupData.cs:279"
+    "src/Warmup/WarmupData.cs:288"
   ],
   "Inconsistent recoil control": [
     "src/Analysis/Assess.cs:646"
@@ -4233,7 +4315,7 @@
     "src/UI/SettingsCrosshair.cs:70"
   ],
   "Keep the crosshair on the target's head. Smooth, no rushing.": [
-    "src/Warmup/WarmupPlan.cs:60"
+    "src/Warmup/WarmupPlan.cs:64"
   ],
   "Keep the hand loose after the flick so the correction is quick and small.": [
     "src/Analysis/Assess.cs:387"
@@ -4380,7 +4462,7 @@
     "src/Modes/TacticalModes.cs:878"
   ],
   "kills / min": [
-    "src/Warmup/WarmupData.cs:179"
+    "src/Warmup/WarmupData.cs:188"
   ],
   "Kills after a pull": [
     "src/Modes/Agents/HushKit.cs:416"
@@ -4452,7 +4534,7 @@
     "src/Modes/SensFinderSetup.cs:275"
   ],
   "LAST": [
-    "src/Warmup/WarmupScreen.cs:223"
+    "src/Warmup/WarmupScreen.cs:227"
   ],
   "LAST 20 RUNS": [
     "src/UI/StatsScreen.cs:57"
@@ -4498,7 +4580,7 @@
     "src/Modes/AimPlusSwitch.cs:200"
   ],
   "LAST {0} EASIER": [
-    "src/Warmup/WarmupCard.cs:129"
+    "src/Warmup/WarmupCard.cs:130"
   ],
   "LAST {0} SECONDS": [
     "src/Modes/DeathmatchMode.cs:192"
@@ -4621,7 +4703,7 @@
     "src/Progress/Requirements.cs:155"
   ],
   "level {0} at {1:0}% hits": [
-    "src/Warmup/WarmupCard.cs:166"
+    "src/Warmup/WarmupCard.cs:176"
   ],
   "Level {0} reached": [
     "src/UI/ProgressWidgets.cs:584"
@@ -4741,7 +4823,7 @@
     "src/UI/RewindView3D.cs:240"
   ],
   "LOADING…": [
-    "src/Warmup/WarmupCard.cs:228"
+    "src/Warmup/WarmupCard.cs:244"
   ],
   "Loading…": [
     "src/Game/Replay/ReplayStage.cs:41"
@@ -4749,10 +4831,10 @@
   "LOCK IN": [
     "src/UI/MenuScreen.cs:296",
     "src/Warmup/WarmupPlan.cs:24",
-    "src/Warmup/WarmupScreen.cs:65"
+    "src/Warmup/WarmupScreen.cs:66"
   ],
   "LOCK IN AGAIN": [
-    "src/Warmup/WarmupSummary.cs:57"
+    "src/Warmup/WarmupSummary.cs:72"
   ],
   "LOCK IN AS {0}": [
     "src/UI/AgentsScreen.cs:570",
@@ -4763,23 +4845,24 @@
   ],
   "LOCK-IN": [
     "src/UI/AgentsScreen.cs:227",
-    "src/Warmup/WarmupCard.cs:146"
+    "src/Warmup/PlaylistsScreen.cs:40",
+    "src/Warmup/WarmupCard.cs:155"
   ],
   "Lock-In": [
-    "src/Progress/ProgressEngine.cs:248",
-    "src/Warmup/WarmupPlan.cs:89"
+    "src/Progress/ProgressEngine.cs:254",
+    "src/Warmup/WarmupPlan.cs:93"
   ],
   "LOCK-IN AS {0}": [
-    "src/Warmup/WarmupCard.cs:146"
+    "src/Warmup/WarmupCard.cs:155"
   ],
   "Lock-In complete: +{0} XP": [
     "src/Warmup/LockInHandoff.cs:218"
   ],
   "LOCK-IN DETAILS": [
-    "src/Warmup/WarmupSummary.cs:49"
+    "src/Warmup/WarmupSummary.cs:62"
   ],
   "LOCK-IN GRAPH": [
-    "src/Warmup/WarmupSummary.cs:68"
+    "src/Warmup/WarmupSummary.cs:83"
   ],
   "LOCK-IN TIMELINE (PLAY TIME)": [
     "src/Warmup/WarmupCharts.cs:325"
@@ -4876,7 +4959,7 @@
     "src/Modes/SensFinderDraw.cs:222"
   ],
   "LOWER → YOUR SENS": [
-    "src/Warmup/WarmupScreen.cs:146"
+    "src/Warmup/WarmupScreen.cs:148"
   ],
   "Lurk": [
     "src/Modes/TacticalSite.cs:227"
@@ -4928,6 +5011,9 @@
   ],
   "Make this gun your preferred gun: every drill that offers it starts with it (a pick you make for one drill still wins there)": [
     "src/UI/GunPicker.cs:260"
+  ],
+  "Make your own with NEW PLAYLIST, or import a code a friend sent you.": [
+    "src/Warmup/PlaylistsScreen.cs:173"
   ],
   "Many small corrections instead of one decisive one — every extra correction costs about 100–150 ms.": [
     "src/Analysis/Assess.cs:383"
@@ -5036,7 +5122,7 @@
   ],
   "MENU": [
     "src/Warmup/LockInHandoff.cs:80",
-    "src/Warmup/WarmupSummary.cs:60"
+    "src/Warmup/WarmupSummary.cs:75"
   ],
   "MENU  (ESC)": [
     "src/UI/Hud.cs:1033",
@@ -5194,8 +5280,14 @@
   "Move back": [
     "src/Valorant/Keybinds.cs:348"
   ],
+  "Move down": [
+    "src/Warmup/PlaylistEditor.cs:232"
+  ],
   "Move forward": [
     "src/Valorant/Keybinds.cs:348"
+  ],
+  "Move up": [
+    "src/Warmup/PlaylistEditor.cs:231"
   ],
   "MOVEMENT": [
     "src/UI/CoachUi.cs:119",
@@ -5205,7 +5297,8 @@
     "src/Analysis/Coach.cs:170",
     "src/Modes/MovementModes.cs:12",
     "src/Modes/MovementPlusOp.cs:306",
-    "src/Modes/PeekMixMode.cs:14"
+    "src/Modes/PeekMixMode.cs:14",
+    "src/Warmup/Playlists.cs:112"
   ],
   "movement": [
     "src/UI/CoachUi.cs:305"
@@ -5221,6 +5314,12 @@
   ],
   "moving target": [
     "src/UI/RewindDraw.cs:397"
+  ],
+  "MY PLAYLISTS": [
+    "src/Warmup/PlaylistsScreen.cs:161"
+  ],
+  "NAME": [
+    "src/Warmup/PlaylistEditor.cs:145"
   ],
   "Nanowire sentinel who stops pushes cold with barriers, nets and sound sensors.": [
     "src/Agents/AgentRoster.cs:221"
@@ -5254,7 +5353,8 @@
     "src/Warmup/LockInWidgets.cs:21"
   ],
   "NEW": [
-    "src/UI/MenuScreen.cs:946"
+    "src/UI/MenuScreen.cs:946",
+    "src/Warmup/PlaylistsScreen.cs:186"
   ],
   "new": [
     "src/Modes/SensFinderDraw.cs:218"
@@ -5271,6 +5371,12 @@
   "NEW PERSONAL BEST": [
     "src/UI/Hud.cs:981"
   ],
+  "NEW PLAYLIST": [
+    "src/Warmup/PlaylistEditor.cs:88"
+  ],
+  "NEW PLAYLIST  (N)": [
+    "src/Warmup/PlaylistsScreen.cs:190"
+  ],
   "New room theme: {0} (Settings)": [
     "src/UI/ProgressOverlays.cs:251"
   ],
@@ -5279,7 +5385,7 @@
   ],
   "NEXT": [
     "src/Warmup/LockInHandoff.cs:99",
-    "src/Warmup/WarmupCard.cs:179"
+    "src/Warmup/WarmupCard.cs:189"
   ],
   "NEXT  ▶": [
     "src/Modes/Agents/ControllerReplay.cs:130"
@@ -5319,6 +5425,9 @@
   ],
   "Nimble entry duelist: dash in, win the opening duel, get out before the trade.": [
     "src/Agents/AgentRoster.cs:49"
+  ],
+  "NO": [
+    "src/Warmup/PlaylistsScreen.cs:306"
   ],
   "No agent or ability matches \"{0}\" among the {1}.": [
     "src/UI/AgentsScreen.cs:207"
@@ -5381,7 +5490,7 @@
     "src/UI/ProfileScreen.cs:168"
   ],
   "NO COMPARISON YET": [
-    "src/Warmup/WarmupData.cs:276"
+    "src/Warmup/WarmupData.cs:285"
   ],
   "no connection": [
     "src/UI/BugReport.cs:992"
@@ -5410,6 +5519,9 @@
   "No drill yet": [
     "src/UI/AgentsWidgets.cs:354"
   ],
+  "No drills yet. Click drills on the left to add them.": [
+    "src/Warmup/PlaylistEditor.cs:187"
+  ],
   "NO EFFECTS AT THIS LEVEL": [
     "src/UI/SkinPreview.cs:522"
   ],
@@ -5435,7 +5547,7 @@
     "src/Game/BuySession.cs:46"
   ],
   "no history yet": [
-    "src/Warmup/WarmupData.cs:246"
+    "src/Warmup/WarmupData.cs:255"
   ],
   "no hit": [
     "src/UI/RewindDraw.cs:399"
@@ -5456,7 +5568,7 @@
     "src/UI/SettingsScreen.cs:562"
   ],
   "no level (too few shots)": [
-    "src/Warmup/WarmupCard.cs:166"
+    "src/Warmup/WarmupCard.cs:176"
   ],
   "No moments found in this run": [
     "src/UI/RewindScreen.cs:380"
@@ -5492,7 +5604,7 @@
     "src/UI/ProgressWidgets.cs:271"
   ],
   "no result": [
-    "src/Warmup/WarmupCard.cs:167"
+    "src/Warmup/WarmupCard.cs:177"
   ],
   "No room for the wall": [
     "src/Modes/DefenseSetup.cs:203"
@@ -5534,7 +5646,7 @@
     "src/Modes/Agents/ControllerDraw.cs:319"
   ],
   "No study has tested an aim-trainer warm-up on ranked results yet.": [
-    "src/Warmup/WarmupScreen.cs:189"
+    "src/Warmup/WarmupScreen.cs:191"
   ],
   "NO TARGET": [
     "src/UI/RewindDraw.cs:175"
@@ -5614,7 +5726,10 @@
   "none yet": [
     "src/UI/AgentsScreen.cs:486",
     "src/Warmup/LockInMatchLog.cs:193",
-    "src/Warmup/WarmupScreen.cs:194"
+    "src/Warmup/WarmupScreen.cs:197"
+  ],
+  "none yet · the examples are read-only": [
+    "src/Warmup/PlaylistsScreen.cs:162"
   ],
   "None yet: PASTE a code or SAVE CURRENT. Saved codes come after VALORANT's profiles when you switch.": [
     "src/UI/SettingsCrosshair.cs:116"
@@ -5661,7 +5776,10 @@
     "src/UI/ProfileScreen.cs:650"
   ],
   "Not enough history to compare with your previous Lock-Ins yet.": [
-    "src/Warmup/WarmupSummary.cs:162"
+    "src/Warmup/WarmupSummary.cs:189"
+  ],
+  "Not enough history to compare with your previous runs yet.": [
+    "src/Warmup/WarmupSummary.cs:185"
   ],
   "Not enough room": [
     "src/Modes/DefenseSetup.cs:168"
@@ -5838,7 +5956,7 @@
     "src/Modes/TacticalSite.cs:51"
   ],
   "on target": [
-    "src/Warmup/WarmupData.cs:178"
+    "src/Warmup/WarmupData.cs:187"
   ],
   "On target while firing": [
     "src/Modes/AimModes.cs:313"
@@ -5899,7 +6017,7 @@
     "src/Analysis/Assess.cs:377"
   ],
   "One motion to the head. Stop on it, then click.": [
-    "src/Warmup/WarmupPlan.cs:63"
+    "src/Warmup/WarmupPlan.cs:67"
   ],
   "ONE POLLING RATE SO FAR": [
     "src/UI/ProfileSensHistory.cs:187"
@@ -6118,7 +6236,7 @@
     "src/Modes/Agents/DuelistKits.cs:344"
   ],
   "Out to the target, back to the centre. Land on it, then click.": [
-    "src/Warmup/WarmupPlan.cs:62"
+    "src/Warmup/WarmupPlan.cs:66"
   ],
   "OUT · KEY TO ACTIVATE": [
     "src/Modes/DefenseModes.cs:656"
@@ -6236,7 +6354,14 @@
   ],
   "PASTE": [
     "src/UI/SettingsScreen.cs:326",
-    "src/UI/SettingsScreen.cs:328"
+    "src/UI/SettingsScreen.cs:328",
+    "src/Warmup/PlaylistsScreen.cs:214"
+  ],
+  "Paste a code, e.g. VT-0AJ6…": [
+    "src/Warmup/PlaylistsScreen.cs:205"
+  ],
+  "Paste a playlist code first": [
+    "src/Warmup/PlaylistCode.cs:85"
   ],
   "Paste your supporter code and press APPLY": [
     "src/UI/SettingsScreen.cs:1018"
@@ -6248,7 +6373,10 @@
     "src/UI/Hud.cs:885"
   ],
   "PAUSED · SPACE TO START · ESC AGAIN TO QUIT THE LOCK-IN": [
-    "src/Warmup/WarmupCard.cs:231"
+    "src/Warmup/WarmupCard.cs:247"
+  ],
+  "PAUSED · SPACE TO START · ESC AGAIN TO QUIT THE PLAYLIST": [
+    "src/Warmup/WarmupCard.cs:247"
   ],
   "Payments happen on Buy Me a Coffee or Ko-fi in your browser. ValTrainer never sees them.": [
     "src/UI/SupportPrompt.cs:124"
@@ -6259,7 +6387,7 @@
     "src/UI/ProgressWidgets.cs:596"
   ],
   "PEEK": [
-    "src/Warmup/WarmupPlan.cs:166"
+    "src/Warmup/WarmupPlan.cs:171"
   ],
   "Peek Duels": [
     "src/Modes/MovementModes.cs:122"
@@ -6302,6 +6430,9 @@
   "PICK": [
     "src/Modes/CrosshairFinderDraw.cs:310"
   ],
+  "Pick drills from every category, put them in order and give deathmatch a length. Every other drill keeps its normal length.": [
+    "src/Warmup/PlaylistsScreen.cs:193"
+  ],
   "pick same": [
     "src/Modes/CrosshairFinderDraw.cs:568"
   ],
@@ -6328,6 +6459,9 @@
   ],
   "pick {0}": [
     "src/Modes/CrosshairFinderDraw.cs:568"
+  ],
+  "PICK {0} TO {1} DRILLS · DEATHMATCH TAKES A LENGTH, EVERY OTHER DRILL KEEPS ITS OWN": [
+    "src/Warmup/PlaylistEditor.cs:89"
   ],
   "PICKED": [
     "src/Modes/CrosshairFinderDraw.cs:386"
@@ -6408,7 +6542,8 @@
     "src/Core/Difficulty.cs:39"
   ],
   "PLAY": [
-    "src/UI/ProgressWidgets.cs:263"
+    "src/UI/ProgressWidgets.cs:263",
+    "src/Warmup/PlaylistsScreen.cs:309"
   ],
   "play a few more aim drills": [
     "src/Analysis/SensAdvisor.cs:184"
@@ -6418,6 +6553,9 @@
   ],
   "Play a map or agent drill": [
     "src/Progress/ProgressApi.cs:279"
+  ],
+  "PLAY AGAIN": [
+    "src/Warmup/WarmupSummary.cs:71"
   ],
   "PLAY AGAIN  (R)": [
     "src/UI/Hud.cs:1031",
@@ -6439,7 +6577,7 @@
     "src/UI/ProfileScreen.cs:616"
   ],
   "Play it like the first round: crosshair at head height, one angle at a time.": [
-    "src/Warmup/WarmupPlan.cs:70"
+    "src/Warmup/WarmupPlan.cs:74"
   ],
   "Play it with no clock and no score, and nothing saved. It starts over when the time is up; Esc → menu to stop.": [
     "src/UI/DrillPreview.cs:265"
@@ -6469,7 +6607,10 @@
     "src/UI/ProfileSensHistory.cs:261"
   ],
   "Play these drills normally a few times and the next Lock-In compares you with your usual level.": [
-    "src/Warmup/WarmupData.cs:276"
+    "src/Warmup/WarmupData.cs:285"
+  ],
+  "Play these drills normally a few times and the next run compares you with your usual level.": [
+    "src/Warmup/WarmupSummary.cs:162"
   ],
   "Play this drill with its own gun again": [
     "src/UI/GunPicker.cs:251"
@@ -6496,8 +6637,30 @@
     "src/UI/Hud.cs:1101",
     "src/UI/Hud.cs:1130"
   ],
+  "PLAYED {0} TIME|PLAYED {0} TIMES": [
+    "src/Warmup/PlaylistsScreen.cs:266"
+  ],
   "PLAYER'S VIEW · 1×": [
     "src/UI/RewindDraw.cs:154"
+  ],
+  "Playlist": [
+    "src/Warmup/Playlists.cs:181"
+  ],
+  "PLAYLIST RESULTS": [
+    "src/Warmup/WarmupSummary.cs:60"
+  ],
+  "PLAYLIST TIMELINE (PLAY TIME)": [
+    "src/Warmup/WarmupCharts.cs:325"
+  ],
+  "PLAYLIST {0} · {1}": [
+    "src/Warmup/WarmupCard.cs:151"
+  ],
+  "PLAYLISTS": [
+    "src/Warmup/PlaylistsScreen.cs:41",
+    "src/Warmup/PlaylistsScreen.cs:144"
+  ],
+  "Playlists use your sens and tier. Results are saved like Lock-Ins but kept apart from them.": [
+    "src/Warmup/PlaylistsScreen.cs:244"
   ],
   "PLAYS WHEN READY · PRESS V FOR 2D NOW": [
     "src/UI/RewindView3D.cs:263"
@@ -6709,7 +6872,7 @@
     "src/Analysis/Assess.cs:655"
   ],
   "Pull the crosshair down against the pattern. The first bullets matter most.": [
-    "src/Warmup/WarmupPlan.cs:69"
+    "src/Warmup/WarmupPlan.cs:73"
   ],
   "Pulled the spray {0:0.0}° under the target": [
     "src/Analysis/InsightsBuilder.cs:216"
@@ -6752,7 +6915,7 @@
   ],
   "QUIT": [
     "src/UI/MenuScreen.cs:311",
-    "src/Warmup/WarmupCard.cs:98"
+    "src/Warmup/WarmupCard.cs:99"
   ],
   "RAD": [
     "src/UI/CoachUi.cs:21"
@@ -6830,7 +6993,7 @@
   ],
   "REACT": [
     "src/UI/RewindDraw.cs:364",
-    "src/Warmup/WarmupPlan.cs:170"
+    "src/Warmup/WarmupPlan.cs:175"
   ],
   "React": [
     "src/UI/RewindDraw.cs:551"
@@ -6849,7 +7012,7 @@
     "src/Analysis/Coach.cs:167"
   ],
   "reaction": [
-    "src/Warmup/WarmupData.cs:177"
+    "src/Warmup/WarmupData.cs:186"
   ],
   "Reaction (first move)": [
     "src/Modes/AimPlusPopup.cs:157"
@@ -6859,6 +7022,9 @@
   ],
   "read-only": [
     "src/UI/SettingsScreen.cs:596"
+  ],
+  "read-only · EDIT A COPY to change one": [
+    "src/Warmup/PlaylistsScreen.cs:178"
   ],
   "Reading the replay file…": [
     "src/UI/RewindView3D.cs:261"
@@ -6879,6 +7045,9 @@
   ],
   "READY TO CAST": [
     "src/Modes/Agents/InitiatorDrill.cs:659"
+  ],
+  "Ready to save. Drills play at your sens and tier, each at its normal length.": [
+    "src/Warmup/PlaylistEditor.cs:262"
   ],
   "READY · BOUNCES {0}": [
     "src/Modes/Agents/InitiatorDrill.cs:664"
@@ -6978,6 +7147,9 @@
   "RELOADING": [
     "src/UI/Hud.cs:399"
   ],
+  "Remove": [
+    "src/Warmup/PlaylistEditor.cs:233"
+  ],
   "Removes every ValTrainer custom bind: back to the binds imported from VALORANT": [
     "src/UI/SettingsKeybinds.cs:409"
   ],
@@ -7064,7 +7236,7 @@
   ],
   "RESULT": [
     "src/Warmup/LockInMatchLog.cs:384",
-    "src/Warmup/WarmupSummary.cs:187"
+    "src/Warmup/WarmupSummary.cs:214"
   ],
   "Result": [
     "src/Modes/CrosshairFinderMode.cs:1023",
@@ -7074,7 +7246,8 @@
   ],
   "RESULTS": [
     "src/UI/Hud.cs:1086",
-    "src/UI/Hud.cs:1088"
+    "src/UI/Hud.cs:1088",
+    "src/Warmup/WarmupSummary.cs:83"
   ],
   "RESULTS IN {0}  ·  CLICK TO CONTINUE": [
     "src/Modes/Agents/ControllerDraw.cs:611"
@@ -7125,6 +7298,9 @@
   ],
   "Rifle": [
     "src/UI/GunPicker.cs:296"
+  ],
+  "Rifle warm-up": [
+    "src/Warmup/Playlists.cs:111"
   ],
   "RIFLES": [
     "src/UI/GunPicker.cs:34",
@@ -7262,7 +7438,7 @@
   ],
   "ROUTINE": [
     "src/Warmup/LockInMatchLog.cs:124",
-    "src/Warmup/WarmupScreen.cs:84"
+    "src/Warmup/WarmupScreen.cs:86"
   ],
   "Run": [
     "src/Progress/ProgressEngine.cs:165",
@@ -7325,9 +7501,15 @@
   "Sandstone blocks and a hot pale sky": [
     "src/World/RoomThemes.cs:195"
   ],
+  "SAVE": [
+    "src/Warmup/PlaylistEditor.cs:95"
+  ],
   "SAVE CURRENT": [
     "src/UI/SettingsCrosshair.cs:76",
     "src/UI/SettingsCrosshair.cs:81"
+  ],
+  "Save the playlist (Ctrl+S)": [
+    "src/Warmup/PlaylistEditor.cs:97"
   ],
   "SAVED CROSSHAIRS": [
     "src/UI/SettingsCrosshair.cs:97"
@@ -7383,7 +7565,7 @@
     "src/UI/Hud.cs:1142"
   ],
   "score / min": [
-    "src/Warmup/WarmupData.cs:180"
+    "src/Warmup/WarmupData.cs:189"
   ],
   "Scroll the mouse wheel here to switch crosshairs (ValTrainer only)": [
     "src/UI/MenuScreen.cs:692"
@@ -7472,7 +7654,7 @@
     "src/UI/ProfileSensHistory.cs:73",
     "src/UI/ProfileSensHistory.cs:322",
     "src/Warmup/WarmupCharts.cs:350",
-    "src/Warmup/WarmupSummary.cs:187"
+    "src/Warmup/WarmupSummary.cs:214"
   ],
   "SENS 1 · {0}": [
     "src/Modes/SensFinderCompare.cs:435"
@@ -7496,10 +7678,10 @@
     "src/Warmup/WarmupCharts.cs:249"
   ],
   "SENS SHIFTER": [
-    "src/Warmup/WarmupScreen.cs:132"
+    "src/Warmup/WarmupScreen.cs:134"
   ],
   "sens shifter {0}{1}% → your sens": [
-    "src/Warmup/WarmupSummary.cs:48"
+    "src/Warmup/WarmupSummary.cs:56"
   ],
   "SENS {0}": [
     "src/Modes/SensFinderCompare.cs:349",
@@ -7513,10 +7695,10 @@
     "src/UI/ProfileSensHistory.cs:159"
   ],
   "SENS {0} ({1:+0;-0}%)": [
-    "src/Warmup/WarmupCard.cs:130"
+    "src/Warmup/WarmupCard.cs:131"
   ],
   "Sens {0} ({1:+0;-0}%) → {2} over {3} drill, then {4} at your real sens.|Sens {0} ({1:+0;-0}%) → {2} over {3} drills, then {4} at your real sens.": [
-    "src/Warmup/WarmupSummary.cs:173"
+    "src/Warmup/WarmupSummary.cs:200"
   ],
   "Sens {0} is {1:0.0} cm/360 at {2} DPI: pick a sens between {3:0} and {4:0} cm/360 (or check your DPI in Settings).": [
     "src/Modes/SensFinderCompare.cs:178"
@@ -7760,10 +7942,10 @@
     "src/UI/SettingsKeybinds.cs:22"
   ],
   "Short": [
-    "src/Warmup/WarmupPlan.cs:81"
+    "src/Warmup/WarmupPlan.cs:85"
   ],
   "SHORT AND AT YOUR REAL SENS": [
-    "src/Warmup/WarmupScreen.cs:204"
+    "src/Warmup/WarmupScreen.cs:207"
   ],
   "Short flicks": [
     "src/UI/RewindData.cs:92"
@@ -7921,7 +8103,7 @@
     "src/Game/Skins/SkinCatalog.cs:71"
   ],
   "SIMPLE TO GAME-LIKE": [
-    "src/Warmup/WarmupScreen.cs:206"
+    "src/Warmup/WarmupScreen.cs:209"
   ],
   "Sit just off the cover edge where they'll appear.": [
     "src/Analysis/Assess.cs:586"
@@ -7990,7 +8172,7 @@
     "src/Warmup/LockInBreath.cs:85"
   ],
   "SKIP DRILL": [
-    "src/Warmup/WarmupCard.cs:95"
+    "src/Warmup/WarmupCard.cs:96"
   ],
   "SKIP THIS VERSION": [
     "src/UI/MenuScreen.cs:236"
@@ -7999,8 +8181,8 @@
     "src/Modes/SensFinderSetup.cs:279"
   ],
   "skipped": [
-    "src/Warmup/WarmupCard.cs:165",
-    "src/Warmup/WarmupSummary.cs:205"
+    "src/Warmup/WarmupCard.cs:175",
+    "src/Warmup/WarmupSummary.cs:232"
   ],
   "Slide": [
     "src/Modes/Agents/DuelistKits.cs:327"
@@ -8221,7 +8403,7 @@
     "src/UI/RewindScreen.cs:525"
   ],
   "Space starts · a 30-second check-in comes first · Esc pauses a drill": [
-    "src/Warmup/WarmupScreen.cs:171"
+    "src/Warmup/WarmupScreen.cs:173"
   ],
   "Space your taps — spamming blooms the spread to 3°.": [
     "src/Modes/Agents/ChamberDrill.cs:313"
@@ -8250,7 +8432,7 @@
     "src/UI/RewindScreen.cs:414"
   ],
   "SPIDER": [
-    "src/Warmup/WarmupPlan.cs:162"
+    "src/Warmup/WarmupPlan.cs:167"
   ],
   "Spidershot": [
     "src/Modes/AimModes.cs:192"
@@ -8319,7 +8501,7 @@
   "SPRAY": [
     "src/Agents/AgentDrills.cs:318",
     "src/UI/CoachUi.cs:129",
-    "src/Warmup/WarmupPlan.cs:168"
+    "src/Warmup/WarmupPlan.cs:173"
   ],
   "SPRAY (LIVE)": [
     "src/Modes/RecoilModes.cs:198"
@@ -8404,10 +8586,10 @@
     "src/UI/DrillPreview.cs:269"
   ],
   "start a little faster": [
-    "src/Warmup/WarmupScreen.cs:145"
+    "src/Warmup/WarmupScreen.cs:147"
   ],
   "start a little slower": [
-    "src/Warmup/WarmupScreen.cs:146"
+    "src/Warmup/WarmupScreen.cs:148"
   ],
   "START BRACKET": [
     "src/Modes/CrosshairFinderDraw.cs:396"
@@ -8419,13 +8601,13 @@
     "src/Modes/Agents/DuelistKits.cs:1276"
   ],
   "START LOCK-IN": [
-    "src/Warmup/WarmupScreen.cs:169"
+    "src/Warmup/WarmupScreen.cs:171"
   ],
   "Start moving the moment you see colour — refine the exact spot while already moving.": [
     "src/Analysis/Assess.cs:468"
   ],
   "START NOW  (SPACE)": [
-    "src/Warmup/WarmupCard.cs:94"
+    "src/Warmup/WarmupCard.cs:95"
   ],
   "Start pulling down by bullet 2–3, steadily — not one big late drag.": [
     "src/Analysis/Assess.cs:644"
@@ -8443,7 +8625,7 @@
     "src/Modes/SensFinderSetup.cs:122"
   ],
   "STARTING IN {0}": [
-    "src/Warmup/WarmupCard.cs:234"
+    "src/Warmup/WarmupCard.cs:251"
   ],
   "STARTING VALORANT…": [
     "src/Warmup/LockInHandoff.cs:106"
@@ -8620,7 +8802,7 @@
     "src/Modes/MovementModes.cs:123"
   ],
   "Swing wide with the crosshair at head height. Stop, then shoot.": [
-    "src/Warmup/WarmupPlan.cs:68"
+    "src/Warmup/WarmupPlan.cs:72"
   ],
   "SWITCH": [
     "src/Agents/AgentDrills.cs:306"
@@ -8735,11 +8917,20 @@
   "That doesn't look like an email address": [
     "src/UI/SettingsScreen.cs:1075"
   ],
+  "That isn't a playlist code: \"{0}\" can't be in one": [
+    "src/Warmup/PlaylistCode.cs:89"
+  ],
+  "That isn't a playlist code: they start with VT-": [
+    "src/Warmup/PlaylistCode.cs:86"
+  ],
   "That's your current sens: keep it.": [
     "src/UI/ProfileSensHistory.cs:274"
   ],
   "That's your current setup: keep it.": [
     "src/UI/ProfileSensHistory.cs:274"
+  ],
+  "the arrows reorder · × removes": [
+    "src/Warmup/PlaylistEditor.cs:158"
   ],
   "THE ATTACKERS EXECUTE THROUGH THE CHOKE": [
     "src/Modes/DefenseModes.cs:627"
@@ -8781,7 +8972,7 @@
     "src/Analysis/Assess.cs:464"
   ],
   "The effect fades after a 5 to 15 minute break, so queue right away. One goal and one cue word give you something simple to come back to each round.": [
-    "src/Warmup/WarmupScreen.cs:209"
+    "src/Warmup/WarmupScreen.cs:212"
   ],
   "The email you donated with. ValTrainer asks the supporter server once, when you press GET": [
     "src/UI/SettingsScreen.cs:1054"
@@ -8799,7 +8990,7 @@
     "src/Analysis/Assess.cs:319"
   ],
   "The full Lock-In before ranked": [
-    "src/Warmup/WarmupPlan.cs:89"
+    "src/Warmup/WarmupPlan.cs:93"
   ],
   "The gun alone, turning (drag to rotate) · Tab": [
     "src/UI/SkinPicker.cs:255"
@@ -8828,6 +9019,9 @@
   "The lock-in graph and every drill's result": [
     "src/Warmup/LockInHandoff.cs:77"
   ],
+  "The Lock-In routines before ranked (Tab)": [
+    "src/Warmup/PlaylistsScreen.cs:40"
+  ],
   "the main movement": [
     "src/UI/RewindDraw.cs:552"
   ],
@@ -8836,6 +9030,9 @@
   ],
   "the most common pro shape": [
     "src/Modes/CrosshairFinderCore.cs:347"
+  ],
+  "The name can have at most {0} characters": [
+    "src/Warmup/Playlists.cs:155"
   ],
   "the same check-in, cards and hand-off as LOCK IN on the menu": [
     "src/UI/AgentsScreen.cs:571"
@@ -8929,8 +9126,16 @@
   "This build can't send reports itself: copies the report, then opens the Discord invite so you can paste it in #bug-reports": [
     "src/UI/BugReport.cs:786"
   ],
+  "This code is damaged or incomplete. Copy it again": [
+    "src/Warmup/PlaylistCode.cs:90"
+  ],
   "This code isn't valid: paste the whole code": [
     "src/UI/SettingsScreen.cs:1009"
+  ],
+  "This code was made by a newer ValTrainer. Update to import it": [
+    "src/Warmup/PlaylistCode.cs:93",
+    "src/Warmup/PlaylistCode.cs:111",
+    "src/Warmup/PlaylistCode.cs:115"
   ],
   "this copy isn't the installation Windows knows about; use the installer from the release page": [
     "src/Core/UpdaterInstall.cs:60"
@@ -8959,6 +9164,9 @@
   ],
   "THIS PC": [
     "src/UI/SettingsScreen.cs:712"
+  ],
+  "This playlist can't be shared": [
+    "src/Warmup/PlaylistsScreen.cs:114"
   ],
   "THIS RUN": [
     "src/UI/RewindDraw.cs:411"
@@ -9006,7 +9214,7 @@
     "src/Modes/DeathmatchMode.cs:423"
   ],
   "TIER": [
-    "src/Warmup/WarmupSummary.cs:187"
+    "src/Warmup/WarmupSummary.cs:214"
   ],
   "TILTED OR ANNOYED": [
     "src/Warmup/LockInCheckIn.cs:211"
@@ -9033,7 +9241,7 @@
     "src/UI/RewindScreen.cs:265"
   ],
   "time to kill": [
-    "src/Warmup/WarmupData.cs:177"
+    "src/Warmup/WarmupData.cs:186"
   ],
   "TIME TO SPOT (SHORTER = BETTER) · CONTRAST (LONGER = BETTER)": [
     "src/Modes/CrosshairFinderDraw.cs:286"
@@ -9045,7 +9253,7 @@
     "src/Modes/DefenseModes.cs:300"
   ],
   "TIMELINE": [
-    "src/Warmup/WarmupScreen.cs:119"
+    "src/Warmup/WarmupScreen.cs:121"
   ],
   "Times the Op hit you": [
     "src/Modes/MovementPlusModes.cs:407"
@@ -9080,7 +9288,7 @@
   "TODAY": [
     "src/UI/ProgressScreen.cs:342",
     "src/Warmup/LockInHandoff.cs:111",
-    "src/Warmup/WarmupSummary.cs:82"
+    "src/Warmup/WarmupSummary.cs:100"
   ],
   "TODAY {0:HH:mm}": [
     "src/UI/ProfileScreen.cs:237",
@@ -9180,7 +9388,7 @@
     "src/UI/SkinLevelTrack.cs:72"
   ],
   "TRACK": [
-    "src/Warmup/WarmupPlan.cs:160"
+    "src/Warmup/WarmupPlan.cs:165"
   ],
   "Track with your arm and wrist; keep the fingers quiet.": [
     "src/Analysis/Assess.cs:539"
@@ -9236,10 +9444,10 @@
     "src/UI/AgentsWidgets.cs:310"
   ],
   "Training day": [
-    "src/Warmup/WarmupPlan.cs:100"
+    "src/Warmup/WarmupPlan.cs:104"
   ],
   "training only · first phase only · back to your sens before the calibration": [
-    "src/Warmup/WarmupScreen.cs:132"
+    "src/Warmup/WarmupScreen.cs:134"
   ],
   "TRAINING ROOMS · AIM, AIM+ AND MOVEMENT DRILLS · MAPS KEEP THEIR OWN LOOK": [
     "src/UI/ThemePicker.cs:51"
@@ -9366,6 +9574,9 @@
     "src/Core/SysInfo.cs:36",
     "src/UI/SettingsScreen.cs:715"
   ],
+  "Unknown drill: {0}": [
+    "src/Warmup/Playlists.cs:158"
+  ],
   "unknown error": [
     "src/Core/UpdateCheck.cs:193"
   ],
@@ -9450,6 +9661,9 @@
   ],
   "Up to two quick forward dashes; aim the first one up to gain height.": [
     "src/Agents/AgentRoster.cs:89"
+  ],
+  "up to {0} characters": [
+    "src/Warmup/PlaylistEditor.cs:145"
   ],
   "Update failed — open the release page": [
     "src/Core/Updater.cs:427"
@@ -9795,16 +10009,19 @@
     "src/UI/SettingsScreen.cs:581"
   ],
   "VS USUAL": [
-    "src/Warmup/WarmupSummary.cs:187"
+    "src/Warmup/WarmupSummary.cs:214"
   ],
   "VS YOUR AVERAGE": [
     "src/UI/ProfileSensHistory.cs:326"
   ],
   "vs your usual and your previous Lock-Ins": [
-    "src/Warmup/WarmupSummary.cs:82"
+    "src/Warmup/WarmupSummary.cs:100"
+  ],
+  "vs your usual and your previous runs of this playlist": [
+    "src/Warmup/WarmupSummary.cs:100"
   ],
   "VS YOUR USUAL · LAST 20": [
-    "src/Warmup/WarmupScreen.cs:229"
+    "src/Warmup/WarmupScreen.cs:233"
   ],
   "VSync": [
     "src/UI/SettingsScreen.cs:472"
@@ -9923,7 +10140,7 @@
     "src/UI/BugReport.cs:857"
   ],
   "what the research supports": [
-    "src/Warmup/WarmupScreen.cs:177"
+    "src/Warmup/WarmupScreen.cs:179"
   ],
   "WHAT TO FIX": [
     "src/UI/ProfileScreen.cs:449"
@@ -10010,7 +10227,7 @@
     "src/UI/ProfileScreen.cs:519"
   ],
   "WHY THIS WORKS": [
-    "src/Warmup/WarmupScreen.cs:177"
+    "src/Warmup/WarmupScreen.cs:179"
   ],
   "WHY WOULD IT HELP?": [
     "src/UI/BugReport.cs:861"
@@ -10138,6 +10355,9 @@
   "Yellow Green": [
     "src/Valorant/CrosshairCode.cs:79"
   ],
+  "YES, DELETE": [
+    "src/Warmup/PlaylistsScreen.cs:300"
+  ],
   "YESTERDAY": [
     "src/UI/ProgressScreen.cs:342"
   ],
@@ -10187,6 +10407,11 @@
   ],
   "you have {0}": [
     "src/UI/MenuScreen.cs:1359"
+  ],
+  "You have {0} playlists. Delete one first": [
+    "src/Warmup/PlaylistsScreen.cs:81",
+    "src/Warmup/PlaylistsScreen.cs:90",
+    "src/Warmup/PlaylistsScreen.cs:128"
   ],
   "You just sent a report. You can send another in {0:0} s.": [
     "src/UI/BugReport.cs:953"
@@ -10291,7 +10516,7 @@
     "src/Analysis/Assess.cs:520"
   ],
   "YOU'RE AT YOUR USUAL LEVEL · SKIP TO DEATHMATCH": [
-    "src/Warmup/WarmupCard.cs:103"
+    "src/Warmup/WarmupCard.cs:104"
   ],
   "You're inaccurate in the air: land, then shoot.": [
     "src/Modes/Agents/DuelistKits.cs:413"
@@ -10318,7 +10543,7 @@
     "src/Analysis/SensAdvisor.cs:86"
   ],
   "YOU'RE READY · 20 MINUTES IN · FINISH NOW AND QUEUE": [
-    "src/Warmup/WarmupCard.cs:216"
+    "src/Warmup/WarmupCard.cs:232"
   ],
   "You've just switched to {0:0.###} — play at least 5 sessions with it before re-evaluating. {1}": [
     "src/Analysis/SensAdvisor.cs:111"
@@ -10327,7 +10552,7 @@
     "src/Progress/ProgressApi.cs:302"
   ],
   "your 7-day average": [
-    "src/Warmup/WarmupData.cs:243"
+    "src/Warmup/WarmupData.cs:252"
   ],
   "Your ADS crosshair": [
     "src/Modes/CrosshairFinderCore.cs:502"
@@ -10357,7 +10582,7 @@
     "src/Modes/SensFinderCompare.cs:398"
   ],
   "YOUR CALL · SPACE STARTS THE NEXT DRILL": [
-    "src/Warmup/WarmupCard.cs:229"
+    "src/Warmup/WarmupCard.cs:245"
   ],
   "Your choice for the {0}: it shows Factory until it is unlocked": [
     "src/UI/SkinPicker.cs:487"
@@ -10400,10 +10625,13 @@
     "src/UI/ProfileScreen.cs:106"
   ],
   "Your first Lock-In. Next time you'll see how it compares.": [
-    "src/Warmup/WarmupSummary.cs:162"
+    "src/Warmup/WarmupSummary.cs:189"
   ],
   "your first run of it today": [
-    "src/Warmup/WarmupData.cs:245"
+    "src/Warmup/WarmupData.cs:254"
+  ],
+  "Your first run of this playlist. Next time you'll see how it compares.": [
+    "src/Warmup/WarmupSummary.cs:185"
   ],
   "YOUR FIRST SKIN": [
     "src/UI/ProgressOverlays.cs:490"
@@ -10460,7 +10688,7 @@
     "src/Warmup/LockInHandoff.cs:133"
   ],
   "YOUR GOAL: {0}   ·   YOUR CUE: {1}": [
-    "src/Warmup/WarmupCard.cs:199"
+    "src/Warmup/WarmupCard.cs:215"
   ],
   "YOUR GUN · {0} · B TO CHANGE": [
     "src/UI/DrillPreview.cs:374"
@@ -10485,7 +10713,7 @@
   ],
   "YOUR LOCK-INS": [
     "src/Warmup/LockInMatchLog.cs:416",
-    "src/Warmup/WarmupScreen.cs:194"
+    "src/Warmup/WarmupScreen.cs:197"
   ],
   "your median reaction was {0:0} ms": [
     "src/Analysis/Assess.cs:488"
@@ -10498,6 +10726,12 @@
   ],
   "Your normal crosshair: hip fire with every gun.": [
     "src/Modes/CrosshairFinderDraw.cs:145"
+  ],
+  "YOUR OWN DRILL ROUTINES, PLAYED BACK TO BACK · SHARE ONE WITH A CODE": [
+    "src/Warmup/PlaylistsScreen.cs:144"
+  ],
+  "Your own drill routines, shared with a code (Tab)": [
+    "src/Warmup/PlaylistsScreen.cs:41"
   ],
   "Your own fire heals you instead of hurting you.": [
     "src/Agents/AgentRoster.cs:70"
@@ -10521,7 +10755,7 @@
     "src/UI/ProfileScreen.cs:309"
   ],
   "your recent average": [
-    "src/Warmup/WarmupData.cs:244"
+    "src/Warmup/WarmupData.cs:253"
   ],
   "YOUR RECORD": [
     "src/UI/DrillPreview.cs:209"
@@ -10537,7 +10771,7 @@
   ],
   "YOUR SENS": [
     "src/Modes/SensFinderCompare.cs:351",
-    "src/Warmup/WarmupCard.cs:131",
+    "src/Warmup/WarmupCard.cs:132",
     "src/Warmup/WarmupCharts.cs:217"
   ],
   "Your sens / crosshair": [
@@ -10666,7 +10900,7 @@
     "src/Modes/SensFinderMode.cs:883"
   ],
   "{0:+0;-0} pts": [
-    "src/Warmup/WarmupSummary.cs:115"
+    "src/Warmup/WarmupSummary.cs:135"
   ],
   "{0:0.00} s": [
     "src/Modes/RecoilModes.cs:365"
@@ -10894,7 +11128,7 @@
     "src/Modes/SheriffMode.cs:339"
   ],
   "{0:0}% (today)": [
-    "src/Warmup/WarmupSummary.cs:214"
+    "src/Warmup/WarmupSummary.cs:241"
   ],
   "{0:0}% apart, very far: the test still picks one, but your best sens may be in between. The full Sens Finder searches that range.": [
     "src/Modes/SensFinderCompare.cs:190"
@@ -10910,7 +11144,7 @@
     "src/Warmup/WarmupCharts.cs:304"
   ],
   "{0:0}% hits · {1} targets": [
-    "src/Warmup/WarmupSummary.cs:206"
+    "src/Warmup/WarmupSummary.cs:233"
   ],
   "{0:0}% moving shots": [
     "src/Analysis/Assess.cs:238"
@@ -10937,7 +11171,7 @@
     "src/Modes/AimPlusSwitch.cs:214"
   ],
   "{0:0}% of usual": [
-    "src/Warmup/WarmupScreen.cs:225"
+    "src/Warmup/WarmupScreen.cs:229"
   ],
   "{0:0}% of your first shots hit the head": [
     "src/Analysis/RunSummary.cs:131"
@@ -10989,7 +11223,7 @@
     "src/Analysis/Assess.cs:604"
   ],
   "{0:0}% of {1}": [
-    "src/Warmup/WarmupCard.cs:169"
+    "src/Warmup/WarmupCard.cs:179"
   ],
   "{0:0}% on target": [
     "src/Analysis/Assess.cs:190",
@@ -11231,12 +11465,16 @@
     "src/UI/ProfileSensHistory.cs:161"
   ],
   "{0} drills · {1} play · ≈{2} min in total": [
-    "src/Warmup/WarmupScreen.cs:120"
+    "src/Warmup/WarmupScreen.cs:122"
+  ],
+  "{0} DRILL|{0} DRILLS": [
+    "src/Warmup/PlaylistsScreen.cs:265"
   ],
   "{0} drill|{0} drills": [
     "src/Core/I18nCheck.cs:70",
     "src/Core/I18nCheck.cs:76",
-    "src/UI/MenuScreen.cs:566"
+    "src/UI/MenuScreen.cs:566",
+    "src/Warmup/PlaylistEditor.cs:120"
   ],
   "{0} drops a {1} beacon (ready after 1 s, for 8 s): {2} again rushes you back to it, untouchable.": [
     "src/Modes/Agents/DuelistKits.cs:1007"
@@ -11356,7 +11594,7 @@
     "src/UI/SkinPicker.cs:997"
   ],
   "{0} MIN": [
-    "src/Warmup/WarmupPlan.cs:313"
+    "src/Warmup/WarmupPlan.cs:319"
   ],
   "{0} min": [
     "src/UI/ProgressText.cs:200"
@@ -11418,6 +11656,9 @@
   "{0} of {1} agents": [
     "src/UI/AgentsWidgets.cs:222"
   ],
+  "{0} OF {1} DRILLS": [
+    "src/Warmup/PlaylistEditor.cs:257"
+  ],
   "{0} of {1} entry|{0} of {1} entries": [
     "src/Modes/Agents/ControllerDrills.cs:629"
   ],
@@ -11451,8 +11692,11 @@
   "{0} pellets of {1} body damage": [
     "src/UI/GunPicker.cs:339"
   ],
+  "{0} PLAY": [
+    "src/Warmup/PlaylistEditor.cs:257"
+  ],
   "{0} played": [
-    "src/Warmup/WarmupSummary.cs:86"
+    "src/Warmup/WarmupSummary.cs:106"
   ],
   "{0} primes {1} (1 s), then {2} again within 7.5 s dashes 11 m the way you're moving.": [
     "src/Modes/Agents/DuelistKits.cs:49"
@@ -11535,7 +11779,8 @@
     "src/UI/CoachUi.cs:610"
   ],
   "{0} saved": [
-    "src/Warmup/WarmupScreen.cs:194"
+    "src/Warmup/PlaylistsScreen.cs:162",
+    "src/Warmup/WarmupScreen.cs:197"
   ],
   "{0} saved code|{0} saved codes": [
     "src/UI/SettingsCrosshair.cs:48"
@@ -11631,7 +11876,7 @@
     "src/Modes/TacticalCore.cs:444"
   ],
   "{0} {1} (USUAL {2}–{3})": [
-    "src/Warmup/WarmupCard.cs:207"
+    "src/Warmup/WarmupCard.cs:223"
   ],
   "{0} {1} drills": [
     "src/UI/AgentsScreen.cs:480"
@@ -11652,10 +11897,10 @@
     "src/Modes/MapModes.cs:439"
   ],
   "{0} · held level {1}": [
-    "src/Warmup/WarmupSummary.cs:132"
+    "src/Warmup/WarmupSummary.cs:152"
   ],
   "{0} · held level {1} at {2:0}% hits": [
-    "src/Warmup/WarmupSummary.cs:131"
+    "src/Warmup/WarmupSummary.cs:151"
   ],
   "{0} · NEXT LIFE": [
     "src/Game/BuySession.cs:167"
@@ -11701,11 +11946,14 @@
   "{0} · {1} TIER · {2} IN TOTAL · {3} DRILLS": [
     "src/Warmup/LockInHandoff.cs:72"
   ],
+  "{0} · {1} TIER · {2} PLAYED": [
+    "src/Warmup/WarmupSummary.cs:61"
+  ],
   "{0} · {1} TIER · {2} PLAYED · {3}": [
-    "src/Warmup/WarmupSummary.cs:50"
+    "src/Warmup/WarmupSummary.cs:63"
   ],
   "{0} · {1} · DRILL {2} OF {3}": [
-    "src/Warmup/WarmupCard.cs:147"
+    "src/Warmup/WarmupCard.cs:156"
   ],
   "{0} · {1} · {2} credits": [
     "src/UI/GunPicker.cs:225"
@@ -11729,11 +11977,11 @@
     "src/Modes/TacticalModes.cs:649"
   ],
   "{0}% of {1}, over the drills you have history for.": [
-    "src/Warmup/WarmupData.cs:278",
-    "src/Warmup/WarmupData.cs:279"
+    "src/Warmup/WarmupData.cs:287",
+    "src/Warmup/WarmupData.cs:288"
   ],
   "{0}% of {1}. Warm-up scores vary a lot and say little about how your match will go.": [
-    "src/Warmup/WarmupData.cs:280"
+    "src/Warmup/WarmupData.cs:289"
   ],
   "{0}'s colour is close to the {1} enemy highlight, so it can melt into an enemy's outline right when you're on target.": [
     "src/Modes/CrosshairHint.cs:71"
@@ -11745,7 +11993,7 @@
     "src/Analysis/RunSummary.cs:54"
   ],
   "{0}, ONE TIER DOWN": [
-    "src/Warmup/WarmupCard.cs:127"
+    "src/Warmup/WarmupCard.cs:128"
   ],
   "{0}-round bursts aimed": [
     "src/UI/GunPicker.cs:347"
@@ -11879,6 +12127,9 @@
   "{0}–{1} DPI": [
     "src/UI/ProfileSensHistory.cs:144"
   ],
+  "{0}–{1} drills, any order": [
+    "src/Warmup/PlaylistsScreen.cs:186"
+  ],
   "{0}… ({1}), saved {2:yyyy-MM-dd HH:mm}": [
     "src/Valorant/ValorantImporter.cs:35"
   ],
@@ -11892,7 +12143,7 @@
     "src/Modes/CrosshairFinderDraw.cs:519"
   ],
   "← → or 1–3": [
-    "src/Warmup/WarmupScreen.cs:84"
+    "src/Warmup/WarmupScreen.cs:86"
   ],
   "↑↓ pick a row · ←→ or 1–9 change it · Space continues": [
     "src/Warmup/LockInCheckIn.cs:267"
@@ -11901,7 +12152,7 @@
     "src/UI/AgentsScreen.cs:544"
   ],
   "≈{0} · {1} DRILLS": [
-    "src/Warmup/WarmupScreen.cs:92"
+    "src/Warmup/WarmupScreen.cs:94"
   ],
   "◀  PREV": [
     "src/Modes/Agents/ControllerReplay.cs:129"

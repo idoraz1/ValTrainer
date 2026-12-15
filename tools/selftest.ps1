@@ -135,6 +135,13 @@ foreach ($c in @("") + $Cultures) {
   Report "culture test: $name" ($why -eq "") $why $r
 }
 
+# ---- 2b. Playlist share codes: round trips, damaged and newer codes, typos, code length ----
+$r = Invoke-Godot "playlist-test" (@("--headless", "--path", $Project, "--") + $sandbox + @("--playlist-test"))
+$res = ($r.Text -split "`r?`n" | Where-Object { $_ -match '\[playlist-test\] RESULT:' } | Select-Object -Last 1)
+$fail = @($r.Text -split "`r?`n" | Where-Object { $_ -match '\[playlist-test\] FAIL ' })
+$why = if ($r.Code -ne 0) { "exit code $($r.Code) ($res) " + ($fail -join "; ") } elseif ($res -notmatch 'RESULT: PASS') { "no PASS result" } else { "" }
+Report "playlist code test" ($why -eq "") $why $r
+
 # ---- 3. Bug report: redaction, JSON shape and size limits; then a dry run from the panel (dev runs never send) ----
 $r = Invoke-Godot "bugreport-test" (@("--headless", "--path", $Project, "--") + $sandbox + @("--bugreport-test"))
 $res = ($r.Text -split "`r?`n" | Where-Object { $_ -match '\[bugreport-test\] RESULT:' } | Select-Object -Last 1)

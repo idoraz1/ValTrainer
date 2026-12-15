@@ -10,6 +10,8 @@ namespace ValTrainer.Warmup;
 /// drills as the level held near 80% hits, the sens only if it was shifted), the neutral verdict, start → end
 /// comparisons, adaptive levels vs previous Lock-Ins, how it compares with previous Lock-Ins, and a per-drill table.
 /// Esc / BACK return to the hand-off.
+/// A played playlist ends here (no hand-off): PLAYLIST RESULTS, compared with earlier runs of the same playlist; Esc /
+/// BACK go to the playlists screen.
 /// </summary>
 public partial class WarmupSummary : ScreenBase
 {
@@ -25,7 +27,13 @@ public partial class WarmupSummary : ScreenBase
         this.previous = previous;
     }
 
-    protected override void Back() => Main.I.ShowScreen(new LockInHandoff(rec, previous) { Demo = Demo });
+    bool Playlist => rec.IsPlaylist;
+
+    protected override void Back()
+    {
+        if (Playlist) Main.I.ShowPlaylists();
+        else Main.I.ShowScreen(new LockInHandoff(rec, previous) { Demo = Demo });
+    }
 
     public override void _Ready()
     {
@@ -46,15 +54,22 @@ public partial class WarmupSummary : ScreenBase
         var head = HBox(16 * k);
         var preset = WarmupPresets.Get(rec.Preset);
         string shift = rec.Shift == "off" ? L.T("every drill at your sens") : L.F($"sens shifter {(rec.Shift == "low" ? "−" : "+")}{rec.ShiftPct}% → your sens");
-        var title = Heading("LOCK-IN DETAILS",
-            L.F($"{L.Upper(L.T(preset.Name))} · {L.Upper(Difficulty.Get(rec.Tier).DisplayName)} TIER · {WarmupPlan.Clock(rec.PlaySeconds)} PLAYED · {L.Upper(shift)}") +
-            (Demo && !Core.CmdLine.Showcase ? " · " + L.T("DEMO DATA") : ""));
+        // a playlist: the name it was played under, as typed (an example's is a catalogue key)
+        string plName = rec.Name.Length > 0 ? rec.Name : preset.Name;
+        var title = Playlist
+            ? Heading("PLAYLIST RESULTS",
+                L.Raw(L.F($"{L.Upper(L.T(plName))} · {L.Upper(Difficulty.Get(rec.Tier).DisplayName)} TIER · {WarmupPlan.Clock(rec.PlaySeconds)} PLAYED")))
+            : Heading("LOCK-IN DETAILS",
+                L.F($"{L.Upper(L.T(preset.Name))} · {L.Upper(Difficulty.Get(rec.Tier).DisplayName)} TIER · {WarmupPlan.Clock(rec.PlaySeconds)} PLAYED · {L.Upper(shift)}") +
+                (Demo && !Core.CmdLine.Showcase ? " · " + L.T("DEMO DATA") : ""));
         title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         head.AddChild(title);
         var back = Btn("BACK", VButton.Look.Secondary, Back, 150, 52, 20);
         back.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         head.AddChild(back);
-        var again = Btn("LOCK IN AGAIN", VButton.Look.Secondary, Agents.AgentRoutines.Again(rec.Preset) ?? (Action)Main.I.ShowLockIn, 220, 52, 20);
+        var again = Playlist
+            ? Btn("PLAY AGAIN", VButton.Look.Secondary, Playlists.Again(rec.Preset) ?? (Action)Main.I.ShowPlaylists, 220, 52, 20)
+            : Btn("LOCK IN AGAIN", VButton.Look.Secondary, Agents.AgentRoutines.Again(rec.Preset) ?? (Action)Main.I.ShowLockIn, 220, 52, 20);
         again.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         head.AddChild(again);
         var menu = Btn("MENU", VButton.Look.Primary, Main.I.ShowMenu, 170, 52, 22);
@@ -65,8 +80,9 @@ public partial class WarmupSummary : ScreenBase
         // the graph
         var gp = new VPanel
         {
-            Title = "LOCK-IN GRAPH", K = k, SizeFlagsVertical = SizeFlags.ExpandFill,
-            Caption = rec.Steps.Any(s => s.Shifted) ? L.T("bars: each drill vs your usual level · line: sensitivity") : L.T("bars: each drill vs your usual level · boxes: adaptive drills"),
+            Title = Playlist ? "RESULTS" : "LOCK-IN GRAPH", K = k, SizeFlagsVertical = SizeFlags.ExpandFill,
+            Caption = rec.Steps.Any(s => s.Shifted) ? L.T("bars: each drill vs your usual level · line: sensitivity")
+                : rec.Steps.Any(s => s.Adaptive) ? L.T("bars: each drill vs your usual level · boxes: adaptive drills") : L.T("bars: each drill vs your usual level"),
         };
         col.AddChild(gp);
         gp.AddChild(new DrawBox
@@ -79,7 +95,11 @@ public partial class WarmupSummary : ScreenBase
         var bottom = HBox(20 * k);
         bottom.CustomMinimumSize = new Vector2(0, 300 * k);
         col.AddChild(bottom);
-        var rp = new VPanel { Title = "TODAY", K = k, Caption = "vs your usual and your previous Lock-Ins", SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        var rp = new VPanel
+        {
+            Title = "TODAY", K = k, Caption = Playlist ? "vs your usual and your previous runs of this playlist" : "vs your usual and your previous Lock-Ins",
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
+        };
         rp.SizeFlagsStretchRatio = 1.1f;
         bottom.AddChild(rp);
         rp.AddChild(new DrawBox { CustomMinimumSize = new Vector2(0, 220 * k), OnDraw = DrawReadout });
@@ -139,6 +159,7 @@ public partial class WarmupSummary : ScreenBase
     {
         float k = K, w = d.Size.X;
         var (headText, sub, col) = WarmupScore.Verdict(rec.Readiness, rec.ReadinessKind);
+        if (Playlist && rec.Readiness < 0) sub = L.T("Play these drills normally a few times and the next run compares you with your usual level.");
         int hs = UiTheme.Fs(34, k), ss = UiTheme.Fs(15, k), ls = UiTheme.Fs(16, k);
         float pw = rec.Readiness >= 0 ? Gfx.TextR(d, UiTheme.Display, $"{rec.Readiness:0}%", w, 34 * k, hs, col) + 16 * k : 0;
         float hx = WarmupCharts.VerdictMark(d, rec.Readiness, new Vector2(0, 34 * k - hs * 0.36f), k, col);
@@ -158,10 +179,16 @@ public partial class WarmupSummary : ScreenBase
         }
         // vs previous Lock-Ins
         var prev = previous.Where(p => p.Readiness >= 0).TakeLast(5).ToList();
-        string hist = rec.Readiness < 0 || prev.Count == 0
-            ? previous.Count == 0 ? L.T("Your first Lock-In. Next time you'll see how it compares.") : L.T("Not enough history to compare with your previous Lock-Ins yet.")
-            : L.P(prev.Count, $"Higher than {prev.Count(p => rec.Readiness > p.Readiness)} of your last {prev.Count} Lock-In (vs your usual).",
-                $"Higher than {prev.Count(p => rec.Readiness > p.Readiness)} of your last {prev.Count} Lock-Ins (vs your usual).");
+        int higher = prev.Count(p => rec.Readiness > p.Readiness);
+        string hist = Playlist
+            ? rec.Readiness < 0 || prev.Count == 0
+                ? previous.Count == 0 ? L.T("Your first run of this playlist. Next time you'll see how it compares.") : L.T("Not enough history to compare with your previous runs yet.")
+                : L.P(prev.Count, $"Higher than {higher} of your last {prev.Count} run of this playlist (vs your usual).",
+                    $"Higher than {higher} of your last {prev.Count} runs of this playlist (vs your usual).")
+            : rec.Readiness < 0 || prev.Count == 0
+                ? previous.Count == 0 ? L.T("Your first Lock-In. Next time you'll see how it compares.") : L.T("Not enough history to compare with your previous Lock-Ins yet.")
+                : L.P(prev.Count, $"Higher than {higher} of your last {prev.Count} Lock-In (vs your usual).",
+                    $"Higher than {higher} of your last {prev.Count} Lock-Ins (vs your usual).");
         Gfx.Diamond(d, new Vector2(6 * k, y - 5 * k), 4 * k, 4 * k, UiTheme.Accent);
         Gfx.TextFit(d, UiTheme.Body, hist, 20 * k, y, ls, UiTheme.Text, w - 20 * k);
         y += 26 * k;

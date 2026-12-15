@@ -322,7 +322,7 @@ public static class WarmupCharts
         float ay = bottom + 34 * k;
         Gfx.Text(c, UiTheme.Body, "0:00", left, ay + 4 * k, ls, UiTheme.Faint);
         Gfx.TextR(c, UiTheme.Body, WarmupPlan.Clock(total), right, ay + 4 * k, ls, UiTheme.Faint);
-        Gfx.TextC(c, UiTheme.HudWide, "LOCK-IN TIMELINE (PLAY TIME)", (left + right) / 2, ay + 4 * k, ls, UiTheme.Faint);
+        Gfx.TextC(c, UiTheme.HudWide, rec.IsPlaylist ? "PLAYLIST TIMELINE (PLAY TIME)" : "LOCK-IN TIMELINE (PLAY TIME)", (left + right) / 2, ay + 4 * k, ls, UiTheme.Faint);
         c.DrawLine(new Vector2(left, bottom), new Vector2(right, bottom), new Color(UiTheme.Text, 0.25f), 1);
         if (!sensLine) return;
 

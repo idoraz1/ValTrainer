@@ -176,6 +176,13 @@ public partial class Main : Node
             GetTree().Quit(failures == 0 ? 0 : 1);
             return;
         }
+        if (Dev && args.Contains("--playlist-test"))
+        {
+            // Dev self-test (works with --headless): playlist share codes (round trips, damaged / newer codes, length).
+            int failures = Warmup.PlaylistCode.SelfTest();
+            GetTree().Quit(failures == 0 ? 0 : 1);
+            return;
+        }
         if (Dev && args.Contains("--bugreport-test"))
         {
             // Dev self-test (works with --headless): bug report redaction, JSON shape and size limits.
@@ -273,11 +280,14 @@ public partial class Main : Node
             case "keybinds": SettingsScreen.StartPage = SettingsScreen.Page.Keybinds; Callable.From(ShowSettings).CallDeferred(); break;
             case "stats": Callable.From(ShowStats).CallDeferred(); break;
             case "warmup" or "lockin": Callable.From(ShowLockIn).CallDeferred(); break;
+            case "playlists": Callable.From(ShowPlaylists).CallDeferred(); break; // + --playlist-edit <id>|new, --playlist-import CODE (PlaylistsScreen)
             case "agents": Callable.From(ShowAgents).CallDeferred(); break; // + --agent jett, --agent-go routine|<drill> (AgentsScreen)
         }
         // Dev-only: "--lockin short|standard|training" (or the older "--warmup") starts a Lock-In; "demo", "demo-details",
         // "demo-breath" show those screens with made-up data. See WarmupRunner for --wuquick, --lockin-checkin E,C, --wuquit.
         if (Dev && make == null && (CmdLine.After("--lockin") ?? CmdLine.After("--warmup")) is { } wu) Callable.From(() => Warmup.WarmupRunner.StartDev(wu)).CallDeferred();
+        // Dev-only: "--playlist <id>" plays that playlist ("ex-rifle", "ex-move" or one in the data folder's playlists.json).
+        if (Dev && make == null && CmdLine.After("--playlist") is { } pl) Callable.From(() => Warmup.Playlists.StartDev(pl)).CallDeferred();
         // Dev-only: "--rewind-file run.vtt [--rewind-code CODE] [--rewind-at S]" opens the Rewind of a saved run.
         if (Dev && make == null && CmdLine.After("--rewind-file") is { } rf) Callable.From(() => RewindScreen.OpenDevFile(rf)).CallDeferred();
         // Dev-only: "--lang-live fr" switches the language 2.5 s in, like Settings → Language (live rebuild check).
@@ -329,10 +339,15 @@ public partial class Main : Node
     /// MENU, pause → Back to menu, warm-up summary) returns to the Agents screen instead of the main menu.</summary>
     public bool ReturnToAgents;
 
+    /// <summary>Set while a playlist plays: leaving it (pause → Back to menu, its card's QUIT) returns to the playlists
+    /// screen instead of the main menu. Cleared when it finishes (its results have their own BACK).</summary>
+    public bool ReturnToPlaylists;
+
     public void ShowMenu()
     {
         Warmup.WarmupRunner.Abandon(); // leaving a Lock-In mid-routine (pause → Back to menu)
         Input.MouseMode = Input.MouseModeEnum.Visible;
+        if (ReturnToPlaylists) { ReturnToPlaylists = false; ReturnToAgents = false; SetScreen(new Warmup.PlaylistsScreen()); return; }
         if (ReturnToAgents) { ReturnToAgents = false; SetScreen(new AgentsScreen()); return; }
         SetScreen(new MenuScreen());
     }
@@ -346,6 +361,8 @@ public partial class Main : Node
     public void ShowProgress() => SetScreen(new ProgressScreen());
     /// <summary>The Lock-In setup screen (menu LOCK IN).</summary>
     public void ShowLockIn() => SetScreen(new Warmup.WarmupScreen());
+    /// <summary>The playlists screen (the Lock-In screen's PLAYLISTS tab).</summary>
+    public void ShowPlaylists() => SetScreen(new Warmup.PlaylistsScreen());
     /// <summary>Shows any screen node (Lock-In check-in and step cards, sessions prepared with routine hooks, the hand-off).</summary>
     public void ShowScreen(Node n) => SetScreen(n);
 

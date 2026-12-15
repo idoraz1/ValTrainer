@@ -242,6 +242,12 @@ internal sealed partial class ProgressEngine
     public int LockIn(Warmup.WarmupRecord rec, DateTime when, bool replay, List<XpPart>? parts, List<ChallengeTick>? ticks)
     {
         int xp0 = F.Xp;
+        if (rec.IsPlaylist)
+        {
+            // a played playlist isn't a Lock-In: no bonus, counter or challenges (warmups.json replays skip it here)
+            if (F.LockInsThrough == null || rec.When > F.LockInsThrough) F.LockInsThrough = rec.When;
+            return 0;
+        }
         if (rec.Completed)
         {
             F.Counters.LockIns++;

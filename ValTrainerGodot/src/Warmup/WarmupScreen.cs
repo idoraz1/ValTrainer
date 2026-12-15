@@ -8,7 +8,7 @@ namespace ValTrainer.Warmup;
 /// <summary>
 /// LOCK IN setup: pick a routine (Short / Lock-In / Training day), see the phase timeline, read a short and honest
 /// "why this works", and start. The sens shifter only appears for Training day (off by default, at most 10%).
-/// Keyboard: ←→ or 1–3 pick a routine, Space / Enter start, Esc back.
+/// Keyboard: ←→ or 1–3 pick a routine, Space / Enter start, Tab → PLAYLISTS (<see cref="PlaylistsScreen"/>), Esc back.
 /// </summary>
 public partial class WarmupScreen : ScreenBase
 {
@@ -46,6 +46,7 @@ public partial class WarmupScreen : ScreenBase
                 _ => -99,
             };
             if (key.Keycode is Key.Space or Key.Enter or Key.KpEnter) { GetViewport().SetInputAsHandled(); StartRoutine(); return; }
+            if (key.Keycode == Key.Tab) { GetViewport().SetInputAsHandled(); Main.I.ShowPlaylists(); return; }
             if (to != -99) { GetViewport().SetInputAsHandled(); Pick(all[Math.Clamp(to, 0, all.Length - 1)].Key); return; }
         }
         base._UnhandledKeyInput(e);
@@ -65,6 +66,7 @@ public partial class WarmupScreen : ScreenBase
         var title = Heading("LOCK IN", L.F($"A SHORT ROUTINE BEFORE RANKED · {L.Upper(tier.DisplayName)} TIER · EVERYTHING AT YOUR REAL SENS · ENDS WITH YOUR GOAL AND CUE"));
         title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         head.AddChild(title);
+        head.AddChild(PlaylistsScreen.Tabs(k, playlists: false)); // LOCK-IN | PLAYLISTS
         var back = Btn("BACK", VButton.Look.Secondary, Main.I.ShowMenu, 160, 52, 22);
         back.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         head.AddChild(back);
@@ -191,7 +193,8 @@ public partial class WarmupScreen : ScreenBase
         honest.CustomMinimumSize = new Vector2(440 * k, 0);
         wv.AddChild(honest);
 
-        var hist = new VPanel { Title = "YOUR LOCK-INS", K = k, Caption = Store.Warmups.Count == 0 ? "none yet" : L.F($"{Store.Warmups.Count} saved"), SizeFlagsVertical = SizeFlags.ExpandFill };
+        int saved = Store.LockIns.Count; // played playlists aren't Lock-Ins
+        var hist = new VPanel { Title = "YOUR LOCK-INS", K = k, Caption = saved == 0 ? "none yet" : L.F($"{saved} saved"), SizeFlagsVertical = SizeFlags.ExpandFill };
         right.AddChild(hist);
         var hv = VBox(14 * k);
         hist.AddChild(hv);
@@ -212,14 +215,15 @@ public partial class WarmupScreen : ScreenBase
     void DrawHistory(DrawBox d)
     {
         float k = K;
-        var list = Store.Warmups.Where(w => w.Readiness >= 0).TakeLast(20).ToList();
+        var lockIns = Store.LockIns;
+        var list = lockIns.Where(w => w.Readiness >= 0).TakeLast(20).ToList();
         int ls = UiTheme.Fs(12, k), fs = UiTheme.Fs(15, k);
-        if (Store.Warmups.Count == 0)
+        if (lockIns.Count == 0)
         {
             Gfx.TextFit(d, UiTheme.Body, "Finish a Lock-In to see how each one compares with your usual.", 0, Gfx.Mid(20 * k, fs), fs, UiTheme.Dim, d.Size.X);
             return;
         }
-        var lastW = Store.Warmups[^1];
+        var lastW = lockIns[^1];
         Gfx.Text(d, UiTheme.HudWide, "LAST", 0, Gfx.Mid(14 * k, ls), ls, UiTheme.Faint);
         string lastText = $"{lastW.When:MMM d, HH:mm} · {L.T(WarmupPresets.Get(lastW.Preset).Name)}" +
                           (lastW.Readiness >= 0 ? " · " + L.F($"{lastW.Readiness:0}% of usual") : "") + (lastW.Cue.Length > 0 ? " · " + L.F($"cue \"{L.T(lastW.Cue)}\"") : "");

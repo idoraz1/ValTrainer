@@ -11,6 +11,7 @@ namespace ValTrainer.Warmup;
 /// countdown (Esc again quits), and the drill can be skipped or the Lock-In finished early. Past 15 minutes it says the
 /// rest is optional; past 20 it says you're ready and FINISH NOW becomes the main button. In the mechanics phase, when
 /// the calibration levels are at the player's usual level (<see cref="LockInReady"/>), it also offers SKIP TO DEATHMATCH.
+/// A playlist's card is neutral: its name instead of LOCK-IN and phases, no reminders, no "go queue".
 /// </summary>
 public partial class WarmupCard : ScreenBase
 {
@@ -76,7 +77,7 @@ public partial class WarmupCard : ScreenBase
         Callable.From(run.SkipToDeathmatch).CallDeferred();
     }
 
-    bool TimeToQueue => run.ElapsedMinutes >= WarmupPlan.ReadyMinutes && run.Results.Any(r => !r.Skipped);
+    bool TimeToQueue => !run.Custom && run.ElapsedMinutes >= WarmupPlan.ReadyMinutes && run.Results.Any(r => !r.Skipped);
 
     protected override void Build()
     {
@@ -143,8 +144,17 @@ public partial class WarmupCard : ScreenBase
 
         // header + a thin progress strip (no labels: focus mode)
         int hs = UiTheme.Fs(15, k);
-        string who = plan.Preset.Key.StartsWith(Agents.AgentRoutines.Prefix) ? L.F($"LOCK-IN AS {L.Upper(plan.Preset.Name)}") : L.T("LOCK-IN");
-        Gfx.TextC(d, UiTheme.HudWide, L.F($"{who} · {L.T(Phases.Name(st.Phase))} · DRILL {st.Index + 1} OF {plan.Steps.Count}"), cx, 70 * k, hs, UiTheme.Dim);
+        if (run.Custom)
+        {
+            // a playlist: its name (as typed) and the step, no Lock-In phase
+            string pl = L.Raw(L.Upper(plan.Preset.Name)), step = L.F($"DRILL {st.Index + 1} OF {plan.Steps.Count}");
+            Gfx.TextFit(d, UiTheme.HudWide, L.Raw(L.F($"PLAYLIST {pl} · {step}")), 80 * k, 70 * k, hs, UiTheme.Dim, size.X - 160 * k, HorizontalAlignment.Center);
+        }
+        else
+        {
+            string who = plan.Preset.Key.StartsWith(Agents.AgentRoutines.Prefix) ? L.F($"LOCK-IN AS {L.Upper(plan.Preset.Name)}") : L.T("LOCK-IN");
+            Gfx.TextC(d, UiTheme.HudWide, L.F($"{who} · {L.T(Phases.Name(st.Phase))} · DRILL {st.Index + 1} OF {plan.Steps.Count}"), cx, 70 * k, hs, UiTheme.Dim);
+        }
         float sw = Mathf.Min(size.X - 160 * k, 900 * k), sx = cx - sw / 2, sy = 92 * k, sh = 8 * k;
         float total = plan.PlaySeconds, t0 = 0;
         foreach (var s in plan.Steps)
@@ -192,7 +202,13 @@ public partial class WarmupCard : ScreenBase
                 Gfx.Mid(br.GetCenter().Y, UiTheme.Fs(15, k)), UiTheme.Fs(15, k), WarmupCharts.RealCol, br.Size.X - 30 * k, HorizontalAlignment.Center);
             cueY = 580 * k;
         }
-        Gfx.TextFit(d, UiTheme.Body, st.Cue, cx - cw / 2, cueY, UiTheme.Fs(34, k), UiTheme.Text, cw, HorizontalAlignment.Center);
+        if (run.Custom)
+        {
+            // a playlist's cue is the drill's description: up to two lines
+            int cs = UiTheme.Fs(30, k);
+            d.DrawMultilineString(UiTheme.Body, new Vector2(cx - cw / 2, cueY), L.T(st.Cue), HorizontalAlignment.Center, cw, cs, 2, UiTheme.Text);
+        }
+        else Gfx.TextFit(d, UiTheme.Body, st.Cue, cx - cw / 2, cueY, UiTheme.Fs(34, k), UiTheme.Text, cw, HorizontalAlignment.Center);
         if (st.Phase == Phase.Deathmatch && (run.Check.Goal.Length > 0 || run.Check.Cue.Length > 0))
         {
             // a picked goal / cue is a catalogue key (translated); one the player typed stays as typed
@@ -210,7 +226,7 @@ public partial class WarmupCard : ScreenBase
 
         // 15 / 20 minute reminders
         float mins = run.ElapsedMinutes;
-        if (mins >= WarmupPlan.RemindMinutes && run.Results.Any(r => !r.Skipped))
+        if (!run.Custom && mins >= WarmupPlan.RemindMinutes && run.Results.Any(r => !r.Skipped))
         {
             bool ready = mins >= WarmupPlan.ReadyMinutes;
             string text = ready ? L.T("YOU'RE READY · 20 MINUTES IN · FINISH NOW AND QUEUE") : L.T("15 MINUTES IN · THE REST IS OPTIONAL · FINISH WHEN YOU LIKE");
@@ -228,7 +244,8 @@ public partial class WarmupCard : ScreenBase
         if (going) Gfx.TextC(d, UiTheme.HudWide, "LOADING…", cx, ty, UiTheme.Fs(20, k), UiTheme.Dim);
         else if (hold) Gfx.TextC(d, UiTheme.HudWide, "YOUR CALL · SPACE STARTS THE NEXT DRILL", cx, ty, UiTheme.Fs(18, k), UiTheme.Dim);
         else if (paused)
-            Gfx.TextC(d, UiTheme.HudWide, "PAUSED · SPACE TO START · ESC AGAIN TO QUIT THE LOCK-IN", cx, ty, UiTheme.Fs(18, k), UiTheme.Warn);
+            Gfx.TextC(d, UiTheme.HudWide, run.Custom ? "PAUSED · SPACE TO START · ESC AGAIN TO QUIT THE PLAYLIST" : "PAUSED · SPACE TO START · ESC AGAIN TO QUIT THE LOCK-IN",
+                cx, ty, UiTheme.Fs(18, k), UiTheme.Warn);
         else
         {
             Gfx.TextC(d, UiTheme.HudWide, L.F($"STARTING IN {Mathf.CeilToInt(Mathf.Max(0, left))}"), cx, ty, UiTheme.Fs(20, k), UiTheme.Text);
@@ -236,6 +253,7 @@ public partial class WarmupCard : ScreenBase
             d.DrawRect(new Rect2(cx - bw / 2, ty + 14 * k, bw, 3 * k), new Color(UiTheme.Text, 0.12f));
             d.DrawRect(new Rect2(cx - bw / 2, ty + 14 * k, bw * Mathf.Clamp(left / autoStart, 0, 1), 3 * k), UiTheme.Accent);
         }
-        Gfx.TextC(d, UiTheme.HudWide, "ESC PAUSES · IN A DRILL, ESC → BACK TO MENU ENDS THE LOCK-IN", cx, size.Y - 40 * k, UiTheme.Fs(12, k), UiTheme.Faint);
+        Gfx.TextC(d, UiTheme.HudWide, run.Custom ? "ESC PAUSES · IN A DRILL, ESC → BACK TO MENU ENDS THE PLAYLIST" : "ESC PAUSES · IN A DRILL, ESC → BACK TO MENU ENDS THE LOCK-IN",
+            cx, size.Y - 40 * k, UiTheme.Fs(12, k), UiTheme.Faint);
     }
 }

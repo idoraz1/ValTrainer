@@ -69,7 +69,7 @@ public static class LockInMatchLog
             return r;
         }
         if (CmdLine.Dev && !Main.I.SavesData) return null; // automated runs on read-only data never stop to ask
-        var last = store.Warmups.LastOrDefault();
+        var last = store.Warmups.LastOrDefault(w => !w.IsPlaylist); // a playlist played since doesn't hide the question
         if (last == null || !IsLockIn(last) || last.MatchAsked || IsRated(last)) return null;
         var end = EndOf(last);
         var age = now - end;

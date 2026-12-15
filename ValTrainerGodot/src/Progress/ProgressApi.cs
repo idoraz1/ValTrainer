@@ -506,6 +506,22 @@ public static class Progress
         catch (Exception e) { Log.Exception("Progress: crediting the Lock-In failed", e); }
     }
 
+    /// <summary>A playlist finished (WarmupRunner.Complete): its drills already earned their XP as they were played; there
+    /// is no Lock-In bonus or challenge, so this only releases the toasts its steps held.</summary>
+    public static void OnPlaylistFinished()
+    {
+        try
+        {
+            if (!inited) return;
+            int lv0 = Level;
+            lockInXp = lockInDone = 0;
+            lockInUnlocks.Clear();
+            ToastsHeld = false;
+            Publish(lv0);
+        }
+        catch (Exception e) { Log.Exception("Progress: finishing the playlist failed", e); }
+    }
+
     /// <summary>The coach finished a real profile (CoachData, main thread; never for --fakecoach): today's sample,
     /// placement / confirmed rank-ups, the focus drill for challenges.</summary>
     public static void OnProfile(Analysis.SkillProfile profile)

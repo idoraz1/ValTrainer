@@ -21,6 +21,8 @@ public sealed class CheckIn
 /// adaptive difficulty, easier last minute, optional shifted sens, no results screen) → next card … → breathing (only
 /// if the player wants it) → hand-off. Leaving through the pause menu abandons it (the session's sens override dies
 /// with the session, so the player's own sens is untouched).
+/// A playlist (<see cref="WarmupPreset.Custom"/>) is the same loop without the check-in, the ready offer, breathing and
+/// the hand-off: step cards and drills, then the results (<see cref="WarmupSummary"/>).
 /// </summary>
 public sealed class WarmupRunner
 {
@@ -52,12 +54,22 @@ public sealed class WarmupRunner
         Tier = plan.Tier;
     }
 
+    /// <summary>A player-made playlist (no check-in, no ready offer, no breathing, results instead of the hand-off).</summary>
+    public bool Custom => Plan.Preset.Custom;
+
     public static void Start(WarmupPlan plan)
     {
         Current = new WarmupRunner(plan);
-        Log.Info($"[lockin] start {plan.Preset.Key}: {plan.Steps.Count} steps, {WarmupPlan.Clock(plan.PlaySeconds)} play, " +
+        Log.Info($"[lockin] start {plan.Preset.Key}{(plan.Preset.Custom ? " (playlist)" : "")}: {plan.Steps.Count} steps, {WarmupPlan.Clock(plan.PlaySeconds)} play, " +
                  $"{plan.Steps.Count(s => s.Adaptive)} adaptive, {plan.Steps.Count(s => s.Easier)} easier, shifter {plan.ShiftLabel}, base sens {plan.BaseSens:0.000}, tier {Current.Tier}");
-        if (DevCheckIn() is { } c) Current.CheckInDone(c);
+        if (plan.Preset.Custom)
+        {
+            // a playlist: no check-in (energy stays 0, so its record is never a Lock-In), straight to the first card
+            Current.checkedIn = true;
+            Current.DevStartAt();
+            Current.ShowCard();
+        }
+        else if (DevCheckIn() is { } c) Current.CheckInDone(c);
         else Main.I.ShowScreen(new LockInCheckIn(Current));
     }
 
@@ -117,11 +129,16 @@ public sealed class WarmupRunner
         store.Save();
         Log.Info($"[lockin] check-in: energy {c.Energy} confidence {c.Confidence}{(c.Tilted ? " tilted" : "")} goal \"{c.Goal}\" cue \"{c.Cue}\" " +
                  $"breathing {(c.BreathSeconds > 0 ? c.BreathSeconds + " s" : "off")}");
-        // Dev "--wustart N": jump to drill N (earlier drills count as played without a result; card layout checks).
+        DevStartAt();
+        ShowCard();
+    }
+
+    /// <summary>Dev "--wustart N": jump to drill N (earlier drills count as played without a result; card layout checks).</summary>
+    void DevStartAt()
+    {
         if (Main.I.Dev && int.TryParse(CmdLine.After("--wustart"), out int from))
             foreach (var st in Plan.Steps.Take(Math.Clamp(from - 1, 0, Plan.Steps.Count - 1)))
                 Results.Add(new WarmupStepResult { Mode = st.Mode, Seconds = st.Seconds, Sens = st.Sens, Phase = st.Phase.ToString(), Tier = st.Tier });
-        ShowCard();
     }
 
     void ShowCard()
@@ -149,6 +166,7 @@ public sealed class WarmupRunner
     /// <summary>The ready check for the next card (computed and logged once per card). Null outside the mechanics phase.</summary>
     public ReadyOffer? ReadyCheck()
     {
+        if (Custom) return null; // a playlist plays every drill the player picked
         if (readyFor == NextIndex) return ready;
         readyFor = NextIndex;
         ready = LockInReady.Check(Plan, Results, ReadyHistory());
@@ -292,6 +310,7 @@ public sealed class WarmupRunner
 
     public void FinishNow() => Finish(false);
 
+    /// <summary>Card → QUIT: back to the menu (a playlist goes back to the playlists screen, see Main.ReturnToPlaylists).</summary>
     public void Quit()
     {
         Abandon();
@@ -303,6 +322,7 @@ public sealed class WarmupRunner
     {
         if (Current != this) return;
         if (Results.All(r => r.Skipped)) { Current = null; Log.Info("[lockin] ended with no drills played"); Main.I.ShowMenu(); return; }
+        if (Custom) { Complete(all); return; }
         if (Check.BreathSeconds > 0 && !breathed)
         {
             Main.I.ShowScreen(new LockInBreath(Check.BreathSeconds, secs => { breathed = true; breathSecs = secs; Complete(all); }, () => Complete(all)));
@@ -325,7 +345,21 @@ public sealed class WarmupRunner
         rec.BreathSeconds = breathSecs;
         rec.TotalSeconds = (float)(DateTime.Now - started).TotalSeconds;
         var store = WarmupStore.I;
-        var previous = store.Warmups.ToList();
+        if (Custom)
+        {
+            // a playlist: compared with earlier runs of the same playlist; no Lock-In bonus or challenges (its drills earned
+            // their XP as they were played) and no hand-off, just the results
+            var before = store.Warmups.Where(w => w.Preset.Equals(rec.Preset, StringComparison.OrdinalIgnoreCase)).ToList();
+            store.Warmups.Add(rec);
+            store.Save();
+            Progression.Progress.OnPlaylistFinished();
+            Main.I.ReturnToPlaylists = false; // the results' MENU goes to the menu; BACK goes to the playlists
+            Log.Info($"[lockin] playlist complete={all} steps {rec.Steps.Count(s => !s.Skipped)}/{Plan.Steps.Count} readiness {(rec.Readiness >= 0 ? $"{rec.Readiness:0}% ({rec.ReadinessKind})" : "n/a")} " +
+                     $"total {WarmupPlan.Clock(rec.TotalSeconds)}; sens back to {Main.I.Sens:0.000}");
+            Main.I.ShowScreen(new WarmupSummary(rec, before));
+            return;
+        }
+        var previous = store.LockIns;
         store.Warmups.Add(rec);
         store.Save();
         Progression.Progress.OnLockInFinished(rec); // completion bonus + Lock-In challenges (Progress.LastLockIn: the hand-off line)
@@ -341,6 +375,7 @@ public sealed class WarmupRunner
             When = when, Preset = plan.Preset.Key, Tier = tier, BaseSens = plan.BaseSens,
             Shift = plan.Shift switch { ShiftMode.Off => "off", ShiftMode.LowToNormal => "low", _ => "high" }, ShiftPct = plan.ShiftPct,
             Completed = completed, PlaySeconds = steps.Where(s => !s.Skipped).Sum(s => s.Seconds), Steps = steps.ToList(),
+            Name = plan.Preset.Custom ? plan.Preset.Name : "",
         };
         var real = steps.Where(s => !s.Skipped && !s.Shifted && !s.Adaptive && s.Index >= 0 && s.BaselineKind is "7d" or "recent").ToList();
         if (real.Count > 0)
