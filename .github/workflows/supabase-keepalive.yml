@@ -1,13 +1,17 @@
 name: Supabase keep-alive
 
-# Supabase pauses a free project after 7 days without activity (email 2026-12-04 about valtrainer-supporters, the
-# database behind supporter codes and the Discord /supporter role). Donations can be quiet for longer than that, so
-# this runs a tiny read every 3 days. It uses the project's publishable key (public by design: it is the same kind of
-# key a web page ships) and the tables refuse it (RLS, no grants), so the request reads nothing; it still reaches
-# Postgres, which is what counts as activity. Any HTTP answer from the database (401 "permission denied") is a pass.
+# Supabase pauses a free project after 7 days without activity (valtrainer-supporters: the database behind supporter
+# codes and the Discord /supporter role). Donations can be quiet for longer than that, so this runs a tiny query every
+# day. A refused read (401 "permission denied") did NOT count as activity: the project was paused on 2026-12-12 while
+# that ping was green. So it calls public.keepalive(), a function that only returns 1 and that the publishable key
+# (public by design) may execute:
+#   create or replace function public.keepalive() returns int
+#   language sql stable set search_path = '' as $$ select 1 $$;
+#   grant execute on function public.keepalive() to anon;
+# The run passes only on HTTP 200 with the body 1, so green means Postgres really ran a query.
 on:
   schedule:
-    - cron: "17 6 */3 * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -19,10 +23,10 @@ jobs:
     steps:
       - name: Query the supporter database
         run: |
-          code=$(curl -s -o body.txt -w "%{http_code}" \
-            "https://ktnsibbyxctiktqmjnxk.supabase.co/rest/v1/supporter_codes?select=code&limit=1" \
-            -H "apikey: sb_publishable_Xzx5Y3329jlziYFW2pEXJg_gTJ0WC6q")
-          echo "HTTP $code"; cat body.txt; echo
-          # 200 (rows or []) or 401/403 with a Postgres error code means the database answered; anything else
-          # (5xx, a paused project's 540) fails the run so it shows up in Actions.
-          case "$code" in 200|401|403) exit 0 ;; *) exit 1 ;; esac
+          code=$(curl -s -o body.txt -w "%{http_code}" -X POST \
+            "https://ktnsibbyxctiktqmjnxk.supabase.co/rest/v1/rpc/keepalive" \
+            -H "apikey: sb_publishable_Xzx5Y3329jlziYFW2pEXJg_gTJ0WC6q" \
+            -H "Content-Type: application/json" -d '{}')
+          body=$(cat body.txt)
+          echo "HTTP $code: $body"
+          [ "$code" = 200 ] && [ "$body" = 1 ]
