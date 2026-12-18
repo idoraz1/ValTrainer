@@ -8,6 +8,8 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+## [1.28.0] - 2026-12-18
+
 ### Added
 - Playlists: build your own drill routines (2 to 15 drills in any order, from every category including the agent drills, with a length for deathmatch) on the new PLAYLISTS tab next to LOCK-IN, play them back to back with the same drill cards and results as a Lock-In, and share them with a short code that starts with VT- (paste a friend's code to add it; nothing starts until you press PLAY). Two example playlists are included.
 - Pick your resolution in Settings → Display (suggested on Discord): keep VALORANT's, or choose one of the common resolutions your monitor supports, including 4:3 and 16:10 ones like 1280×960, 1440×1080 and 1680×1050. In fullscreen, a resolution smaller than your monitor is stretched to fill the screen like VALORANT's stretched res, or shown with black bars when Letterbox is on (a new setting next to it, also VALORANT's by default). Your crosshair, HUD and sensitivity work the same at every resolution. A 4:3 or other resolution set in VALORANT is now used in fullscreen too.
@@ -485,7 +487,8 @@ The first public release of ValTrainer, a free aim, movement and utility trainer
   - Numbers always use "." as the decimal point, whatever your Windows region settings, and user names with non-English characters work.
   - A damaged settings or stats file is kept as `*.corrupt` and ValTrainer starts fresh instead of crashing.
 
-[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.27.0...HEAD
+[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.28.0...HEAD
+[1.28.0]: https://github.com/idoraz1/ValTrainer/compare/v1.27.0...v1.28.0
 [1.27.0]: https://github.com/idoraz1/ValTrainer/compare/v1.26.0...v1.27.0
 [1.26.0]: https://github.com/idoraz1/ValTrainer/compare/v1.25.2...v1.26.0
 [1.25.2]: https://github.com/idoraz1/ValTrainer/compare/v1.25.1...v1.25.2
