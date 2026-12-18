@@ -118,6 +118,98 @@ public readonly record struct SfMicro(float Amp, float Theta)
 }
 
 /// <summary>
+/// Where the flick and micro heads appear, relative to the crosshair. Every head sits fully above the range floor
+/// (y = 0) with a margin: the old fixed pitch bands (micro down to −6° at 18 m) let a head that was a little below the
+/// crosshair land on or under the floor (Discord 1582823506088034476). The lowest pitch allowed comes from the eye
+/// height, the distance and the head radius, so it also holds when crouched.
+/// </summary>
+public static class SfPlace
+{
+    public const float FloorY = 0f;
+    /// <summary>Clear gap between the bottom of a head and the floor (m).</summary>
+    public const float FloorMargin = 0.25f;
+
+    /// <summary>The lowest pitch (deg) at which a head of <paramref name="radius"/> at <paramref name="dist"/> from
+    /// <paramref name="eye"/> clears the floor by <see cref="FloorMargin"/>.</summary>
+    public static float MinPitch(Vector3 eye, float dist, float radius) =>
+        Mathf.RadToDeg(Mathf.Asin(Mathf.Clamp((FloorY + radius + FloorMargin - eye.Y) / dist, -1f, 1f)));
+
+    static float Pitch(Vector3 dir) => Mathf.RadToDeg(Mathf.Asin(Mathf.Clamp(dir.Y, -1f, 1f)));
+
+    static (Vector3 Right, Vector3 Up) Basis(Vector3 fwd)
+    {
+        var right = fwd.Cross(Vector3.Up);
+        right = right.LengthSquared() < 1e-8f ? Vector3.Right : right.Normalized(); // straight up/down: any right works
+        return (right, right.Cross(fwd).Normalized());
+    }
+
+    /// <summary>Last resort (the crosshair is far from the window, e.g. on the floor): keep the yaw, lift the pitch
+    /// to <paramref name="minPitch"/>. The amplitude is then not exact; callers re-measure it.</summary>
+    static Vector3 LiftTo(Vector3 dir, float minPitch)
+    {
+        if (Pitch(dir) >= minPitch) return dir;
+        var flat = new Vector3(dir.X, 0, dir.Z);
+        flat = flat.LengthSquared() < 1e-8f ? Vector3.Forward : flat.Normalized();
+        float p = Mathf.DegToRad(minPitch);
+        return (flat * Mathf.Cos(p) + Vector3.Up * Mathf.Sin(p)).Normalized();
+    }
+
+    /// <summary>
+    /// Direction at exactly <paramref name="f"/>.Amp degrees from the crosshair, with elevation |φ|; the left/right and
+    /// up/down signs are randomized (mirroring) among those that keep the head inside a comfortable window and above
+    /// the floor.
+    /// </summary>
+    public static Vector3 Flick(Vector3 fwd, Vector3 eye, SfFlick f, Random rng)
+    {
+        var (right, up) = Basis(fwd);
+        float lo = Mathf.Max(-4f, MinPitch(eye, SensFinderConfig.FlickDist, SensFinderConfig.FlickRadius));
+        float a = Mathf.DegToRad(f.Amp);
+        int first = rng.Next(4);
+        float[] elevScale = { 1f, 0.5f, 0f };
+        foreach (float es in elevScale)
+        {
+            float e = Mathf.DegToRad(f.Elev * es);
+            for (int j = 0; j < 4; j++)
+            {
+                int k = (first + j) % 4;
+                float sx = (k & 1) == 0 ? 1 : -1, sy = (k & 2) == 0 ? 1 : -1;
+                var dir = (fwd * Mathf.Cos(a) + (right * (sx * Mathf.Cos(e)) + up * (sy * Mathf.Sin(e))) * Mathf.Sin(a)).Normalized();
+                float yaw = Mathf.RadToDeg(Mathf.Atan2(dir.X, -dir.Z)), pitch = Pitch(dir);
+                if (Mathf.Abs(yaw) <= 62f && pitch >= lo && pitch <= 16f) return dir;
+            }
+        }
+        // fallback: straight toward the middle of the window
+        var mid = PlayerView.Dir(0, 5);
+        var axis = fwd.Cross(mid);
+        var fb = axis.LengthSquared() < 1e-8f ? mid : fwd.Rotated(axis.Normalized(), a).Normalized();
+        return LiftTo(fb, lo);
+    }
+
+    /// <summary>Direction at exactly <paramref name="m"/>.Amp degrees from the crosshair at angle θ (signs mirrored at
+    /// random), kept in a comfortable band and above the floor; lifted only if no mirroring is above the floor.</summary>
+    public static Vector3 Micro(Vector3 fwd, Vector3 eye, SfMicro m, Random rng)
+    {
+        var (right, up) = Basis(fwd);
+        float lo = Mathf.Max(-6f, MinPitch(eye, SensFinderConfig.MicroDist, SensFinderConfig.MicroRadius));
+        float a = Mathf.DegToRad(m.Amp), th = Mathf.DegToRad(m.Theta);
+        float sx = rng.Next(2) == 0 ? 1 : -1, sy = rng.Next(2) == 0 ? 1 : -1;
+        Vector3 Dir(float sX, float sY) => (fwd * Mathf.Cos(a) + (right * (sX * Mathf.Cos(th)) + up * (sY * Mathf.Sin(th))) * Mathf.Sin(a)).Normalized();
+        Vector3? best = null;
+        foreach (var (x, y) in new[] { (sx, sy), (sx, -sy), (-sx, sy), (-sx, -sy) })
+        {
+            var d = Dir(x, y);
+            float p = Pitch(d);
+            if (p >= lo && p <= 18f) return d; // comfortable band (exact amplitude)
+            if (p >= lo && best == null) best = d; // too high but above the floor: still exact amplitude
+        }
+        return best ?? LiftTo(Dir(sx, 1), lo);
+    }
+
+    /// <summary>True when a head of <paramref name="radius"/> at <paramref name="pos"/> clears the floor by the margin.</summary>
+    public static bool AboveFloor(Vector3 pos, float radius) => pos.Y - radius >= FloorY + FloorMargin - 1e-3f;
+}
+
+/// <summary>
 /// A seeded A-D strafe trajectory (same rules as <see cref="TrackingMode"/> at the given tier: random direction changes,
 /// stops, short crouches, 34 m/s² decel), precomputed at 240 Hz so both settings see exactly the same motion.
 /// </summary>

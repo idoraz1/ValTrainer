@@ -8,6 +8,9 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+### Fixed
+- Sens Finder: the small red heads of the micro-adjustment test sometimes appeared on the floor or under it (reported on Discord), so you couldn't see or hit them. They were allowed a little too far below the crosshair for their distance. Every head now appears fully above the floor, standing or crouched.
+
 ## [1.27.0] - 2026-12-06
 
 ### Added
