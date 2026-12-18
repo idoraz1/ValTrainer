@@ -671,7 +671,8 @@ public partial class MenuScreen : ScreenBase
         Row("Scoped / ADS multiplier", () => $"{v.ZoomedSensMult.ToString("0.###", inv)} / {v.AdsSensMult.ToString("0.###", inv)}");
         Row("Enemy highlight", () => UiTheme.EnemyColorNames[Math.Clamp(app.EnemyColorIndex, 0, 3)], () => app.EnemyColor, () => app.EnemyColor,
             () => app.Settings.EnemyColorOverride >= 0 ? L.N("OVERRIDE") : null);
-        Row("Resolution", () => $"{v.ResX}×{v.ResY} · {L.T(Mode(app.WindowMode))} · #{app.Monitor + 1}");
+        Row("Resolution", () => $"{app.Resolution.X}×{app.Resolution.Y} · {L.T(Mode(app.WindowMode))} · #{app.Monitor + 1}",
+            tag: () => app.Settings.ResolutionOverride != null ? L.N("OVERRIDE") : null);
         Row("FPS cap / VSync", () => $"{(app.FpsCap <= 0 ? L.T("Unlimited") : app.FpsCap.ToString(inv))} / {L.T(app.VSync ? "On" : "Off")}");
         Row("Anti-aliasing", () => SettingsScreen.AaName(v.AntiAliasing));
         // the crosshair name is the player's: never translated

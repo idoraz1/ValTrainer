@@ -8,6 +8,9 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+### Added
+- Pick your resolution in Settings → Display (suggested on Discord): keep VALORANT's, or choose one of the common resolutions your monitor supports, including 4:3 and 16:10 ones like 1280×960, 1440×1080 and 1680×1050. In fullscreen, a resolution smaller than your monitor is stretched to fill the screen like VALORANT's stretched res, or shown with black bars when Letterbox is on (a new setting next to it, also VALORANT's by default). Your crosshair, HUD and sensitivity work the same at every resolution. A 4:3 or other resolution set in VALORANT is now used in fullscreen too.
+
 ## [1.27.0] - 2026-12-06
 
 ### Added

@@ -454,6 +454,48 @@ public partial class SettingsScreen : ScreenBase
         return d;
     }
 
+    // ---------------- resolution ----------------
+
+    static readonly Vector2I[] CommonResolutions =
+    {
+        new(1024, 768), new(1280, 720), new(1280, 800), new(1280, 960), new(1280, 1024), new(1366, 768), new(1440, 900),
+        new(1440, 1080), new(1600, 900), new(1600, 1024), new(1600, 1200), new(1680, 1050), new(1728, 1080), new(1920, 1080),
+        new(1920, 1200), new(1920, 1440), new(2560, 1080), new(2560, 1440), new(2560, 1600), new(3440, 1440), new(3840, 2160),
+    };
+
+    /// <summary>The resolutions offered on a monitor of <paramref name="screen"/> pixels: the common ones that fit, plus its own, smallest first.</summary>
+    internal static List<Vector2I> Resolutions(Vector2I screen) =>
+        CommonResolutions.Where(r => r.X <= screen.X && r.Y <= screen.Y).Append(screen).Distinct()
+            .OrderBy(r => r.X).ThenBy(r => r.Y).ToList();
+
+    /// <summary>"1280 × 960 · 4:3"; "· native" added for the monitor's own.</summary>
+    string ResName(Vector2I r)
+    {
+        string s = $"{r.X} × {r.Y} · {AspectName(r)}";
+        return r == DisplayServer.ScreenGetSize(App.Monitor) ? L.F($"{s} · native") : L.Raw(s);
+    }
+
+    static string AspectName(Vector2I r)
+    {
+        float a = (float)r.X / r.Y;
+        foreach (var (n, v) in new[] { ("4:3", 4f / 3f), ("5:4", 5f / 4f), ("16:10", 1.6f), ("16:9", 16f / 9f), ("21:9", 64f / 27f), ("32:9", 32f / 9f) })
+            if (Mathf.Abs(a - v) < 0.02f) return n;
+        // 1366×768, 3440×1440 …: the nearest named shape
+        return a < 1.7f ? (a < 1.45f ? "4:3" : "16:10") : a < 2.1f ? "16:9" : "21:9";
+    }
+
+    string? ResolutionNote()
+    {
+        var scr = DisplayServer.ScreenGetSize(App.Monitor);
+        var picked = Main.ParseResolution(St.ResolutionOverride);
+        if (App.WindowMode == 2)
+            return picked is { } w && (w.X > scr.X - 80 || w.Y > scr.Y - 100) ? L.N("Windowed: the window is cut to fit the monitor") : null;
+        if (App.RenderSize is { } rs)
+            return Mathf.Abs((float)rs.X / rs.Y - (float)scr.X / scr.Y) < 0.01f ? L.N("Scaled up to fill the screen")
+                : App.Letterbox ? L.N("Black bars keep its shape, like VALORANT's letterbox") : L.N("Stretched to fill the screen, like VALORANT");
+        return picked is { } o && (o.X > scr.X || o.Y > scr.Y) ? L.N("Bigger than this monitor: its own resolution is used") : null;
+    }
+
     // ---------------- middle column ----------------
 
     void BuildVideo(VBoxContainer v)
@@ -463,6 +505,24 @@ public partial class SettingsScreen : ScreenBase
         v.AddChild(Selector("Display mode",
             () => St.WindowModeOverride < 0 ? L.F($"Valorant ({L.T(WindowModes[Math.Clamp(App.Valorant.WindowMode, 0, 2)])})") : WindowModes[St.WindowModeOverride],
             d => { St.WindowModeOverride = Wrap(St.WindowModeOverride + d, -1, 2); App.ApplyDisplay(); }));
+        // resolution (suggested on Discord): VALORANT's, then the common ones that fit the monitor (4:3 / 16:10 / stretched ones too)
+        v.AddChild(Selector("Resolution",
+            () => St.ResolutionOverride is not { } ro ? L.F($"Valorant ({ResName(new Vector2I(App.Valorant.ResX, App.Valorant.ResY))})")
+                : Main.ParseResolution(ro) is { } r ? ResName(r) : L.Raw(ro),
+            d =>
+            {
+                var list = Resolutions(DisplayServer.ScreenGetSize(App.Monitor));
+                int i = Main.ParseResolution(St.ResolutionOverride) is { } cur ? list.IndexOf(cur) : -1;
+                if (i < 0 && St.ResolutionOverride != null) i = d > 0 ? -1 : list.Count; // a size not in this monitor's list: step from the ends
+                i = Wrap(i + d, -1, list.Count - 1);
+                St.ResolutionOverride = i < 0 ? null : $"{list[i].X}x{list[i].Y}";
+                App.ApplyDisplay();
+            },
+            note: ResolutionNote));
+        v.AddChild(Selector("Letterbox",
+            () => St.LetterboxOverride < 0 ? L.F($"Valorant ({L.T(App.Valorant.Letterbox ? "On" : "Off")})") : St.LetterboxOverride == 1 ? L.N("On") : L.N("Off"),
+            d => { St.LetterboxOverride = Wrap(St.LetterboxOverride + d, -1, 1); App.ApplyDisplay(); },
+            note: () => L.N("In fullscreen: on = black bars, off = stretched")));
         int monCount = Math.Max(1, DisplayServer.GetScreenCount());
         string MonName(int i) { var s = DisplayServer.ScreenGetSize(i); return $"#{i + 1} · {s.X}×{s.Y}"; }
         v.AddChild(Selector("Monitor",
