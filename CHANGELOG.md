@@ -10,6 +10,7 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ### Added
 - Playlists: build your own drill routines (2 to 15 drills in any order, from every category including the agent drills, with a length for deathmatch) on the new PLAYLISTS tab next to LOCK-IN, play them back to back with the same drill cards and results as a Lock-In, and share them with a short code that starts with VT- (paste a friend's code to add it; nothing starts until you press PLAY). Two example playlists are included.
+- 1v3 Clutch, a new aim drill (suggested on Discord): each round you track an enemy who strafes left and right in front of you (hold Mouse 1 on him), then flick to one who pops up 60–120° to your side and a last one 150–180° behind you, and tap them. It plays in a walled site room with the spike planted at your feet. Every flick is graded as a snap (a fast turn that covers most of the distance, then a small correction), a glide (a slow, steady turn you steer all the way in) or an overflick, right under your crosshair as it happens, so you can feel the difference between tracking and flicking. The results show your time on target, your wide and 180 flicks (hits and time to kill) and how many snaps, glides and overflicks you made, and the coach flags gliding when it keeps happening.
 
 ## [1.27.0] - 2026-12-06
 

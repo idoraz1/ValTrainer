@@ -29,6 +29,7 @@ public static class ModeRegistry
         () => new MicroshotDenseMode(),
         () => new TargetSwitchMode(),
         () => new PopupMode(),
+        () => new ClutchMode(), // v1.28 (suggested on Discord)
         () => new LongTapsMode(),
         () => new JumpPeekMode(),
         () => new JigglePeekMode(),

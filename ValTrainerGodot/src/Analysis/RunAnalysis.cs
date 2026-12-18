@@ -12,7 +12,7 @@ static class RunAnalysis
 {
     /// <summary>First sightings further off the crosshair than this aren't crosshair placement (= TrainingMode.SeenMaxDeg).</summary>
     const float SeenMaxDeg = 60f;
-    static readonly HashSet<string> StaticModes = new() { "flick", "spider", "gridshot", "microshot", "microshot_dense", "popup" };
+    static readonly HashSet<string> StaticModes = new() { "flick", "spider", "gridshot", "microshot", "microshot_dense", "popup", "clutch1v3" };
     static readonly HashSet<string> SpawnBotModes = new() { "strafebots", "counterstrafe", "switch", "strafeduel" };
     static readonly HashSet<string> SeenBotModes = new()
     {
@@ -45,6 +45,7 @@ static class RunAnalysis
         Flicks(p, m);
         SpeedTier(p, m);
         if (t.Mode == "tracking") Tracking(p, m);
+        if (t.Mode == "clutch1v3") Clutch(t, m);
         Crosshair(p, m);
         Movement(p, m);
         if (t.Mode is "spray_vandal" or "spray_phantom" or "spray_transfer") Spray(p, m);
@@ -304,6 +305,9 @@ static class RunAnalysis
                 if (f.FocusId != 0 && !abs.ContainsKey(f.FocusId))
                     abs[f.FocusId] = (p.Yaw[i] + f.FocusYaw, p.Pitch[i] + f.FocusPitch, f.FocusRadius);
             }
+            // 1v3 Clutch: only its flick targets (announced by target_spawn) are still; the strafer it tracks first isn't
+            HashSet<int>? only = t.Mode == "clutch1v3"
+                ? t.Events.Where(e => e.Kind == "target_spawn").Select(e => (int)e.A).ToHashSet() : null;
             var hitAt = new Dictionary<int, float>();
             var endAt = new Dictionary<int, float>();
             foreach (var e in t.Events)
@@ -332,7 +336,7 @@ static class RunAnalysis
                     int id = fr[i].FocusId;
                     int j = i;
                     while (j + 1 < p.N && fr[j + 1].FocusId == id) j++;
-                    if (id != 0 && i > 0 && abs.TryGetValue(id, out var a))
+                    if (id != 0 && i > 0 && (only == null || only.Contains(id)) && abs.TryGetValue(id, out var a))
                     {
                         var tr = new Trial { Id = id, T0 = p.Ft[i], TEnd = p.Ft[j], Static = true, AbsYaw = a.Yaw, AbsPitch = a.Pitch, R = a.R };
                         if (hitAt.TryGetValue(id, out var th)) { tr.THit = th; tr.TEnd = th; }
@@ -612,6 +616,31 @@ static class RunAnalysis
     // =====================================================================================================
     // A2. Tracking (frames with fire held)
     // =====================================================================================================
+
+    /// <summary>
+    /// 1v3 Clutch: the drill grades each flick's speed profile itself ("clutch_flick": A = ms from the start of the turn to
+    /// 90% of it, B = 0 snap / 1 glide / 2 overflick / 3 never got there) and sums its tracking parts ("clutch_track":
+    /// A = s on target, B = s of the part). Counts are kept so runs aggregate exactly (see <see cref="Agg"/>).
+    /// </summary>
+    static void Clutch(RunTelemetry t, Dictionary<string, float> m)
+    {
+        var fl = t.Events.Where(e => e.Kind == "clutch_flick").ToList();
+        if (fl.Count > 0)
+        {
+            m["clutch.n"] = fl.Count;
+            m["clutch.glides"] = fl.Count(e => (int)e.B == 1);
+            m["clutch.overflicks"] = fl.Count(e => (int)e.B == 2);
+            var mt = fl.Where(e => e.A > 0).Select(e => e.A).ToList();
+            if (mt.Count > 0) m["clutch.mt90_ms"] = Dsp.Median(mt);
+        }
+        var tr = t.Events.Where(e => e.Kind == "clutch_track").ToList();
+        float secs = tr.Sum(e => e.B);
+        if (secs > 0)
+        {
+            m["clutch.track_secs"] = secs;
+            m["clutch.track_on"] = tr.Sum(e => e.A);
+        }
+    }
 
     static void Tracking(Prep p, Dictionary<string, float> m, List<Reversal>? revs = null, List<LagStretch>? behind = null)
     {

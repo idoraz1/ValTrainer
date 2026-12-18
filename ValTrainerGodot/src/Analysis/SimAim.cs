@@ -36,7 +36,7 @@ public sealed class SimAim
     readonly Random rng;
     readonly Prm p;
     readonly string mode;
-    readonly bool sprayMode, transferMode, botMode, gridMode, sfMode;
+    readonly bool sprayMode, transferMode, botMode, gridMode, sfMode, mixMode;
     bool trackMode, staticTargets;   // mutable: the sens finder alternates static flick heads and a strafing target
     WeaponDef? weapon;
     readonly float userTapGap;       // "tapgap=" from the profile (wins over the gun's own rhythm)
@@ -204,6 +204,9 @@ public sealed class SimAim
             case "bot": botMode = true; staticTargets = trackMode = false; break;
             case "track": trackMode = true; staticTargets = botMode = false; break;
             case "spray": sprayMode = true; staticTargets = true; botMode = trackMode = false; break;
+            // drills that mix a strafing target (held trigger) with still ones (clicks), e.g. 1v3 Clutch: told apart like
+            // the sens finder's segments, by whether the current target moves
+            case "mix": mixMode = true; staticTargets = true; botMode = trackMode = false; break;
         }
     }
 
@@ -273,8 +276,8 @@ public sealed class SimAim
         float cy = view.ViewYaw, cp = view.ViewPitch;
         bool press = false;
 
-        // ---- sens finder: a target that starts moving is the tracking segment ----
-        if (sfMode && focus is { } sf)
+        // ---- sens finder / mixed drills: a target that starts moving is a tracking segment ----
+        if ((sfMode || mixMode) && focus is { } sf)
         {
             bool moved = sf.Id == sfLastId && dt > 0 && sf.Point.DistanceTo(sfLastPoint) / dt > 0.3f;
             if (sf.Id != sfLastId) { trackMode = false; staticTargets = true; }

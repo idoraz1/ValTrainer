@@ -426,6 +426,23 @@ static class Assess
                 new[] { "gridshot" },
                 L.F($"you waited {dwell:0} ms on the target before clicking"), unit: L.T("hits"));
 
+        // GLIDE (1v3 Clutch grades the speed profile of its 60–180° flicks: a slow turn steered all the way in vs a snap)
+        float glide = V(m, "clutch.glide_pct"), mt90 = V(m, "clutch.mt90_ms");
+        if (glide >= 30)
+            Add("GLIDE", Skill.Flicking, glide >= 50 ? 2 : 1, N(m, "clutch.n"), 20,
+                L.T("Gliding instead of flicking"),
+                float.IsNaN(mt90) ? L.F($"{glide:0}% of your wide and 180° flicks were glides")
+                    : L.F($"{glide:0}% of your wide and 180° flicks were glides ({mt90:0} ms median to cover 90% of a turn)"),
+                L.T("A glide is a slow, steady turn you steer all the way in. A flick is one fast snap that covers most of the distance, then a small correction — much quicker on big angles."),
+                new[]
+                {
+                    L.T("Commit to the snap: throw the arm toward the target and let it land a little short or long."),
+                    L.T("Fix the rest with one small wrist correction, then click."),
+                    L.T("If a 180 doesn't fit in one comfortable arm swipe, your sens may be too low for big turns."),
+                },
+                new[] { "clutch1v3", "flick" },
+                L.F($"{glide:0}% of your big flicks were glides"), unit: L.T("flicks"));
+
         // CURVED (path efficiency of the primary flick itself, so overshoot returns don't count as curvature)
         float etaP = V(m, "flick.eta_p"), endY = V(m, "flick.end_y_deg"), low = V(m, "flick.low_share");
         bool curved = etaP < .85f, lowEnd = endY < -r;

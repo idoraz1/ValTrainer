@@ -13,7 +13,7 @@ static class RunSummary
         "flick", "spider", "gridshot", "tracking", "strafebots", "peek", "counterstrafe", "peekduel", "siteclear", "flashmap", "deathmatch",
         "reaction", "spray_vandal", "spray_phantom", "microshot", "microshot_dense", "popup", "longtaps", "sheriff", "jumppeek", "jigglepeek", "peek_mix",
         "flashpeek", "recon", "smokeexec", "mobility", "chamber", "postplant", "retake", "anchor", "sound",
-        "switch", "operator", "spray_transfer", "strafeduel", "strafejump",
+        "switch", "operator", "spray_transfer", "strafeduel", "strafejump", "clutch1v3",
     };
 
     /// <summary>Summary for a run without enough data for any finding: what this mode needs, or that it doesn't feed the coach.</summary>
@@ -34,6 +34,7 @@ static class RunSummary
             "peek" => L.N("let a few bots peek you"),
             "counterstrafe" => L.N("stop and shoot a few times"),
             "strafejump" => L.N("cross the gap a few times and stop in cover"),
+            "clutch1v3" => L.N("play a few rounds: track the strafer, then flick to both pops"),
             "peekduel" or "siteclear" or "deathmatch" or "strafeduel" => L.N("get a few duels in"),
             "flashmap" => L.N("face a few flashes"),
             "reaction" => L.N("finish the trials"),
@@ -117,6 +118,16 @@ static class RunSummary
                 if (float.IsNaN(ms)) break;
                 float t = Bench.TierOf(ms, Bench.ReactMs);
                 return (L.F($"Your median reaction was {ms:0} ms over {V(m, "react.n"):0} trials ({Bench.RankUi(t)} level)"), t >= 1);
+            }
+            case "clutch1v3":
+            {
+                float tp = V(m, "clutch.track_pct"), mt = V(m, "clutch.mt90_ms"), g = V(m, "clutch.glide_pct");
+                if (float.IsNaN(tp) || float.IsNaN(mt)) break;
+                bool glides = g >= 30;
+                return (glides
+                    ? L.F($"You held the strafer {tp:0}% of the time; {g:0}% of your flicks were glides ({mt:0} ms median to cover 90% of a turn)")
+                    : L.F($"You held the strafer {tp:0}% of the time and snapped your flicks ({mt:0} ms median to cover 90% of a turn)"),
+                    !glides && tp >= 50);
             }
             case "flashmap":
             {
