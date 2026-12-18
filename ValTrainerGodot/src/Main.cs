@@ -45,6 +45,31 @@ public partial class Main : Node
     public bool VSync => Settings.VSyncOverride >= 0 ? Settings.VSyncOverride == 1 : Valorant.VSync;
     public int FpsCap => Settings.FpsCapOverride >= 0 ? Settings.FpsCapOverride : (int)Valorant.FrameRateLimit;
     public int Monitor => Math.Clamp(Settings.MonitorOverride >= 0 ? Settings.MonitorOverride : Valorant.MonitorIndex, 0, Math.Max(0, DisplayServer.GetScreenCount() - 1));
+    /// <summary>The resolution picked in Settings → Display, else VALORANT's.</summary>
+    public Vector2I Resolution => ParseResolution(Settings.ResolutionOverride) ?? new Vector2I(Valorant.ResX, Valorant.ResY);
+    /// <summary>Black bars (true) or stretched (false) when the resolution's aspect differs from the monitor's, like VALORANT's Letterbox.</summary>
+    public bool Letterbox => Settings.LetterboxOverride >= 0 ? Settings.LetterboxOverride == 1 : Valorant.Letterbox;
+    /// <summary>The size the whole game renders at, scaled to the window (a fullscreen mode at a resolution other than the
+    /// monitor's, e.g. 4:3 stretched); null = the window's own size. Set by <see cref="ApplyDisplay"/>.</summary>
+    public Vector2I? RenderSize { get; private set; }
+    bool devRenderSize; // dev --render-size owns the content scale
+
+    /// <summary>"1280x960" → 1280×960 (640×480 .. 16384×16384); anything else → null.</summary>
+    public static Vector2I? ParseResolution(string? wxh)
+    {
+        var p = wxh?.ToLowerInvariant().Split('x', '×');
+        return p is { Length: 2 } && int.TryParse(p[0].Trim(), out int w) && int.TryParse(p[1].Trim(), out int h)
+               && w is >= 640 and <= 16384 && h is >= 480 and <= 16384 ? new Vector2I(w, h) : null;
+    }
+
+    /// <summary>What a fullscreen mode renders at on a monitor of <paramref name="screen"/> pixels: the picked resolution, or
+    /// VALORANT's when it was read from its settings; null (= the monitor's own) when that is the monitor size or doesn't fit.</summary>
+    public Vector2I? FullscreenRenderSize(Vector2I screen)
+    {
+        var r = ParseResolution(Settings.ResolutionOverride);
+        if (r == null && Valorant.ResFromFile) r = new Vector2I(Valorant.ResX, Valorant.ResY);
+        return r is { } v && v != screen && v.X <= screen.X && v.Y <= screen.Y ? v : null;
+    }
 
     public override void _Ready()
     {
@@ -243,8 +268,11 @@ public partial class Main : Node
                 GetTree().Root.ContentScaleMode = Window.ContentScaleModeEnum.Viewport;
                 GetTree().Root.ContentScaleAspect = Window.ContentScaleAspectEnum.Keep;
                 GetTree().Root.ContentScaleSize = rs;
+                devRenderSize = true;
             }
             DisplayServer.WindowSetPosition(DisplayServer.ScreenGetPosition(Monitor) + new Vector2I(60, 60));
+            // Dev "--apply-display": apply the display settings (mode, resolution, monitor) like a normal start does.
+            if (CmdLine.Has("--apply-display")) ApplyDisplay();
         }
         msSetup = startupClock.ElapsedMilliseconds;
         if (loading != null) { loading.Progress = LoadAfterSetup; AfterFrame(StartupScreen); return; }
@@ -394,7 +422,9 @@ public partial class Main : Node
         DisplayServer.WindowSetVsyncMode(VSync ? DisplayServer.VSyncMode.Enabled : DisplayServer.VSyncMode.Disabled);
     }
 
-    /// <summary>Mirrors Valorant's display mode, resolution and monitor (overridable in Settings).</summary>
+    /// <summary>Mirrors Valorant's display mode, resolution and monitor (overridable in Settings). Fullscreen at a
+    /// resolution other than the monitor's renders the whole game at that size and scales it up: stretched, or with black
+    /// bars when <see cref="Letterbox"/> (VALORANT's 4:3 stretched / letterboxed). Windowed, the resolution is the window size.</summary>
     public void ApplyDisplay()
     {
         int mon = Monitor;
@@ -402,20 +432,38 @@ public partial class Main : Node
         DisplayServer.WindowSetCurrentScreen(mon);
         var screenPos = DisplayServer.ScreenGetPosition(mon);
         var screenSize = DisplayServer.ScreenGetSize(mon);
+        Vector2I? render = null;
         switch (WindowMode)
         {
             case 0:
                 DisplayServer.WindowSetMode(DisplayServer.WindowMode.ExclusiveFullscreen);
+                render = FullscreenRenderSize(screenSize);
                 break;
             case 1:
                 DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
+                render = FullscreenRenderSize(screenSize);
                 break;
             default:
-                var size = new Vector2I(Math.Min(Valorant.ResX, screenSize.X - 80), Math.Min(Valorant.ResY, screenSize.Y - 100));
+                var res = Resolution;
+                var size = new Vector2I(Math.Min(res.X, screenSize.X - 80), Math.Min(res.Y, screenSize.Y - 100));
                 DisplayServer.WindowSetSize(size);
                 DisplayServer.WindowSetPosition(screenPos + (screenSize - size) / 2);
                 break;
         }
+        if (devRenderSize) return;
+        // Everything (3D, HUD, crosshair, menus) lays out and renders at the render size: viewport sizes read by the
+        // crosshair / HUD scale and the camera aspect are that size, and the mouse look uses raw counts (ScreenRelative).
+        var root = GetTree().Root;
+        RenderSize = render;
+        if (render is { } rs)
+        {
+            root.ContentScaleMode = Window.ContentScaleModeEnum.Viewport;
+            root.ContentScaleAspect = Letterbox ? Window.ContentScaleAspectEnum.Keep : Window.ContentScaleAspectEnum.Ignore;
+            root.ContentScaleSize = rs;
+        }
+        else root.ContentScaleMode = Window.ContentScaleModeEnum.Disabled;
+        Log.Info($"display: mode {WindowMode}, monitor #{mon + 1} {screenSize.X}x{screenSize.Y}, " +
+                 (render is { } r2 ? $"rendering at {r2.X}x{r2.Y} ({(Letterbox ? "letterbox" : "stretched")})" : "native"));
     }
 
     double fpsLogT;

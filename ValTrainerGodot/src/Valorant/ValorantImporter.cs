@@ -103,6 +103,8 @@ public sealed class ValorantProfile
 
     // Video / GPU
     public int ResX = 1920, ResY = 1080;
+    /// <summary>ResX / ResY were read from VALORANT's GameUserSettings.ini (false = the 1920×1080 default).</summary>
+    public bool ResFromFile;
     public int WindowMode = 1;         // UE: 0 fullscreen, 1 windowed fullscreen, 2 windowed
     public int MonitorIndex;
     public bool VSync;
@@ -195,7 +197,7 @@ public static partial class ValorantImporter
         if (!ValidSens(p.Sensitivity)) { p.Sensitivity = 1f; p.SensFromFile = false; }
         if (!(p.ZoomedSensMult > 0.01f && p.ZoomedSensMult < 100f)) p.ZoomedSensMult = 1f;
         if (!(p.AdsSensMult > 0.01f && p.AdsSensMult < 100f)) p.AdsSensMult = p.ZoomedSensMult;
-        if (p.ResX < 640 || p.ResX > 16384 || p.ResY < 480 || p.ResY > 16384) { p.ResX = 1920; p.ResY = 1080; }
+        if (p.ResX < 640 || p.ResX > 16384 || p.ResY < 480 || p.ResY > 16384) { p.ResX = 1920; p.ResY = 1080; p.ResFromFile = false; }
         if (p.WindowMode is < 0 or > 3) p.WindowMode = 1;
         if (p.MonitorIndex < 0 || p.MonitorIndex > 16) p.MonitorIndex = 0;
         if (!(p.FrameRateLimit >= 0f && p.FrameRateLimit <= 1000f)) p.FrameRateLimit = 0f;
@@ -296,6 +298,7 @@ public static partial class ValorantImporter
     {
         p.ResX = GetI(g, "ResolutionSizeX", p.ResX);
         p.ResY = GetI(g, "ResolutionSizeY", p.ResY);
+        p.ResFromFile = g.ContainsKey("ResolutionSizeX") && g.ContainsKey("ResolutionSizeY");
         p.WindowMode = GetI(g, "FullscreenMode", p.WindowMode);
         p.MonitorIndex = GetI(g, "DefaultMonitorIndex", 0);
         p.VSync = GetB(g, "bUseVSync") ?? false;

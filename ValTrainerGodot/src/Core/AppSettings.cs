@@ -22,6 +22,11 @@ public sealed class AppSettings
     public int EnemyColorOverride = -1;
     public int WindowModeOverride = -1;
     public int MonitorOverride = -1;   // -1 = same monitor as Valorant
+    /// <summary>Settings → Display (suggested on Discord): the resolution as "WxH" (e.g. "1280x960"); null = VALORANT's.
+    /// In the fullscreen modes a resolution other than the monitor's is rendered at that size and stretched or letterboxed
+    /// like VALORANT (see Main.ApplyDisplay); windowed, it is the window size.</summary>
+    public string? ResolutionOverride;
+    public int LetterboxOverride = -1; // -1 Valorant, 0 off (stretched), 1 on (black bars)
     public int VSyncOverride = -1;     // -1 Valorant, 0 off, 1 on
     public int FpsCapOverride = -1;    // -1 Valorant, 0 unlimited, else cap
     public int Difficulty = 1;         // legacy (raylib build): 0 easy, 1 normal, 2 hard

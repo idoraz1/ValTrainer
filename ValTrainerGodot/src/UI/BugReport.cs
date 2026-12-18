@@ -189,7 +189,10 @@ public static class BugReport
         Add("crosshair_source", Valorant.CrosshairList.SourceText());
         Add("crosshair_list_count", Valorant.CrosshairList.All.Count.ToString(Inv));
         Add("valorant_import", v.Found ? "imported" : v.Status.ToString());
-        Add("valorant_resolution", $"{v.ResX}x{v.ResY}");
+        Add("valorant_resolution", $"{v.ResX}x{v.ResY}{(v.ResFromFile ? "" : " (default)")}{(v.Letterbox ? ", letterbox" : "")}");
+        Add("resolution_setting", (st.ResolutionOverride != null ? $"custom: {st.ResolutionOverride}" : "VALORANT") +
+            (st.LetterboxOverride >= 0 ? $", letterbox {(st.LetterboxOverride == 1 ? "on" : "off")}" : "") +
+            (app.RenderSize is { } rs ? $"; rendering at {rs.X}x{rs.Y} {(app.Letterbox ? "letterboxed" : "stretched")}" : "; native"));
         Add("valorant_anti_aliasing", SettingsScreen.AaName(v.AntiAliasing));
         Add("enemy_color", UiTheme.EnemyColorNames[Math.Clamp(app.EnemyColorIndex, 0, UiTheme.EnemyColorNames.Length - 1)]);
         Add("targets", $"{st.TargetStyle}, outlines {(st.Outlines ? "on" : "off")}");
