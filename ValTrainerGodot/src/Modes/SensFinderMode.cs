@@ -512,12 +512,13 @@ public sealed partial class SensFinderMode : TrainingMode
     void SpawnFlick()
     {
         var (f, _) = seq[flickIdx];
-        var dir = PlaceFlick(f);
+        var fwd = G.View.Forward;
+        var dir = SfPlace.Flick(fwd, G.View.Eye, f, rng);
         flickT.Position = G.View.Eye + dir * SensFinderConfig.FlickDist;
         flickT.SpawnTime = Now;
         flickT.Visible = true;
         focusId++;
-        amp = f.Amp;
+        amp = Mathf.RadToDeg(fwd.AngleTo(dir)); // == f.Amp unless the head had to be lifted off the floor
         rAng = Mathf.RadToDeg(Mathf.Atan2(flickT.Radius, SensFinderConfig.FlickDist));
         spawnAt = Now;
         d0 = prevFwd = G.View.Forward;
@@ -525,36 +526,6 @@ public sealed partial class SensFinderMode : TrainingMode
         onsetFound = false;
         misses = 0;
         trialLive = true;
-    }
-
-    /// <summary>
-    /// Direction at exactly <paramref name="f"/>.Amp degrees from the crosshair, with elevation |φ|; the left/right and
-    /// up/down signs are randomized (mirroring) among those that keep the head inside a comfortable window.
-    /// </summary>
-    Vector3 PlaceFlick(SfFlick f)
-    {
-        var fwd = G.View.Forward;
-        var right = fwd.Cross(Vector3.Up).Normalized();
-        var up = right.Cross(fwd).Normalized();
-        float a = Mathf.DegToRad(f.Amp);
-        int first = rng.Next(4);
-        float[] elevScale = { 1f, 0.5f, 0f };
-        foreach (float es in elevScale)
-        {
-            float e = Mathf.DegToRad(f.Elev * es);
-            for (int j = 0; j < 4; j++)
-            {
-                int k = (first + j) % 4;
-                float sx = (k & 1) == 0 ? 1 : -1, sy = (k & 2) == 0 ? 1 : -1;
-                var dir = (fwd * Mathf.Cos(a) + (right * (sx * Mathf.Cos(e)) + up * (sy * Mathf.Sin(e))) * Mathf.Sin(a)).Normalized();
-                float yaw = Mathf.RadToDeg(Mathf.Atan2(dir.X, -dir.Z)), pitch = Mathf.RadToDeg(Mathf.Asin(dir.Y));
-                if (Mathf.Abs(yaw) <= 62f && pitch >= -4f && pitch <= 16f) return dir;
-            }
-        }
-        // fallback: straight toward the middle of the window
-        var mid = PlayerView.Dir(0, 5);
-        var axis = fwd.Cross(mid);
-        return axis.LengthSquared() < 1e-8f ? PlayerView.Dir(G.View.ViewYaw + f.Amp, G.View.ViewPitch) : fwd.Rotated(axis.Normalized(), a).Normalized();
     }
 
     void EndTrial(bool hit)
@@ -624,19 +595,12 @@ public sealed partial class SensFinderMode : TrainingMode
     {
         var (m, _) = mseq[microIdx];
         var fwd = G.View.Forward;
-        var right = fwd.Cross(Vector3.Up).Normalized();
-        var up = right.Cross(fwd).Normalized();
-        float a = Mathf.DegToRad(m.Amp), th = Mathf.DegToRad(m.Theta);
-        float sx = rng.Next(2) == 0 ? 1 : -1, sy = rng.Next(2) == 0 ? 1 : -1;
-        Vector3 Dir(float sY) => (fwd * Mathf.Cos(a) + (right * (sx * Mathf.Cos(th)) + up * (sY * Mathf.Sin(th))) * Mathf.Sin(a)).Normalized();
-        var dir = Dir(sy);
-        float pitch = Mathf.RadToDeg(Mathf.Asin(Mathf.Clamp(dir.Y, -1, 1)));
-        if (pitch > 18f || pitch < -6f) dir = Dir(-sy); // keep the heads in a comfortable band (exact amplitude either way)
+        var dir = SfPlace.Micro(fwd, G.View.Eye, m, rng); // comfortable band, always above the floor
         microT.Position = G.View.Eye + dir * SensFinderConfig.MicroDist;
         microT.SpawnTime = Now;
         microT.Visible = true;
         focusId++;
-        mAmp = m.Amp;
+        mAmp = Mathf.RadToDeg(fwd.AngleTo(dir)); // == m.Amp unless the head had to be lifted off the floor
         mRAng = Mathf.RadToDeg(Mathf.Atan2(microT.Radius, SensFinderConfig.MicroDist));
         mSpawnAt = Now;
         d0 = prevFwd = fwd;

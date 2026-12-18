@@ -183,6 +183,13 @@ public partial class Main : Node
             GetTree().Quit(failures == 0 ? 0 : 1);
             return;
         }
+        if (Dev && args.Contains("--sf-spawncheck"))
+        {
+            // Dev self-test (works with --headless): every Sens Finder flick / micro head spawns fully above the floor.
+            int failures = Modes.SensFinderSpawnCheck.Run();
+            GetTree().Quit(failures == 0 ? 0 : 1);
+            return;
+        }
         if (Dev && args.Contains("--bugreport-test"))
         {
             // Dev self-test (works with --headless): bug report redaction, JSON shape and size limits.
