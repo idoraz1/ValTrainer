@@ -229,6 +229,9 @@ public static class Difficulty
     };
 
     public static readonly float[] StrafeBotTtk = { 1500, 1200, 950, 750, 600 };
+    /// <summary>1v3 Clutch: median pop → tap time (ms) of its 60–180° flicks, reaction and turn included (project estimates:
+    /// ≈250 ms reaction + a 200–350 ms snap + a correction and the click at Pro).</summary>
+    public static readonly float[] ClutchFlickTtk = { 1500, 1200, 1000, 850, 720 };
     public static readonly float[] PeekTtk = { 1060, 875, 720, 600, 505 };
     public static readonly float[] CounterStrafeTtk = { 1400, 1150, 950, 800, 680 };
     public static readonly float[] ReactionMs = { 9999, 265, 230, 200, 175 };

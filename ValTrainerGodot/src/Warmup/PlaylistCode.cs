@@ -48,6 +48,7 @@ public static class PlaylistCode
         "anchor:killjoy", "anchor:cypher", "anchor:deadlock", "anchor:vyse", "anchor:sage", "anchor:veto", "anchor:chamber",
         "postplant:viper",
         // append new drills below this line, never above
+        "clutch1v3", // 67 (v1.28)
     };
 
     static int IndexOf(string key) => Array.FindIndex(Table, t => t.Equals(key, StringComparison.OrdinalIgnoreCase));

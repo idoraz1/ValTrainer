@@ -38,7 +38,7 @@ internal sealed partial class ProgressEngine
     /// <summary>Drills that train a coach skill (weekly "train {skill} drills" challenge).</summary>
     public static IReadOnlyList<string> SkillDrills(string? skill) => skill switch
     {
-        "Flicking" => new[] { "flick", "spider", "popup" },
+        "Flicking" => new[] { "flick", "spider", "popup", "clutch1v3" },
         "Precision" => new[] { "microshot", "microshot_dense", "longtaps", "flick" },
         "Tracking" => new[] { "tracking", "strafebots" },
         "Reaction" => new[] { "reaction", "popup" },

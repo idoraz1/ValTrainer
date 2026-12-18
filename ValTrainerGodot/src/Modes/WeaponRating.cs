@@ -28,7 +28,7 @@ public static class WeaponRating
             "operator" => WeaponKind.Operator,
             "sheriff" => WeaponKind.Sheriff,
             "spray_phantom" => WeaponKind.Phantom,
-            "tracking" or "reaction" or "sensfinder" => WeaponKind.None,
+            "tracking" or "reaction" or "sensfinder" or "clutch1v3" => WeaponKind.None,
             "chamber" => arg == "tdf" ? WeaponKind.TourDeForce : WeaponKind.Headhunter,
             "mobility" => arg == "jett-op" ? WeaponKind.Operator : WeaponKind.Vandal,
             _ => WeaponKind.Vandal,
