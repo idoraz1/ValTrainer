@@ -118,7 +118,8 @@ function emailHtml(name: string, code: string): string {
   return `<div style="font-family:Segoe UI,Arial,sans-serif;max-width:560px;color:#111">
 <h2 style="margin:0 0 12px">Thank you for supporting ValTrainer, ${esc(name)}!</h2>
 <p>Your support keeps ValTrainer free and growing. As a thank-you, here is your <b>supporter code</b>. It unlocks every
-skin, level and variant, including skins added in future versions:</p>
+skin and room theme, including ones added in future versions. These are cosmetic extras only: everything that
+affects training is free for everyone.</p>
 <p style="font-family:Consolas,monospace;font-size:14px;background:#f2f2f2;padding:12px;word-break:break-all">${code}</p>
 <p><b>How to use it:</b> open ValTrainer → <b>Settings</b> → <b>About</b> → <b>Supporter code</b>, paste the code and press
 <b>APPLY</b>. It is checked on your PC (no account, no internet needed) and keeps working after updates.</p>
