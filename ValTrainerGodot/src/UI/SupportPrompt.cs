@@ -106,7 +106,7 @@ public partial class SupportPanel : Control
         });
         col.AddChild(Text(L.T("ValTrainer is free and open source, with no ads, no account and nothing tracked. It's made by one developer in their spare time."), 16, UiTheme.Text));
         col.AddChild(Text(L.T("If it helps your game, you can buy me a coffee. It keeps new drills, agents and fixes coming. Everything stays free either way."), 16, UiTheme.Dim));
-        col.AddChild(Text(L.T("As a thank-you, supporters unlock every skin at once, new ones too: Settings → About → Get my code, with the email you donated with. Skins can still be earned by playing."), 15, UiTheme.Accent));
+        col.AddChild(Text(L.T("As a thank-you, supporters get every skin and room theme at once, new ones too: Settings → About → Get my code, with the email you donated with. These are cosmetic only: every drill and coach feature is free for everyone, and all cosmetics can still be earned by playing."), 15, UiTheme.Accent));
         col.AddChild(new Control { CustomMinimumSize = new Vector2(0, 4 * k), MouseFilter = MouseFilterEnum.Ignore });
 
         var jars = new HBoxContainer();

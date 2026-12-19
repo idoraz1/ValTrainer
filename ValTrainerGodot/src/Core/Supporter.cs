@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 namespace ValTrainer.Core;
 
 /// <summary>
-/// Supporter codes: a thank-you for donating. A valid code unlocks every skin, level and variant, now and in future
+/// Supporter codes: a thank-you for donating. A valid code unlocks every cosmetic (skins, skin upgrade levels and variants, room themes; never a training feature), now and in future
 /// versions (<see cref="ValTrainer.Progression.Progress.IsUnlocked"/>). The code is an ECDSA P-256 signature over the supporter's name,
 /// made by the maintainer with tools/supporter/supporter_code.py (the private key never leaves the maintainer's PC) and
 /// checked here OFFLINE with the public key below: no server, no account, no network request. Entered in Settings →

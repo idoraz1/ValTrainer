@@ -358,7 +358,7 @@ public static class Progress
         if (!lines.TryGetValue(line, out var l)) return false;
         string id = variant != null ? ItemIds.Variant(line, variant) : ItemIds.Level(line, level);
         if (!table.ContainsKey(id)) return false;
-        if (DevUnlockAll || ValTrainer.Core.Supporter.Active) return true; // a supporter code: every skin, level and variant
+        if (DevUnlockAll || ValTrainer.Core.Supporter.Active) return true; // a supporter code: every cosmetic (skin, skin level, variant); never a training feature
         if (devLockAll) return IsFreeItem(id);
         if (file.Unlocked.ContainsKey(id)) return true;
         if (Blocker(l, level, variant) != null) return false;

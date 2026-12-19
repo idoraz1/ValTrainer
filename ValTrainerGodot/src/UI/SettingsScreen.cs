@@ -1056,7 +1056,7 @@ public partial class SettingsScreen : ScreenBase
         return row;
     }
 
-    /// <summary>Supporter code (Core/Supporter.cs): paste, APPLY; a valid code unlocks every skin, now and in future versions.
+    /// <summary>Supporter code (Core/Supporter.cs): paste, APPLY; a valid code unlocks every cosmetic (skins, skin levels and variants, room themes), now and in future versions. Cosmetic only: no training feature is ever locked.
     /// Checked offline; the code is kept in the settings file.</summary>
     SettingRow SupporterRow()
     {
@@ -1064,8 +1064,8 @@ public partial class SettingsScreen : ScreenBase
         var row = new SettingRow
         {
             K = k, Label = "Supporter code", Stacked = stacked,
-            Note = () => Supporter.Current is { } sp ? L.F($"Thank you, {sp.Name}! Every skin is unlocked, new ones too")
-                : string.IsNullOrWhiteSpace(St.SupporterCode) ? L.N("Supporters get a code that unlocks every skin, new ones too: paste it here, or use Get my code below")
+            Note = () => Supporter.Current is { } sp ? L.F($"Thank you, {sp.Name}! Every skin and room theme is unlocked, new ones too")
+                : string.IsNullOrWhiteSpace(St.SupporterCode) ? L.N("Supporters get a code that unlocks every skin and room theme, new ones too (cosmetic only, all training is free): paste it here, or use Get my code below")
                 : L.N("This code isn't valid: paste the whole code"),
         };
         var box = HBox(8 * k);

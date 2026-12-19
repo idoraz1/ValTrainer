@@ -971,7 +971,7 @@
   "As a drill shows it": [
     "src/UI/SkinPicker.cs:673"
   ],
-  "As a thank-you, supporters unlock every skin at once, new ones too: Settings → About → Get my code, with the email you donated with. Skins can still be earned by playing.": [
+  "As a thank-you, supporters get every skin and room theme at once, new ones too: Settings → About → Get my code, with the email you donated with. These are cosmetic only: every drill and coach feature is free for everyone, and all cosmetics can still be earned by playing.": [
     "src/UI/SupportPrompt.cs:109"
   ],
   "As in your mouse software, for your sens history": [
@@ -8869,7 +8869,7 @@
   "Supporter code": [
     "src/UI/SettingsScreen.cs:1066"
   ],
-  "Supporters get a code that unlocks every skin, new ones too: paste it here, or use Get my code below": [
+  "Supporters get a code that unlocks every skin and room theme, new ones too (cosmetic only, all training is free): paste it here, or use Get my code below": [
     "src/UI/SettingsScreen.cs:1068"
   ],
   "SURE": [
@@ -9000,7 +9000,7 @@
   "Tethers sent / placed": [
     "src/Modes/Agents/DuelistKits.cs:937"
   ],
-  "Thank you, {0}! Every skin is unlocked, new ones too": [
+  "Thank you, {0}! Every skin and room theme is unlocked, new ones too": [
     "src/UI/SettingsScreen.cs:1067"
   ],
   "That doesn't look like an email address": [

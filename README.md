@@ -16,6 +16,8 @@ Windows 10/11 · free and open source · English, Français, Español, Portuguê
 
 **Support:** ValTrainer is free, with no ads in the app and no account. If it helps your game, you can
 [buy me a coffee](https://buymeacoffee.com/idoraz1) or support it on [Ko-fi](https://ko-fi.com/idoraz1).
+Supporters get cosmetic extras (every skin and room theme at once); everything that affects training is free for
+everyone, and every cosmetic can also be earned by playing.
 
 | | |
 |---|---|

@@ -8,6 +8,9 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+### Changed
+- Clearer supporter wording in Settings → About and the Support panel: a supporter code unlocks cosmetics only (every skin and room theme, new ones too). Nothing changes in what it unlocks: every drill, difficulty and coach feature has always been free for everyone, and every cosmetic can still be earned by playing.
+
 ## [1.28.0] - 2026-12-18
 
 ### Added
