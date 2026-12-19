@@ -120,7 +120,7 @@ public sealed class AppSettings
     public string? LastSeenVersion;    // version whose "What's new" was shown (or that was installed fresh)
 
     // ---- support reminders (see SupportPrompt) ----
-    public string? SupporterCode;       // Settings → About: a supporter code unlocks every skin (Core/Supporter.cs, checked offline)
+    public string? SupporterCode;       // Settings → About: a supporter code unlocks every cosmetic, never training (Core/Supporter.cs, checked offline)
     public bool SupportReminders = true; // the "Support ValTrainer" panel may show on its own (first launch, then now and then)
     public long SupportLastShown;      // unix seconds (UTC) it last showed on its own, 0 = never
     public int SupportLaunches;        // launches since then

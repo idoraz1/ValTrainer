@@ -133,7 +133,7 @@ async function sendEmail(to: string, name: string, code: string): Promise<string
     bcc: env("NOTIFY_EMAIL") ? [{ email: env("NOTIFY_EMAIL") }] : undefined,
     subject: "Your ValTrainer supporter code",
     htmlContent: emailHtml(name, code),
-    textContent: `Thank you for supporting ValTrainer, ${name}!\n\nYour supporter code (unlocks every skin, now and in future versions):\n\n${code}\n\nOpen ValTrainer -> Settings -> About -> Supporter code, paste it and press APPLY.`,
+    textContent: `Thank you for supporting ValTrainer, ${name}!\n\nYour supporter code (unlocks every skin and room theme, now and in future versions; cosmetic only, all training stays free for everyone):\n\n${code}\n\nOpen ValTrainer -> Settings -> About -> Supporter code, paste it and press APPLY.`,
   };
   const r = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",

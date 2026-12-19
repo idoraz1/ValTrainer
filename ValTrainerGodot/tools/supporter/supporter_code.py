@@ -2,7 +2,7 @@
 """
 ValTrainer supporter codes (dev tool for the maintainer; lives outside the Godot project).
 
-A supporter code unlocks every skin, level and variant, now and in future versions (Settings -> About -> Supporter code).
+A supporter code unlocks every cosmetic (skins, skin levels and variants, room themes; never a training feature), now and in future versions (Settings -> About -> Supporter code).
 It is an ECDSA P-256 signature over the supporter's name: the game checks it offline with the PUBLIC key built into
 src/Core/Supporter.cs, so there is no server, no account and no network request. The PRIVATE key stays on the maintainer's
 PC (default: Desktop\\ValTrainer-support\\supporter-key\\) and must never be committed. Back it up: without it no new codes
