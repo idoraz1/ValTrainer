@@ -18,6 +18,8 @@ public partial class ThemePicker : Control
     readonly List<ThemeCard> cards = new();
     int focus;
     bool done;
+    /// <summary>Nine themes: three rows of three.</summary>
+    const int Cols = 3;
 
     ThemePicker(float k, Action? changed)
     {
@@ -56,11 +58,11 @@ public partial class ThemePicker : Control
         col.AddThemeConstantOverride("separation", (int)(12 * k));
         panel.AddChild(col);
 
-        var grid = new GridContainer { Columns = 4 };
+        var grid = new GridContainer { Columns = Cols };
         grid.AddThemeConstantOverride("h_separation", (int)(12 * k));
         grid.AddThemeConstantOverride("v_separation", (int)(12 * k));
         col.AddChild(grid);
-        float cardH = Mathf.Clamp((vs.Y / k - 330f) / 2f, 170f, 250f);
+        float cardH = Mathf.Clamp((vs.Y / k - 330f) / 3f, 150f, 250f);
         var chosen = RoomThemes.Chosen;
         foreach (var t in RoomThemes.All)
         {
@@ -134,8 +136,8 @@ public partial class ThemePicker : Control
                 break;
             case Key.Left or Key.A: Focus(focus - 1); break;
             case Key.Right or Key.D: Focus(focus + 1); break;
-            case Key.Up or Key.W: Focus(focus - 4); break;
-            case Key.Down or Key.S: Focus(focus + 4); break;
+            case Key.Up or Key.W: Focus(focus - Cols); break;
+            case Key.Down or Key.S: Focus(focus + Cols); break;
             case Key.Enter or Key.KpEnter or Key.Space:
                 if (key.Echo) break;
                 if (cards[focus].Unlocked) UiTheme.ClickSound();
@@ -219,7 +221,7 @@ public partial class ThemeCard : BaseButton
     public static void DrawPreview(CanvasItem ci, Rect2 r, Theme th, Color enemy)
     {
         var (top, hor) = SkyBase(th.Hdri);
-        Color skyTop = Grade(top, th), skyHor = Grade(hor, th);
+        Color skyTop = th.Plain ? th.PlainSky : Grade(top, th), skyHor = th.Plain ? th.PlainSky : Grade(hor, th);
         float x0 = r.Position.X, y0 = r.Position.Y, w = r.Size.X, h = r.Size.Y;
         float horizon = y0 + h * 0.5f;
         // sky: vertical gradient
@@ -242,8 +244,8 @@ public partial class ThemeCard : BaseButton
         ci.DrawColoredPolygon(new[] { new Vector2(x0 + w, horizon - h * 0.02f), new Vector2(fx + fw, baseTop), new Vector2(fx + fw, horizon), new Vector2(x0 + w, horizon + h * 0.04f) }, th.Base.Tint);
         // back-wall stripe and floor distance lines
         float lw = Mathf.Max(1f, h * 0.012f);
-        ci.DrawRect(new Rect2(fx, wallTop + (horizon - wallTop) * 0.45f, fw, lw), th.Marking);
-        for (int i = 1; i <= 3; i++)
+        if (!th.Plain) ci.DrawRect(new Rect2(fx, wallTop + (horizon - wallTop) * 0.45f, fw, lw), th.Marking);
+        for (int i = 1; i <= 3 && !th.Plain; i++)
         {
             float y = horizon + (y0 + h - horizon) * (i * i) / 12f;
             ci.DrawRect(new Rect2(x0, y, w, lw * (1 + i * 0.4f)), th.Marking);

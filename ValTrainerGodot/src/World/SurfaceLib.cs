@@ -75,6 +75,8 @@ public static class SurfaceLib
     {
         bool lite = Lite;
         if (surfaces.TryGetValue((s, lite), out var cached)) return cached;
+        if (s.Tex == "") // no texture: one even colour (the Clean room)
+            return surfaces[(s, lite)] = new StandardMaterial3D { AlbedoColor = s.Tint, Roughness = 1f, MetallicSpecular = 0f };
         var shader = lite ? liteShader ??= LiteShader()
                           : surfaceShader ??= GD.Load<Shader>(ShaderDir + "surface.gdshader");
         string dir = $"res://assets/textures/{s.Tex}/{s.Tex}";

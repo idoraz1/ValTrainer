@@ -1349,15 +1349,15 @@ public static class CultureCheck
     {
         var all = ValTrainer.World.RoomThemes.All;
         var enemies = ValTrainer.UI.UiTheme.EnemyColors;
-        Check("room themes: 8 themes, unique lowercase keys, the first is the default",
-            all.Count == 8 && all.Select(t => t.Key).Distinct().Count() == all.Count && all.All(t => ItemIds.IsToken(t.Key))
+        Check("room themes: 9 themes, unique lowercase keys, the first is the default",
+            all.Count == 9 && all.Select(t => t.Key).Distinct().Count() == all.Count && all.All(t => ItemIds.IsToken(t.Key))
             && all[0].Key == ValTrainer.World.RoomThemes.DefaultKey && all[0].Look == ValTrainer.World.Themes.Range,
             string.Join(",", all.Select(t => t.Key)));
         var paid = all.Where(t => !t.Free).ToList();
-        Check("room themes: DEFAULT and DARK free from the start; the others unlock at rising levels between 2 and 30",
+        Check("room themes: DEFAULT, DARK and CLEAN free from the start; the others unlock at rising levels between 2 and 30",
             ValTrainer.World.RoomThemes.Get("default")?.Free == true && ValTrainer.World.RoomThemes.Get("dark")?.Free == true
-            && all.Count(t => t.Free) == 2 && paid.All(t => t.Level is >= 2 and <= 30)
-            && paid.Zip(paid.Skip(1)).All(p => p.Second.Level > p.First.Level) && all.Take(2).All(t => t.Free),
+            && ValTrainer.World.RoomThemes.Get("clean")?.Free == true && all.Count(t => t.Free) == 3 && paid.All(t => t.Level is >= 2 and <= 30)
+            && paid.Zip(paid.Skip(1)).All(p => p.Second.Level > p.First.Level) && all.Take(3).All(t => t.Free),
             string.Join(",", all.Select(t => $"{t.Key}={t.Level}")));
 
         // every theme builds a full training room (quality 0 and 2) with the same solids as the default

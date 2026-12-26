@@ -105,6 +105,7 @@ sealed class WorldBuilder
         float baseH = grounded && tall ? Mathf.Min(th.BaseH, h * 0.3f) : 0f;
         var faces = Faces.All;
         if (grounded) faces &= ~Faces.NegY;
+        if (th.Plain) { batch.Box(M(th.Wall), b, faces); return; } // no wainscot, cap or stripe
         if (capH > 0) faces &= ~Faces.PosY;
         batch.Box(M(th.Wall), b, faces);
 
@@ -144,6 +145,7 @@ sealed class WorldBuilder
         float t = Mathf.Clamp(Mathf.Min(s.X, Mathf.Min(s.Y, s.Z)) * 0.07f, 0.05f, 0.11f);
         float ins = Mathf.Min(0.03f, t * 0.4f);
         var keep = Grounded(b) ? Faces.All & ~Faces.NegY : Faces.All;
+        if (th.Plain) { batch.Box(M(body), b, keep); return; } // one flat block, no frame
         var col = Jitter(0.06f);
         var mn = b.Min; var mx = b.Max;
         // The body's top sits just under the frame rim (4 mm, avoids z-fighting with the rim's top faces): a 3 cm recess
@@ -380,6 +382,7 @@ sealed class WorldBuilder
 
     public void RangeDressing(float halfWidth, float front, float back)
     {
+        if (th.Plain) return; // CLEAN: nothing painted or mounted anywhere
         // the room theme's paint (Themes.Range = the classic orange / yellow / white); glowing on NEON GRID
         StandardMaterial3D Paint(Color c, float rough) => th.MarkingGlow > 0 ? SurfaceLib.Glow(c, th.MarkingGlow) : SurfaceLib.Flat(c, rough);
         var orange = th.Marking == RangeOrange.AlbedoColor && th.MarkingGlow <= 0 ? RangeOrange : Paint(th.Marking, 0.6f);

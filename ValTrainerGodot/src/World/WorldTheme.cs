@@ -80,6 +80,11 @@ public sealed record Theme
     /// <summary>Glowing grid lines on the floor and walls (NEON GRID); null = none.</summary>
     public Color? Grid { get; init; }
     public float GridGlow { get; init; } = 2.2f;
+    /// <summary>A plain room (CLEAN): flat walls, floor and sky with no lines, distance labels, wall bands, seams, light
+    /// panels, hills or crate frames: nothing but the targets and the drill's own cover.</summary>
+    public bool Plain { get; init; }
+    /// <summary>Colour of the flat sky of a <see cref="Plain"/> room.</summary>
+    public Color PlainSky { get; init; } = new(0.7f, 0.72f, 0.75f);
     /// <summary>Body colour of the VALORANT-look aim targets in this room; null = the standard dark body. Dark rooms use a
     /// light body so the whole target reads against the wall, not only its outline.</summary>
     public Color? TargetBody { get; init; }

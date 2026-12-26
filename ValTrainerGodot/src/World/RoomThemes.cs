@@ -23,7 +23,7 @@ public sealed record RoomTheme(string Key, string Name, string Blurb, int Level,
 /// against the main wall (WCAG ratio ≥ <see cref="MinBodyWall"/>), and every surface behind targets is either far from the
 /// body or far from every enemy highlight colour (≥ <see cref="MinEdge"/>), so a target always has a luminance edge. Dark
 /// rooms therefore use a light target body (<see cref="Theme.TargetBody"/>) instead of the dark default.</para>
-/// <para>Unlocks: DEFAULT and DARK are free; the others need an account level (the same levels as the gun skins'
+/// <para>Unlocks: DEFAULT, DARK and CLEAN are free; the others need an account level (the same levels as the gun skins'
 /// progression, <see cref="Progress.Level"/>). A supporter code or the dev <c>--progress-unlock-all</c> unlocks all.
 /// A locked choice is kept (it shows DEFAULT until it unlocks). Dev: <c>--roomtheme key</c> forces a theme (screenshots).</para>
 /// </summary>
@@ -53,6 +53,24 @@ public static class RoomThemes
             Marking = new Color(0.6f, 0.3f, 0.12f), Tick = new Color(0.55f, 0.47f, 0.18f), Lane = new Color(0.3f, 0.32f, 0.36f),
             Pad = new Color(0.1f, 0.1f, 0.12f), Flood = new Color(0.55f, 0.6f, 0.7f), FloodGlow = 0.45f,
             TargetBody = C(168, 174, 186),
+        };
+    }
+
+    /// <summary>Flat grey walls, floor and sky with nothing drawn on them: the free pick for players who find the lines and
+    /// the scenery distracting (Discord suggestion). Cover stays a clearly darker grey, so drills with crates and corners
+    /// play the same.</summary>
+    static Theme CleanRoom()
+    {
+        var r = Themes.Range;
+        Surface Flat(Color c) => new("", c); // no texture: one even colour
+        return r with
+        {
+            Key = "range_clean", Plain = true, PlainSky = C(178, 182, 188), Mountains = false,
+            Ground = C(128, 131, 136), SunDisc = 0f, SunColor = new Color(1f, 1f, 1f), SunEnergy = 0.55f,
+            Ambient = 1f, AmbientColor = new Color(0.78f, 0.8f, 0.83f), Saturation = 1.05f, Contrast = 1f, FogDensity = 0f,
+            Floor = Flat(C(128, 131, 136)), Wall = Flat(C(172, 176, 182)), Base = Flat(C(172, 176, 182)), Cap = Flat(C(172, 176, 182)),
+            Trim = Flat(C(110, 114, 121)), Elevated = Flat(C(110, 114, 121)), Cover = Flat(C(146, 151, 159)), CoverFrame = Flat(C(146, 151, 159)),
+            GroundSurf = Flat(C(128, 131, 136)), Roof = Flat(C(110, 114, 121)), FloodGlow = 0f,
         };
     }
 
@@ -188,6 +206,7 @@ public static class RoomThemes
     {
         new(DefaultKey, L.N("Default"), L.N("The classic bright range"), 1, Themes.Range),
         new("dark", L.N("Dark"), L.N("Dark grey walls, a night sky, low glare"), 1, Dark()),
+        new("clean", L.N("Clean"), L.N("Flat walls and sky: no lines, no scenery"), 1, CleanRoom()),
         new("contrast", L.N("High Contrast"), L.N("Flat pale walls, black cover: targets pop"), 3, HighContrast()),
         new("midnight", L.N("Midnight"), L.N("Deep blue walls under a night sky"), 5, Midnight()),
         new("concrete", L.N("Concrete"), L.N("Grey concrete under a soft overcast sky"), 8, Concrete()),

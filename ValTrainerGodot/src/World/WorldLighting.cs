@@ -66,8 +66,17 @@ public static class WorldLighting
             env.AmbientLightColor = amb;
         }
 
-        // The sun sits where the panorama's sun is, after the sky rotation.
-        var sunDir = (new Basis(Vector3.Up, yaw).Inverse() * Hdris.Sun(th.Hdri)).Normalized();
+        if (th.Plain)
+        {
+            // one flat colour behind the walls: no clouds, sun or horizon (and no panorama to sample)
+            env.BackgroundMode = Godot.Environment.BGMode.Color;
+            env.BackgroundColor = th.PlainSky;
+            env.ReflectedLightSource = Godot.Environment.ReflectionSource.Disabled;
+        }
+
+        // The sun sits where the panorama's sun is, after the sky rotation. A plain room's light comes from almost straight
+        // above: the high walls would otherwise throw a long shadow edge across the floor.
+        var sunDir = th.Plain ? new Vector3(0.1f, 1f, 0.14f).Normalized() : (new Basis(Vector3.Up, yaw).Inverse() * Hdris.Sun(th.Hdri)).Normalized();
         var sun = new DirectionalLight3D
         {
             Name = "Sun",
@@ -159,6 +168,7 @@ public static class WorldLighting
         for (int i = 0; i < 7; i++) env.SetGlowLevel(i, 0f);
         env.SetGlowLevel(1, 0.5f); env.SetGlowLevel(2, 1f); env.SetGlowLevel(4, 0.6f);
         RenderingServer.EnvironmentGlowSetUseBicubicUpscale(q >= 2);
+        if (th.Plain) env.FogEnabled = false;
         if (q == 0)
         {
             env.FogAerialPerspective = 0f;   // aerial perspective re-samples the sky per pixel (~0.3 ms)
@@ -166,7 +176,7 @@ public static class WorldLighting
         }
 
         // ---- ambient occlusion / GI ----
-        env.SsaoEnabled = q >= 1;
+        env.SsaoEnabled = q >= 1 && !th.Plain; // flat walls: no dark corner lines
         env.SsaoRadius = 1.2f;
         env.SsaoIntensity = 1.6f;
         env.SsaoPower = 1.4f;
