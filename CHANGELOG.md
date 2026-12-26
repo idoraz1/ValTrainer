@@ -11,6 +11,9 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 ### Added
 - Shooting through walls on the maps. Wooden crates let every gun through, thin stone walls stop pistols like the Classic, and metal containers only give way to the strongest guns (Sheriff, Guardian, Operator, Ares, Odin). Thick walls and floors stop everything. An enemy behind a wall takes less damage, and less the thicker the wall is. A bullet hole without sparks means your shot went through. How thick a wall may be and how much damage is lost are our own estimates, because Riot doesn't publish them. The training rooms haven't changed.
 
+### Changed
+- The maps have a warmer look: dark corners are easier to read, and sunlit walls are a little warmer against cooler shade. It costs no measurable FPS.
+
 ## [1.29.0] - 2026-12-26
 
 ### Added

@@ -36,6 +36,7 @@ public partial class EnvPerfProbe : Node
         if (cam != null && !cam.Current) cam.MakeCurrent();
         if (EnvDev.Has("nobots") && GetParent()?.GetParent()?.GetNodeOrNull<Node3D>("ModeWorld") is { Visible: true } mw) mw.Visible = false;
         if (cam != null && EnvDev.Has("flashtest")) FlashTest();
+        if (cam != null && EnvDev.Shot != null && EnvDev.Cams.Length > 0) Shots();
         if (!Log) return;
 
         var rid = GetViewport().GetViewportRid();
@@ -50,6 +51,41 @@ public partial class EnvPerfProbe : Node
         double proc = Performance.GetMonitor(Performance.Monitor.TimeProcess) * 1000, phys = Performance.GetMonitor(Performance.Monitor.TimePhysicsProcess) * 1000;
         GD.Print($"[env] q={Quality} fps={frames / t:0} gpu={gpu / frames:0.00}ms cpu={cpu / frames:0.00}ms process={proc:0.00}ms physics={phys:0.00}ms draws={draws} prims={prims} res={size.X}x{size.Y}");
         t = 0; gpu = 0; cpu = 0; frames = 0;
+        if (EnvDev.Has("gradeab") && GetParent().GetNodeOrNull<WorldEnvironment>("Env")?.Environment is { } env)
+        {
+            // Film look off and on every 2 s in one run: its cost without the noise between two runs.
+            bool on = env.AdjustmentColorCorrection != null;
+            env.AdjustmentColorCorrection = on ? null : MapGrade.Table;
+            GD.Print($"[gradeab] next: {(on ? "off" : "on")}");
+        }
+    }
+
+    int shotStep;
+    double shotAt = 2.5;
+    Texture? grade;
+
+    /// <summary>"--envshot": at every "--envcam" one picture as the map looks, then one without its film look.</summary>
+    void Shots()
+    {
+        if (age < shotAt) return;
+        var env = GetViewport().World3D.Environment ?? GetParent().GetNodeOrNull<WorldEnvironment>("Env")?.Environment;
+        int i = shotStep / 2;
+        if (i >= EnvDev.Cams.Length) { GetTree().Quit(); return; }
+        bool plain = shotStep % 2 == 1;
+        EnvDev.Save(GetViewport(), $"{i}_{(plain ? "before" : "after")}");
+        if (env != null)
+        {
+            if (!plain) { grade = env.AdjustmentColorCorrection; env.AdjustmentColorCorrection = null; }
+            else env.AdjustmentColorCorrection = grade;
+        }
+        shotStep++;
+        if (plain && shotStep / 2 < EnvDev.Cams.Length)
+        {
+            var c = EnvDev.Cams[shotStep / 2];
+            cam!.GlobalPosition = new Vector3(c[0], c[1], c[2]);
+            cam.GlobalRotationDegrees = new Vector3(c[4], -c[3], 0);
+        }
+        shotAt = age + 0.4;
     }
 
     void FlashTest()

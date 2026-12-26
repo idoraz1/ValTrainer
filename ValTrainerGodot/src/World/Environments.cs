@@ -84,13 +84,13 @@ public static class Environments
         ValTrainer.Game.Fx.FlashOrb.Prewarm(root, map.StartFeet + new Vector3(0, -1.2f, -4f));
         wb.Backdrop(buildings: th.Buildings && !EnvDev.Has("nodecor"));
         wb.Commit();
-        Finish(root, th, quality, wb.Bounds);
+        Finish(root, th, quality, wb.Bounds, map: true);
         return new Built(root, solid);
     }
 
-    static void Finish(Node3D root, Theme th, int quality, Aabb bounds)
+    static void Finish(Node3D root, Theme th, int quality, Aabb bounds, bool map = false)
     {
-        WorldLighting.Build(root, th, quality, bounds, EnvDev.SkyYaw);
+        WorldLighting.Build(root, th, quality, bounds, EnvDev.SkyYaw, map);
         if (EnvDev.Perf || EnvDev.Cam != null) root.AddChild(new EnvPerfProbe { Quality = quality, Log = EnvDev.Perf, Cam = EnvDev.Cam });
     }
 }

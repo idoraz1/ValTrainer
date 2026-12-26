@@ -176,20 +176,20 @@ public partial class FxWorld : Node3D
     public void Pierce(Vector3 pos, Vector3 normal, Color surface)
     {
         normal = normal.LengthSquared() > 1e-6f ? normal.Normalized() : Vector3.Up;
-        Hole(pos, normal);
+        Hole(pos, normal, 1.6f, 0.24f); // easy to see: it tells you the wall can be shot through (deep: crate planks sit behind the frame)
         Burst(dust[nDust], new Transform3D(Around(normal), pos + normal * 0.01f), surface, 1f, 0.4f, 0.5f, 0.1f); // small: it must not hide the enemy behind it
         nDust = (nDust + 1) % dust.Count;
     }
 
     /// <summary>Only the bullet-hole decal of an impact (skin Bullet FX draw their own sparks and flash).</summary>
-    public void Hole(Vector3 pos, Vector3 normal)
+    public void Hole(Vector3 pos, Vector3 normal, float scale = 1f, float depth = 0.08f)
     {
         normal = normal.LengthSquared() > 1e-6f ? normal.Normalized() : Vector3.Up;
         var h = holes[nHole];
         nHole = (nHole + 1) % holes.Count;
         h.Age = 0f;
         float s = R(0.85f, 1.15f);
-        h.Node.Size = new Vector3(0.085f * s, 0.08f, 0.085f * s);
+        h.Node.Size = new Vector3(0.085f * s * scale, depth, 0.085f * s * scale);
         h.Node.GlobalTransform = new Transform3D(Around(normal), pos);
         h.Node.Modulate = Colors.White;
         h.Node.Visible = true;

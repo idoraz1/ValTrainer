@@ -129,6 +129,7 @@ public partial class GameSession
     /// can shoot through, aim at the bot's chest and fire one real bullet; logs the wall, the damage and what was expected.</summary>
     static readonly bool DevWallbang = CmdLine.Dev && CmdLine.Has("--wallbang-live");
     float devWallbangAt = 1.5f;
+    int wallbangShots;
 
     void WallbangLive()
     {
@@ -155,6 +156,8 @@ public partial class GameSession
                 var over = Telemetry.Events.LastOrDefault(e => e.Kind is "round_won" or "round_lost");
                 bool pause = over != null && Now - over.T < 1.55f;
                 Bullet(d, true);
+                if (ValTrainer.World.EnvDev.Shot != null) // a picture a moment after the shot (dust, holes, the bot behind the wall)
+                    GetTree().CreateTimer(0.5).Timeout += () => ValTrainer.World.EnvDev.Save(GetViewport(), $"wb{wallbangShots++}");
                 var w = path.Walls[0];
                 Log.Info(string.Create(CultureInfo.InvariantCulture, $"[wallbang-live] {(hp - bot.Hp == want ? "OK" : pause && hp == bot.Hp ? "PAUSE" : "WRONG")} {Gun.Def.Name} through {path.Walls.Count} wall(s), first {solid[w.InBox].Mat} {w.Out - w.In:0.00} m, {zone} at {dist:0.0} m: {hp} -> {bot.Hp} HP (expected -{want}, open air -{Gun.Def.Damage((int)zone, dist):0}), head visible {seen}, eye {eye.X:0.00},{eye.Y:0.00},{eye.Z:0.00}"));
                 return;

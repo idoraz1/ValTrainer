@@ -12,7 +12,7 @@ public static class WorldLighting
 
     public static string QualityName(int q) => q switch { 0 => "Low", 1 => "Medium", 2 => "High", _ => "Ultra" };
 
-    public static void Build(Node3D root, Theme th, int q, Aabb bounds, float? yawOverride = null)
+    public static void Build(Node3D root, Theme th, int q, Aabb bounds, float? yawOverride = null, bool map = false)
     {
         q = Math.Clamp(q, 0, 3);
         var sky = new Sky
@@ -59,6 +59,8 @@ public static class WorldLighting
             AdjustmentContrast = th.Contrast,
             AdjustmentSaturation = th.Saturation,
         };
+
+        if (map && !EnvDev.Has("nograde")) env.AdjustmentColorCorrection = MapGrade.Table; // the maps' film look
 
         if (th.AmbientColor is { } amb)
         {
@@ -208,8 +210,8 @@ public static class WorldLighting
         }
 
         // ---- volumetric fog (sun shafts) ----
-        env.VolumetricFogEnabled = q >= 3;
-        if (q >= 3)
+        env.VolumetricFogEnabled = q >= 3 || EnvDev.Has("shafts"); // "shafts": on any preset, to measure them
+        if (env.VolumetricFogEnabled)
         {
             env.VolumetricFogDensity = 0.0035f;
             env.VolumetricFogAlbedo = th.FogColor is { } fc ? fc.Lerp(Colors.White, 0.5f) : new Color(0.92f, 0.95f, 1f);
