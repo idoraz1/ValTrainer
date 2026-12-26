@@ -410,8 +410,8 @@ public partial class MenuScreen : ScreenBase
     bool matchDone;
     float matchRecheck = 30;
 
-    /// <summary>"How did your first match after Lock-In go?": at most one card per menu, once per Lock-In, never while
-    /// the "What's new" or updates panels are up (see <see cref="Warmup.LockInMatchLog.Due"/>).</summary>
+    /// <summary>"How did your first match after Lock-In go?": at most one card per menu, until it's answered or skipped,
+    /// never while the "What's new" or updates panels are up (see <see cref="Warmup.LockInMatchLog.Due"/>).</summary>
     void CheckMatchPrompt(bool refill)
     {
         matchRecheck = 30;
@@ -419,7 +419,7 @@ public partial class MenuScreen : ScreenBase
         var rec = Warmup.LockInMatchLog.Due(Warmup.WarmupStore.I, DateTime.Now);
         if (rec == null) return;
         matchAsk = rec;
-        Warmup.LockInMatchLog.MarkAsked(rec);
+        Warmup.LockInMatchLog.Shown(rec, "menu");
         if (refill) Callable.From(Rebuild).CallDeferred(); // the crosshair preview makes room
     }
 
@@ -503,7 +503,7 @@ public partial class MenuScreen : ScreenBase
     {
         ["microshot"] = "1.4", ["switch"] = "1.4", ["popup"] = "1.4", ["longtaps"] = "1.4", ["jumppeek"] = "1.4",
         ["jigglepeek"] = "1.4", ["postplant"] = "1.4", ["retake"] = "1.4", ["anchor"] = "1.4", ["sound"] = "1.4", ["peek_mix"] = "1.10",
-        ["sheriff"] = "1.17", ["strafeduel"] = "1.17", ["strafejump"] = "1.23", ["clutch1v3"] = "1.28",
+        ["sheriff"] = "1.17", ["strafeduel"] = "1.17", ["strafejump"] = "1.23", ["clutch1v3"] = "1.28", ["crouchpeek"] = "1.29",
     };
 
     static bool IsNew(string key)

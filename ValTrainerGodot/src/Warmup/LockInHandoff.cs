@@ -10,7 +10,7 @@ namespace ValTrainer.Warmup;
 /// The end of a Lock-In ("YOU'RE LOCKED IN"): the goal and cue word in big type, the buy-phase micro-routine, what to
 /// do next (queue now, Range while in queue, a few deliberate flicks in the first buy phase), LAUNCH VALORANT when the
 /// Riot Client is installed, and a short, neutral look at today (what went well, then above / in / below your usual
-/// range). DETAILS opens the lock-in graph and the drill table. Space / Enter / Esc: menu.
+/// range). Left open while you play, it asks how the match went when you're back (<see cref="LockInMatchLog"/>). DETAILS opens the lock-in graph and the drill table. Space / Enter / Esc: menu.
 /// </summary>
 public partial class LockInHandoff : ScreenBase
 {
@@ -20,6 +20,8 @@ public partial class LockInHandoff : ScreenBase
     /// <summary>Dev demo data (shown with a marker).</summary>
     public bool Demo;
     bool launched;
+    WarmupRecord? matchAsk;
+    float matchRecheck;
 
     public LockInHandoff(WarmupRecord rec, List<WarmupRecord> previous)
     {
@@ -34,6 +36,35 @@ public partial class LockInHandoff : ScreenBase
         base._Ready();
         // Dev "--wuquit": quit a few seconds after the hand-off appears (headless validation runs).
         if (Main.I.Dev && CmdLine.Has("--wuquit")) GetTree().CreateTimer(3.0).Timeout += () => GetTree().Quit();
+    }
+
+    protected override void Tick(float dt)
+    {
+        if ((matchRecheck -= dt) <= 0) CheckMatch();
+    }
+
+    public override void _Notification(int what)
+    {
+        base._Notification(what);
+        if (what == NotificationApplicationFocusIn && IsInsideTree()) CheckMatch(); // back from VALORANT
+    }
+
+    /// <summary>This screen usually stays open behind VALORANT: once the question is due, the card shows here too.</summary>
+    void CheckMatch()
+    {
+        matchRecheck = 30;
+        if (matchAsk != null || Demo && !CmdLine.Has("--matchlog-prompt")) return;
+        if (LockInMatchLog.Due(WarmupStore.I, DateTime.Now) is not { } due) return;
+        matchAsk = due;
+        LockInMatchLog.Shown(due, "end screen");
+        Callable.From(Rebuild).CallDeferred();
+    }
+
+    bool matchClosed;
+    void CloseMatch()
+    {
+        matchClosed = true;
+        Callable.From(Rebuild).CallDeferred();
     }
 
     public override void _UnhandledKeyInput(InputEvent e)
@@ -108,6 +139,7 @@ public partial class LockInHandoff : ScreenBase
             launch.TooltipText = L.T("Starts VALORANT through the Riot Client");
             nv.AddChild(launch);
         }
+        if (matchAsk != null && !matchClosed) right.AddChild(new MatchLogPrompt(matchAsk, k, CloseMatch));
         var today = new VPanel { Title = "TODAY", K = k, Caption = "your Lock-In vs your usual", SizeFlagsVertical = SizeFlags.ExpandFill };
         right.AddChild(today);
         today.AddChild(new DrawBox { SizeFlagsVertical = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 200 * k), OnDraw = DrawToday });

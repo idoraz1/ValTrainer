@@ -7,10 +7,11 @@ namespace ValTrainer.Warmup;
 
 /// <summary>
 /// Personal match log (research F9: there are only a handful of esports warm-up studies, so the player can test the
-/// Lock-In on themselves). After a Lock-In, the next time the menu shows within <see cref="AskWithinHours"/> hours (after
-/// a restart, or at least <see cref="MinGapMinutes"/> minutes later), a small card asks "How did your first match after
-/// Lock-In go?" W / L / D and "Felt locked in?" 1–5. Optional, only on the menu (never during a drill), asked once per
-/// Lock-In. Answers are stored on the <see cref="WarmupRecord"/> in warmups.json and never leave the PC.
+/// Lock-In on themselves). After a Lock-In, within <see cref="AskWithinHours"/> hours (after a restart, or at least
+/// <see cref="MinGapMinutes"/> minutes later), a small card asks "How did your first match after Lock-In go?" W / L / D
+/// and "Felt locked in?" 1–5. Optional, never during a drill: it shows on the menu and on the Lock-In's own end screen
+/// (<see cref="LockInHandoff"/>, where players sit after LAUNCH VALORANT), and stays there until it's answered or skipped:
+/// being drawn isn't being seen (the app is often behind VALORANT then). Answers are stored on the <see cref="WarmupRecord"/> in warmups.json and never leave the PC.
 /// From <see cref="ReadoutMin"/> rated Lock-Ins, <see cref="DrawReadout"/> shows "WHAT WORKS FOR YOU": win rate and
 /// "felt locked in" by energy before, with vs without breathing, and full routine vs ended early, with counts and a
 /// plain "small personal sample, not proof". Below that it shows progress ("4 of 15 matches rated").
@@ -26,7 +27,7 @@ public static class LockInMatchLog
     public const double AskWithinHours = 6, MinGapMinutes = 20;
 
     public static readonly string Question = L.N("How did your first match after Lock-In go?");
-    public static readonly string HandoffLine = L.N("Next time you open ValTrainer it asks how your match went (optional).");
+    public static readonly string HandoffLine = L.N("After your match, ValTrainer asks how it went, here or on the menu (optional).");
 
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
     /// <summary>When this run of the app started: a Lock-In that ended before it means the app was closed in between.</summary>
@@ -47,9 +48,7 @@ public static class LockInMatchLog
     // Asking
     // =====================================================================================
 
-    /// <summary>The Lock-In the menu should ask about right now, or null: only the latest record, a Lock-In that hasn't
-    /// been asked about or rated, that ended at most <see cref="AskWithinHours"/> h ago, and either before this run of the
-    /// app started or at least <see cref="MinGapMinutes"/> min ago.</summary>
+    /// <summary>The Lock-In to ask about right now, or null (see <see cref="DueIn"/>).</summary>
     public static WarmupRecord? Due(WarmupStore store, DateTime now)
     {
         if (CmdLine.Dev && CmdLine.Has("--matchlog-prompt") && !forcedShown)
@@ -69,21 +68,33 @@ public static class LockInMatchLog
             return r;
         }
         if (CmdLine.Dev && !Main.I.SavesData) return null; // automated runs on read-only data never stop to ask
-        var last = store.Warmups.LastOrDefault(w => !w.IsPlaylist); // a playlist played since doesn't hide the question
+        return DueIn(store.Warmups, now, AppStart);
+    }
+
+    /// <summary>The rule: only the latest Lock-In (a playlist played since doesn't hide it), not answered or skipped yet,
+    /// that ended at most <see cref="AskWithinHours"/> h ago, and either before this run of the app started or at least
+    /// <see cref="MinGapMinutes"/> min ago.</summary>
+    public static WarmupRecord? DueIn(IEnumerable<WarmupRecord> warmups, DateTime now, DateTime appStart)
+    {
+        var last = warmups.LastOrDefault(w => !w.IsPlaylist);
         if (last == null || !IsLockIn(last) || last.MatchAsked || IsRated(last)) return null;
         var end = EndOf(last);
         var age = now - end;
         if (age < TimeSpan.Zero || age.TotalHours > AskWithinHours) return null;
-        return end < AppStart || age.TotalMinutes >= MinGapMinutes ? last : null;
+        return end < appStart || age.TotalMinutes >= MinGapMinutes ? last : null;
     }
 
-    /// <summary>The card is on screen: never ask about this Lock-In again.</summary>
-    public static void MarkAsked(WarmupRecord r)
+    /// <summary>The card went on screen. It isn't settled yet: only an answer or SKIP is.</summary>
+    public static void Shown(WarmupRecord r, string where) =>
+        Log.Info($"[matchlog] asking about the Lock-In of {r.When.ToString("yyyy-MM-dd HH:mm", Inv)} ({where})");
+
+    /// <summary>SKIP: never ask about this Lock-In again.</summary>
+    public static void Skip(WarmupRecord r)
     {
         if (r.MatchAsked) return;
         r.MatchAsked = true;
         WarmupStore.I.Save();
-        Log.Info($"[matchlog] asking about the Lock-In of {r.When.ToString("yyyy-MM-dd HH:mm", Inv)}");
+        Log.Info("[matchlog] skipped");
     }
 
     /// <summary>Stores one answer ("W" / "L" / "D" and/or 1–5) right away.</summary>
@@ -370,7 +381,7 @@ public partial class MatchLogPrompt : Control
     {
         if (closing) return;
         closing = true;
-        if (!LockInMatchLog.IsRated(rec)) Log.Info("[matchlog] skipped");
+        if (!LockInMatchLog.IsRated(rec)) LockInMatchLog.Skip(rec);
         onClose();
     }
 
