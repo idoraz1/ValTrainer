@@ -8,6 +8,8 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+## [1.29.0] - 2026-12-26
+
 ### Added
 - Crouch Peek, a new movement drill (suggested on Discord): an enemy holds the corner at your head height. Swing out and crouch the moment you show, so his shot goes over you, then stop and kill him before he aims down. Every peek tells you if you crouched in time, too late, too early or not at all, how fast you got the kill, and how many headshots you ducked (shots that would have hit you standing). From Rookie to Pro he shoots sooner and brings his aim down faster.
 - A Clean room theme (suggested on Discord), free from the start: flat walls, floor and sky with no lines, logos or scenery, so only the targets stand out. Settings → Graphics → Room theme.
@@ -503,7 +505,8 @@ The first public release of ValTrainer, a free aim, movement and utility trainer
   - Numbers always use "." as the decimal point, whatever your Windows region settings, and user names with non-English characters work.
   - A damaged settings or stats file is kept as `*.corrupt` and ValTrainer starts fresh instead of crashing.
 
-[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.28.0...HEAD
+[Unreleased]: https://github.com/idoraz1/ValTrainer/compare/v1.29.0...HEAD
+[1.29.0]: https://github.com/idoraz1/ValTrainer/compare/v1.28.0...v1.29.0
 [1.28.0]: https://github.com/idoraz1/ValTrainer/compare/v1.27.0...v1.28.0
 [1.27.0]: https://github.com/idoraz1/ValTrainer/compare/v1.26.0...v1.27.0
 [1.26.0]: https://github.com/idoraz1/ValTrainer/compare/v1.25.2...v1.26.0
