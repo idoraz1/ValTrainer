@@ -6,8 +6,8 @@ namespace ValTrainer.Game;
 /// <summary>
 /// The numbers behind jumping, falling and ability movement (metres, seconds). VALORANT runs on Unreal Engine 4's
 /// character movement. Riot publishes no jump numbers. Known: a jump lasts 0.71 s (frame-counted) and its height is between
-/// 0.8 and 1.2 m (patch 0.50 raised the height at which fire hits a jumping player from 0.8 to 1.2 m). Within that, 1.12 m
-/// is an ESTIMATE: 1 m steps, which VALORANT's maps are full of, are one plain jump. Until 1.29 it was 0.90 m (Unreal's
+/// about 1.05 m (the edge of Ascent's A Site, 1.05 to 1.09 m, takes a plain jump in VALORANT) and 1.2 m (patch 0.50 raised the
+/// height at which fire hits a jumping player from 0.8 to 1.2 m). Within that, 1.12 m is an ESTIMATE. Until 1.29 it was 0.90 m (Unreal's
 /// stock jump), 5 cm too low for them. Crouch-jumps follow Unreal (the capsule shrinks around its centre in the air). Weapon numbers are Riot's: airborne error per weapon (WeaponDef.AirErr: rifles 10°,
 /// Sheriff 7°, Operator 15°) and the patch 1.09 landing penalty (7° for 0.225 s). Fall damage per the official wiki.
 /// </summary>
