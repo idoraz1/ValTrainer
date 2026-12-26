@@ -29,6 +29,7 @@ public static class MouseSetup
 {
     public const int MinDpi = 50, MaxDpi = 32000;
     public static readonly int[] DpiPresets = { 400, 800, 1000, 1200, 1600, 2000, 2400, 3200, 4000, 4800, 6400, 8000 };
+    public const int MinPolling = 50, MaxPolling = 16000;
     /// <summary>Polling rate choices in Hz; 0 = not set.</summary>
     public static readonly int[] PollingPresets = { 0, 125, 250, 500, 1000, 2000, 4000, 8000 };
 
@@ -39,6 +40,22 @@ public static class MouseSetup
         var t = (text ?? "").Trim();
         if (!int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out var v) || v < MinDpi || v > MaxDpi) return false;
         dpi = v;
+        return true;
+    }
+
+    /// <summary>A typed polling rate in Hz ("1000", "500 Hz", "8k"): a whole number in range; empty or 0 = not set.</summary>
+    public static bool TryParsePolling(string? text, out int hz)
+    {
+        hz = 0;
+        var t = (text ?? "").Trim().ToLowerInvariant();
+        if (t.EndsWith("hz")) t = t[..^2].TrimEnd();
+        int mul = 1;
+        if (t.EndsWith('k')) { t = t[..^1].TrimEnd(); mul = 1000; }
+        else if (t.Length == 0) return true;
+        if (!int.TryParse(t, NumberStyles.None, CultureInfo.InvariantCulture, out var v) || v > MaxPolling) return false;
+        v *= mul;
+        if (v != 0 && (v < MinPolling || v > MaxPolling)) return false;
+        hz = v;
         return true;
     }
 

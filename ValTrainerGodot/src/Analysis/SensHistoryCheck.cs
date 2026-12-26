@@ -184,6 +184,12 @@ static class SensHistoryCheck
         Ok(MouseSetup.StepPolling(0, 1) == 125 && MouseSetup.StepPolling(8000, 1) == 0 && MouseSetup.StepPolling(0, -1) == 8000
            && MouseSetup.StepPolling(1000, 1) == 2000 && MouseSetup.StepPolling(300, -1) == 250,
             "polling rate: presets step through 'not set' and wrap");
+        bool Hz(string t, int want) => MouseSetup.TryParsePolling(t, out int got) && got == want;
+        Ok(Hz(" 1000 ", 1000) && Hz("500 Hz", 500) && Hz("8k", 8000) && Hz("8 kHz", 8000) && Hz("333", 333) && Hz("", 0) && Hz("0", 0)
+           && !MouseSetup.TryParsePolling("abc", out _) && !MouseSetup.TryParsePolling("-500", out _) && !MouseSetup.TryParsePolling("10", out _)
+           && !MouseSetup.TryParsePolling("99999", out _) && !MouseSetup.TryParsePolling("9999999999", out _) && !MouseSetup.TryParsePolling("9000k", out _)
+           && !MouseSetup.TryParsePolling("k", out _) && MouseSetup.StepPolling(333, 1) == 500 && MouseSetup.StepPolling(16000, -1) == 8000,
+            "polling rate: typed values (any rate from 50 to 16000 Hz, empty = not set)");
 
         // 8. statistics helpers
         double t10 = SensHistory.TCrit975(10), t30 = SensHistory.TCrit975(30), t5 = SensHistory.TCrit975(5);

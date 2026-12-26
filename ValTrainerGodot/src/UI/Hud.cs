@@ -776,7 +776,7 @@ public partial class Hud : Control
         sensEdit.Text = app.Sens.ToString("0.000", Inv);
         overlay!.AddChild(sensEdit);
         overlayEdits.Add((sensEdit, () => app.Sens.ToString("0.000", Inv)));
-        // Dev self-checks "--pause-type <value>" / "--pause-type-dpi <value>" (with --pause-at): click the box, type,
+        // Dev self-checks "--pause-type <value>" / "--pause-type-dpi <value>" / "--pause-type-polling <value>" (with --pause-at): click the box, type,
         // Enter, through the real input path.
         void DevType(string flag, Func<LineEdit?> box, double after)
         {
@@ -799,8 +799,7 @@ public partial class Hud : Control
         DevType("--pause-type", () => sensEdit, 1.0);
         y += 118 * k;
 
-        // Mouse setup (Discord suggestion): DPI (type a value or step through presets) and polling rate (presets or not
-        // set), side by side. Both are only what the player tells us: saved with the runs so the coach can compare setups.
+        // Mouse setup (Discord suggestion): DPI and polling rate (type a value or step through presets), side by side. Both are only what the player tells us: saved with the runs so the coach can compare setups.
         float setupY = y + 30 * k;
         float hw = (bw - 16 * k) / 2, px = bx + hw + 16 * k;
         float sa = 36 * k, sy = setupY + (ab - sa) / 2; // smaller arrows: two selectors share the row
@@ -821,8 +820,6 @@ public partial class Hud : Control
         OverlayButton("", VButton.Look.Arrow, new Rect2(bx + hw - sa, sy, sa, sa), k, () => SetDpi(MouseSetup.StepDpi(app.Settings.Dpi, 1))).Dir = 1;
         OverlayButton("", VButton.Look.Arrow, new Rect2(px, sy, sa, sa), k, () => SetPolling(MouseSetup.StepPolling(app.Settings.PollingHz, -1))).Dir = -1;
         OverlayButton("", VButton.Look.Arrow, new Rect2(px + hw - sa, sy, sa, sa), k, () => SetPolling(MouseSetup.StepPolling(app.Settings.PollingHz, 1))).Dir = 1;
-        // clicking the polling value steps up too (like a Settings selector)
-        OverlayButton("", VButton.Look.Ghost, pollRect, k, () => SetPolling(MouseSetup.StepPolling(app.Settings.PollingHz, 1))).Modulate = new Color(1, 1, 1, 0);
         var dpiEdit = new LineEdit
         {
             Position = dpiRect.Position, Size = dpiRect.Size, CustomMinimumSize = dpiRect.Size, MaxLength = 5,
@@ -842,6 +839,43 @@ public partial class Hud : Control
         overlay!.AddChild(dpiEdit);
         overlayEdits.Add((dpiEdit, DpiShown));
         DevType("--pause-type-dpi", () => dpiEdit, 2.2);
+        // The polling rate is typed the same way (any rate; empty or 0 = not set). At rest it reads "1000 HZ" or "NOT SET".
+        var pollEdit = new LineEdit
+        {
+            Position = pollRect.Position, Size = pollRect.Size, CustomMinimumSize = pollRect.Size, MaxLength = 32,
+            Alignment = HorizontalAlignment.Center, SelectAllOnFocus = true, TooltipText = L.T("Click and type your polling rate in Hz, then Enter (empty = not set)"),
+        };
+        SettingsScreen.StyleEdit(pollEdit, k, 24, UiTheme.Display);
+        pollEdit.AddThemeStyleboxOverride("normal", new StyleBoxEmpty());
+        string PollShown() => app.Settings.PollingHz > 0 ? app.Settings.PollingHz.ToString(Inv) + " HZ" : L.Upper(MouseSetup.PollingText(0));
+        void PollRest()
+        {
+            bool set = app.Settings.PollingHz > 0;
+            string t = PollShown();
+            if (pollEdit.Text != t) pollEdit.Text = t;
+            // the words "not set" are smaller than a number, and any text shrinks to fit the box
+            int fs = UiTheme.Fs(set ? 24 : 15, k), min = UiTheme.Fs(10, k);
+            while (fs > min && Gfx.RawW(UiTheme.Display, t, fs) > pollRect.Size.X - 8 * k) fs--;
+            pollEdit.AddThemeFontSizeOverride("font_size", fs);
+            pollEdit.AddThemeColorOverride("font_color", set ? UiTheme.Text : UiTheme.Faint);
+        }
+        pollEdit.FocusEntered += () =>
+        {
+            pollEdit.AddThemeFontSizeOverride("font_size", UiTheme.Fs(24, k));
+            pollEdit.AddThemeColorOverride("font_color", UiTheme.Text);
+            pollEdit.Text = app.Settings.PollingHz > 0 ? app.Settings.PollingHz.ToString(Inv) : "";
+        };
+        pollEdit.TextSubmitted += _ => pollEdit.ReleaseFocus();
+        pollEdit.FocusExited += () =>
+        {
+            if (!IsInstanceValid(pollEdit)) return;
+            if (MouseSetup.TryParsePolling(pollEdit.Text, out int hz) && hz != app.Settings.PollingHz) SetPolling(hz);
+            PollRest();
+        };
+        PollRest();
+        overlay!.AddChild(pollEdit);
+        overlayEdits.Add((pollEdit, PollShown));
+        DevType("--pause-type-polling", () => pollEdit, 3.4);
         y = setupY + ab + 8 * k;
 
         // Crosshair switcher (CrosshairList): ◀ name ▶, the mouse wheel over the row, or the Previous / Next crosshair binds.
@@ -924,10 +958,7 @@ public partial class Hud : Control
             d.DrawRect(dpiRect, new Color(0.03f, 0.06f, 0.09f, 0.9f));
             d.DrawRect(pollRect, new Color(0.03f, 0.06f, 0.09f, 0.9f));
             if (IsInstanceValid(dpiEdit) && !dpiEdit.HasFocus() && dpiEdit.Text != DpiShown()) dpiEdit.Text = DpiShown();
-            int hz = app.Settings.PollingHz, ps = UiTheme.Fs(hz > 0 ? 24 : 15, k);
-            string pollText = hz > 0 ? L.Raw(hz.ToString(Inv) + " HZ") : L.Upper(MouseSetup.PollingText(0));
-            Gfx.TextFit(d, UiTheme.Display, pollText, pollRect.GetCenter().X - Mathf.Min(Gfx.RawW(UiTheme.Display, pollText, ps), pollRect.Size.X - 8 * k) / 2,
-                Gfx.Mid(pollRect.GetCenter().Y, ps), ps, hz > 0 ? UiTheme.Text : UiTheme.Faint, pollRect.Size.X - 8 * k);
+            if (IsInstanceValid(pollEdit) && !pollEdit.HasFocus() && pollEdit.Text != PollShown()) PollRest();
 
             // crosshair switcher
             Gfx.TextC(d, UiTheme.HudWide, "CROSSHAIR", cx, xhY - 12 * k, ls, UiTheme.Dim);

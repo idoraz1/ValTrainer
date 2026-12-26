@@ -204,9 +204,7 @@ public partial class SettingsScreen : ScreenBase
         }));
         v.AddChild(SensRow());
         v.AddChild(DpiRow());
-        v.AddChild(Selector("Mouse polling rate", () => MouseSetup.PollingText(St.PollingHz),
-            d => St.PollingHz = MouseSetup.StepPolling(St.PollingHz, d),
-            note: () => L.N("As in your mouse software, for your sens history")));
+        v.AddChild(PollingRow());
         v.AddChild(SensSummary());
 
         v.AddChild(Spacer(0, 6 * k));
@@ -1056,10 +1054,25 @@ public partial class SettingsScreen : ScreenBase
 
     /// <summary>"Mouse DPI": arrows step through the presets around a box you click and type any DPI into (Enter), the same
     /// as in the pause menu (Discord suggestion: DPIs over 3200).</summary>
-    SettingRow DpiRow()
+    SettingRow DpiRow() => TypedRow(L.N("Mouse DPI"), () => L.N("Type yours or use the arrows · for eDPI, cm/360 and your sens history"), L.T("Click and type your mouse DPI, then Enter"), "--settings-type-dpi",
+            shown: () => St.Dpi.ToString(Inv), typing: () => St.Dpi.ToString(Inv),
+            typed: t => { if (MouseSetup.TryParseDpi(t, out int dpi)) St.Dpi = dpi; },
+            step: d => St.Dpi = MouseSetup.StepDpi(St.Dpi, d));
+
+    /// <summary>"Mouse polling rate": the same box for the polling rate (Hz); empty or 0 = not set.</summary>
+    SettingRow PollingRow() => TypedRow(L.N("Mouse polling rate"), () => L.N("Type yours or use the arrows · as in your mouse software, for your sens history"),
+        L.T("Click and type your polling rate in Hz, then Enter (empty = not set)"), "--settings-type-polling",
+        shown: () => MouseSetup.PollingText(St.PollingHz), typing: () => St.PollingHz > 0 ? St.PollingHz.ToString(Inv) : "",
+        typed: t => { if (MouseSetup.TryParsePolling(t, out int hz)) St.PollingHz = hz; },
+        step: d => St.PollingHz = MouseSetup.StepPolling(St.PollingHz, d));
+
+    /// <summary>A setting with arrows around a box you click and type a value into (Enter or clicking away applies it; anything
+    /// invalid goes back to the current value). <paramref name="shown"/> is the text at rest, <paramref name="typing"/> the bare
+    /// value while you edit it.</summary>
+    SettingRow TypedRow(string label, Func<string> note, string tooltip, string devFlag, Func<string> shown, Func<string> typing, Action<string> typed, Action<int> step)
     {
         float k = K;
-        var row = new SettingRow { K = k, Label = "Mouse DPI", Stacked = stacked, Note = () => L.N("Type yours or use the arrows · for eDPI, cm/360 and your sens history") };
+        var row = new SettingRow { K = k, Label = label, Stacked = stacked, Note = note };
         var sel = HBox(6 * k);
         sel.CustomMinimumSize = new Vector2(stacked ? 0 : 250 * k, 0);
         sel.SizeFlagsHorizontal = SizeFlags.ExpandFill;
@@ -1068,36 +1081,41 @@ public partial class SettingsScreen : ScreenBase
         var r = new VButton { Kind = VButton.Look.Arrow, Dir = 1, K = k, CustomMinimumSize = new Vector2(36 * k, 36 * k), SizeFlagsVertical = SizeFlags.ShrinkCenter };
         var edit = new LineEdit
         {
-            MaxLength = 6, Alignment = HorizontalAlignment.Center, SelectAllOnFocus = true, CustomMinimumSize = new Vector2(0, 36 * k),
+            MaxLength = 32, Alignment = HorizontalAlignment.Center, SelectAllOnFocus = true, CustomMinimumSize = new Vector2(0, 36 * k), // room for "not set" in every language
             SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkCenter,
-            TooltipText = L.T("Click and type your mouse DPI, then Enter"),
+            TooltipText = tooltip,
         };
         StyleEdit(edit, k, 18);
-        string Shown() => St.Dpi.ToString(Inv);
-        edit.Text = Shown();
+        edit.Text = shown();
+        bool open = false; // the box holds what the player is typing (not the text at rest)
         void Apply()
         {
-            if (MouseSetup.TryParseDpi(edit.Text, out int dpi) && dpi != St.Dpi) { St.Dpi = dpi; Changed(); }
-            edit.Text = Shown(); // invalid input: back to the current value
+            if (!open) return;
+            open = false;
+            string before = typing();
+            typed(edit.Text);
+            if (typing() != before) Changed();
+            edit.Text = shown(); // invalid input: back to the current value
         }
-        l.Pressed += () => { St.Dpi = MouseSetup.StepDpi(St.Dpi, -1); Changed(); };
-        r.Pressed += () => { St.Dpi = MouseSetup.StepDpi(St.Dpi, 1); Changed(); };
+        l.Pressed += () => { step(-1); Changed(); };
+        r.Pressed += () => { step(1); Changed(); };
+        edit.FocusEntered += () => { open = true; if (edit.Text != typing()) { edit.Text = typing(); edit.SelectAll(); } };
         edit.TextSubmitted += _ => { Apply(); edit.ReleaseFocus(); };
         edit.FocusExited += Apply;
         sel.AddChild(l); sel.AddChild(edit); sel.AddChild(r);
         row.AddChild(sel);
         refreshers.Add(() =>
         {
-            if (!edit.HasFocus() && edit.Text != Shown()) edit.Text = Shown();
+            if (!edit.HasFocus() && edit.Text != shown()) edit.Text = shown();
             row.Refresh();
         });
-        // Dev "--settings-type-dpi N": types N into the box and presses Enter after 1 s (test of the typed value)
-        if (CmdLine.DevAfter("--settings-type-dpi") is { } typed)
+        // Dev "--settings-type-dpi N" / "--settings-type-polling N": types N into the box and presses Enter after 1 s
+        if (CmdLine.DevAfter(devFlag) is { } text)
             GetTree().CreateTimer(1.0).Timeout += () =>
             {
                 if (!IsInstanceValid(edit) || !edit.IsInsideTree()) return;
-                edit.GrabFocus(); edit.Text = typed; edit.EmitSignal(LineEdit.SignalName.TextSubmitted, typed);
-                Log.Info($"[settings-type-dpi] typed {typed}: DPI {St.Dpi}, shown {edit.Text}");
+                edit.GrabFocus(); edit.Text = text; edit.EmitSignal(LineEdit.SignalName.TextSubmitted, text);
+                Log.Info($"[{devFlag.TrimStart('-')}] typed {text}: DPI {St.Dpi}, polling {St.PollingHz}, shown {edit.Text}");
             };
         return row;
     }
