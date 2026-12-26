@@ -414,9 +414,10 @@ if (-not $SkipSmoke) {
     $key = "$($x.Mode)-$($x.Sim)"
     $dir = Join-Path $work "insights\$key"
     New-Item -ItemType Directory -Force $dir | Out-Null
-    # 3 s countdown + 16 s run = 2280 fixed frames; quit after 2900.
-    $r = Invoke-Godot "insights-run-$key" (@("--headless", "--fixed-fps", "120", "--quit-after", "2900", "--path", $Project, "--") + $sandbox +
-                                           @("--mode", $x.Mode, "--simaim", $x.Sim, "--duration", "16", "--telemetry-out", $dir))
+    # 3 s countdown + 60 s run = 7560 fixed frames (about 5 s of real time); quit after 8000. A 16 s run was too short: Peek
+    # Practice sometimes had only 2 enemies in it, and the check needs at least 3.
+    $r = Invoke-Godot "insights-run-$key" (@("--headless", "--fixed-fps", "120", "--quit-after", "8000", "--path", $Project, "--") + $sandbox +
+                                           @("--mode", $x.Mode, "--simaim", $x.Sim, "--duration", "60", "--telemetry-out", $dir))
     $a = Invoke-Godot "insights-analyze-$key" (@("--headless", "--path", $Project, "--") + $sandbox + @("--coach-analyze", $dir, "--brief", "--insights"))
     $c = @{}
     $line = ($a.Text -split "`r?`n" | Where-Object { $_ -match '^\s+moment-counts:' } | Select-Object -First 1)
