@@ -15,6 +15,7 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 - The maps have a warmer look: dark corners are easier to read, and sunlit walls are a little warmer against cooler shade. It costs no measurable FPS.
 - Ascent A Site is rebuilt as a real little town: houses, balconies, crates, plants and warm light instead of plain boxes. Every Ascent drill plays on it. Runs you recorded on the old Ascent can't be replayed in Rewind any more; your scores stay.
 - Bind's Hookah and B Site are rebuilt the same way: a desert market town with carved doors, tiles and domes. The window works like in VALORANT: jump onto the sill, drop onto the site, and climb back in over the box under it. Old Bind recordings can't be replayed in Rewind any more; your scores stay.
+- Anchor on Bind: the attackers jump out of the Hookah window onto the site and plant there, with the same jump you have. Sound Lock on Bind has them come from Hookah, Hall, Elbow and Garden, and you hear them land.
 - Deathmatch on Bind is now played on the site, Hall, Elbow, Garden and B Long instead of only Hookah and B Short, so it is more than twice as big, with 4 bots instead of 2.
 - You jump higher: 1.12 m instead of 0.90 m, so the 1 m steps and boxes on the maps take one normal jump. A jump still lasts 0.71 s, as in VALORANT. Riot does not publish the height, so this one is an estimate.
 

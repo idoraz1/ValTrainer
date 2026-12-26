@@ -302,6 +302,15 @@ public static class MovementCheck
         Hop("the box under the window", Key.S, 3.5f);
         Hop("the window sill from the box", Key.A, 4.5f, Key.S);
 
+        // Attackers get to the spike's spots on every map (on Bind only by the jump out of the window).
+        foreach (var m in MapSpots.All)
+        {
+            var nav = Bots.BotNav.ForMap(m, m.Solid);
+            var cut = m.PlantSpots.Where(p => nav.Pos[nav.Nearest(p)].DistanceTo(p) > 1.2f || nav.FindPath(m.StartFeet, p) == null).ToArray();
+            Check($"{m.Key}: attackers' way from their start to the spike", cut.Length == 0 && nav.Hops.Length == m.Hops.Length,
+                cut.Length == 0 ? $"{m.PlantSpots.Length} plant spots, {nav.Hops.Length} jumps" : $"no way to {string.Join(", ", cut)}");
+        }
+
         void Hop(string name, Key key, float top, Key? also = null)
         {
             if (also is { } first) { r.Hold(first); r.Step(60); }

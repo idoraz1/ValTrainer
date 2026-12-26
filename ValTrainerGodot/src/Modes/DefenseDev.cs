@@ -14,6 +14,8 @@ namespace ValTrainer.Modes;
 public sealed partial class AnchorMode
 {
     static readonly bool DevFlag = CmdLine.Dev && CmdLine.Has("--autosetup");
+    /// <summary>Dev --peace: attackers never look for you, so they all walk (and jump) to the spike or their spot.</summary>
+    static readonly bool DevPeace = CmdLine.Dev && CmdLine.Has("--peace");
     /// <summary>Dev --autosetup, or the drill preview.</summary>
     bool DevAuto => DevFlag || G.Demo;
     bool devSlowThrown;

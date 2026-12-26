@@ -138,7 +138,7 @@ public partial class GameSession : Node3D, IGame
         {
             demoPathTask ??= Task.Run(() =>
             {
-                var nav = BotNav.For($"{spot.Key}:{solid.Count}", solid, spot.StartFeet);
+                var nav = BotNav.ForMap(spot, solid);
                 var site = spot.Enemies.Length > 0 ? spot.Enemies.Aggregate(Vector3.Zero, (a, e) => a + e.Feet) / spot.Enemies.Length : spot.Choke;
                 var path = nav.FindPath(spot.StartFeet, spot.Choke) ?? new List<Vector3> { spot.Choke };
                 path.AddRange(nav.FindPath(spot.Choke, site) ?? new List<Vector3> { site });
@@ -146,17 +146,27 @@ public partial class GameSession : Node3D, IGame
             });
             if (!demoPathTask.IsCompleted) return false;
             demoPath = demoPathTask.Result;
+            demoNav = BotNav.ForMap(spot, solid); // cached by now
             demoIdx = 0;
         }
         while (demoIdx < demoPath.Count - 1 && Flat(demoPath[demoIdx] - feet) < 0.7f) demoIdx++;
         var to = demoPath[demoIdx] - feet;
         if (Flat(to) < 0.6f) return false; // arrived: hold the site
+        if (demoIdx > 0 && demoNav?.HopTo(demoPath[demoIdx - 1], demoPath[demoIdx]) == true)
+        {
+            // Out of a window: along the jump's line, steering back to it, so eight key directions don't drift into its side.
+            var line = Flattened(demoPath[demoIdx] - demoPath[demoIdx - 1]).Normalized();
+            var off = Flattened(feet - demoPath[demoIdx - 1]);
+            to = line - (off - line * off.Dot(line)) * 1.5f;
+        }
         float rel = Mathf.DegToRad(Mathf.Wrap(Mathf.RadToDeg(Mathf.Atan2(to.X, -to.Z)) - View.Yaw, -180f, 180f));
         float fwd = Mathf.Cos(rel), side = Mathf.Sin(rel);
         var v = Main.I.Valorant;
+        if (k == v.KeyJump) return demoNav?.HopTo(feet, demoPath[demoIdx]) == true;
         return (k == v.KeyForward && fwd > 0.38f) || (k == v.KeyBack && fwd < -0.38f)
             || (k == v.KeyRight && side > 0.38f) || (k == v.KeyLeft && side < -0.38f);
     }
+    static Vector3 Flattened(Vector3 d) => new(d.X, 0, d.Z);
     static float Flat(Vector3 d) => new Vector2(d.X, d.Z).Length();
 
     /// <summary>Dev (map fixes): how wide the clear opening around a kill line is, probing parallel lines every 5 cm to
@@ -215,6 +225,7 @@ public partial class GameSession : Node3D, IGame
     bool demoMagEmpty;
     bool demoDodge;
     List<Vector3>? demoPath;
+    BotNav? demoNav;
     Task<List<Vector3>>? demoPathTask;
     int demoIdx;
 
@@ -1125,6 +1136,7 @@ public partial class GameSession : Node3D, IGame
     public void Respawn(Vector3 feet, float yaw)
     {
         if (Main.I.Dev && !Demo && DevCamPos is { } cp) { feet = new Vector3(cp[0], cp[1], cp[2]); yaw = cp[3]; }
+        demoIdx = 0; // the preview player walks its way from the start again
         Mover.ResetMotion();
         Mover.ResetBody();         // standing, no crouch-jump tuck
         Mover.Place(ref feet, solid); // onto the floor under the spawn (or falling from rest if there's none)

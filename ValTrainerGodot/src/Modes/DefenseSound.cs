@@ -58,6 +58,7 @@ public sealed class SoundLockMode : MapMode
         public bool Seen, Hit, Fake, WalkedIn, Decoy, Silent;
         public float SeenAt, Err, PitchErr;
         public readonly FootstepEmitter Steps = new();
+        public readonly BotHop Hop = new();
         public bool Alive => GodotObject.IsInstanceValid(Body) && !Body.Dead;
     }
 
@@ -82,7 +83,7 @@ public sealed class SoundLockMode : MapMode
 
     protected override void Setup()
     {
-        nav = BotNav.For($"{MapSpot.Key}:{G.Solid.Count}", G.Solid, MapSpot.StartFeet);
+        nav = BotNav.ForMap(MapSpot, G.Solid);
         var choke = MapSpot.Choke;
         var cands = MapSpot.Enemies.Where(e => e.Feet.Y - choke.Y < 1.5f).OrderBy(_ => Rng.Next())
             .Concat(MapSpot.Enemies.Where(e => e.Feet.Y - choke.Y >= 1.5f)).ToList();
@@ -136,7 +137,7 @@ public sealed class SoundLockMode : MapMode
             if (d < 6f || d > 30f) continue;
             foreach (var j in nav.Links[i])
             {
-                if (vis[j] != 2) continue;
+                if (vis[j] != 2 || nav.IsHop(i, j)) continue;
                 var to = p - s.Feet;
                 corners.Add((i, j, Mathf.RadToDeg(Mathf.Atan2(to.X, -to.Z)), d));
                 break;
@@ -341,6 +342,7 @@ public sealed class SoundLockMode : MapMode
     public override void Update(float dt)
     {
         phT += dt;
+        foreach (var w in walkers) if (w.Hop.Active && !w.Alive) w.Hop.Update(G, MapSpot, w.Brain, 0, dt); // killed in a jump: comes down
         switch (ph)
         {
             case Ph.Gap:
@@ -436,6 +438,11 @@ public sealed class SoundLockMode : MapMode
                 break;
             case Walker.St.Hold:
                 break;
+        }
+        if (w.Hop.Active || speed > 0 && w.Hop.TryStart(nav, w.Brain, target))
+        {
+            b.Velocity = w.Vel = w.Hop.Update(G, MapSpot, w.Brain, speed, dt);
+            return;
         }
         var to = target - b.Feet; to.Y = 0;
         float len = to.Length();

@@ -61,6 +61,10 @@ public sealed class MapSpot
     /// <summary>Where Deathmatch is played on maps whose attacker side joins the site only by a jump (Bind's Hookah window): bots
     /// only walk, so they stay on the side this point is on. Null = the side of <see cref="StartFeet"/>.</summary>
     public Vector3? DeathmatchSeed { get; init; }
+    /// <summary>One-way jumps between parts of the map that no walkable floor joins (Bind: out of the Hookah window onto the
+    /// site), feet at the take-off → feet at the landing. Attackers in the defense drills and the preview player take them
+    /// (<see cref="Game.Bots.BotNav.ForMap"/>).</summary>
+    public (Vector3 From, Vector3 To)[] Hops { get; init; } = Array.Empty<(Vector3, Vector3)>();
     /// <summary>The map's own model with baked light; null = the look is built from <see cref="Boxes"/>.</summary>
     public World.BakedMap? Baked { get; init; }
 
@@ -100,6 +104,7 @@ public sealed class MapSpot
             PlantSpots = PlantSpots.Select(F).ToArray(),
             RetakeEntries = RetakeEntries.Select(F).ToArray(),
             Smokes = Smokes.Select(s => s with { Center = F(s.Center) }).ToArray(),
+            Hops = Hops.Select(h => (F(h.From), F(h.To))).ToArray(),
             Look = Look,
             VoidBelow = VoidBelow,
         };

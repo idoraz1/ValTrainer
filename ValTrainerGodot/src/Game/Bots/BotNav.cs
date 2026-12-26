@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using Godot;
+using ValTrainer.Maps;
 
 namespace ValTrainer.Game.Bots;
 
@@ -57,7 +58,31 @@ public sealed class BotNav
     public static BotNav For(string key, IReadOnlyList<Box> world, Vector3 seed) =>
         Cache.GetOrAdd(key, _ => new BotNav(world.ToArray(), seed));
 
-    BotNav(Box[] world, Vector3 seed)
+    /// <summary>The map's grid from its attacker start, across its jumps (<see cref="MapSpot.Hops"/>): everything an attacker
+    /// can get to. A path over a jump has its take-off and landing as two waypoints in a row; <see cref="BotHop"/> does the jump.</summary>
+    public static BotNav ForMap(MapSpot map, IReadOnlyList<Box> world) => map.Hops.Length == 0
+        ? For($"{map.Key}:{world.Count}", world, map.StartFeet)
+        : Cache.GetOrAdd($"{map.Key}:{world.Count}:hops", _ => new BotNav(world.ToArray(), map.StartFeet, map.Hops));
+
+    /// <summary>The jumps in this grid (node positions, one way).</summary>
+    public readonly (Vector3 From, Vector3 To)[] Hops;
+
+    /// <summary>The jump that leads from a body at <paramref name="feet"/> to the waypoint <paramref name="next"/>, if there is one.</summary>
+    public bool HopTo(Vector3 feet, Vector3 next)
+    {
+        foreach (var (a, b) in Hops)
+            if (b.DistanceSquaredTo(next) < 1e-4f && Mathf.Abs(feet.Y - a.Y) < 0.5f && H(feet, a) < 1f) return true;
+        return false;
+    }
+
+    /// <summary>Is the link between these two neighbours a jump?</summary>
+    public bool IsHop(int from, int to)
+    {
+        foreach (var (a, b) in Hops) if (a == Pos[from] && b == Pos[to]) return true;
+        return false;
+    }
+
+    BotNav(Box[] world, Vector3 seed, (Vector3 From, Vector3 To)[]? hops = null)
     {
         var sw = Stopwatch.StartNew();
         solid = world;
@@ -141,14 +166,28 @@ public sealed class BotNav
             }
             links[n] = tmp.ToArray();
         }
+        var jumps = new List<(Vector3, Vector3)>();
+        foreach (var (a, b) in hops ?? Array.Empty<(Vector3, Vector3)>())
+        {
+            int na = Closest(a), nb = Closest(b);
+            if (allPos[na].DistanceTo(a) > 0.8f || allPos[nb].DistanceTo(b) > 0.8f || links[na].Contains(nb)) continue;
+            links[na] = links[na].Append(nb).ToArray();
+            jumps.Add((allPos[na], allPos[nb]));
+        }
+        Hops = jumps.ToArray();
 
         // 4. keep the component reachable from the seed
-        int seedNode = -1; float best = float.MaxValue;
-        for (int n = 0; n < allPos.Length; n++)
+        int Closest(Vector3 p)
         {
-            float d = allPos[n].DistanceSquaredTo(seed);
-            if (d < best) { best = d; seedNode = n; }
+            int at = -1; float best = float.MaxValue;
+            for (int n = 0; n < allPos.Length; n++)
+            {
+                float d = allPos[n].DistanceSquaredTo(p);
+                if (d < best) { best = d; at = n; }
+            }
+            return at;
         }
+        int seedNode = Closest(seed);
         var keep = new bool[allPos.Length];
         if (seedNode >= 0)
         {

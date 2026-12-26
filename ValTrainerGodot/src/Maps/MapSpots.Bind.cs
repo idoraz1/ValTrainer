@@ -15,6 +15,7 @@ public static partial class MapSpots
         Key = "bind", Map = "Bind", Name = "Hookah → B Site",
         Drill = "Climb Hookah, swing the window and drop in: clear Under Window, Elevator, Cubby, Hall, Back Site, Elbow and Garden",
         StartFeet = V(14, 3.5f, 14), StartYaw = -90, Choke = V(0, 3.5f, 0), DeathmatchSeed = V(-1f, 1.5f, -6f),
+        Hops = new[] { (V(-0.8f, 3.5f, 0.9f), V(-0.8f, 1.5f, -3.4f)), (V(0.2f, 3.5f, 0.9f), V(-0.2f, 1.5f, -3.4f)) }, // out of the window
         Palette = new MapPalette(C(178, 150, 112), C(222, 190, 142), C(178, 98, 62), C(170, 124, 82), C(44, 128, 134), C(165, 195, 220)),
         Baked = BakedMaps.Bind,
         Boxes = BakedMaps.Bind.Boxes,

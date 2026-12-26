@@ -35,6 +35,7 @@ public sealed partial class AnchorMode
         float holdUntil;
         Vector3 vel;
         public readonly FootstepEmitter Steps = new();
+        readonly BotHop hop = new();
 
         // effects (session clock)
         readonly List<(float Until, float Mul)> slows = new();
@@ -145,9 +146,15 @@ public sealed partial class AnchorMode
 
         // ---------------------------------------------------------------- frame
 
+        /// <summary>Killed in the middle of a jump: the body comes down.</summary>
+        public void FinishFall(float dt)
+        {
+            if (hop.Active && !Alive) hop.Update(G, m.MapSpot, Brain, 0, dt);
+        }
+
         public void Update(float dt)
         {
-            if (!Alive) return;
+            if (!Alive) { FinishFall(dt); return; }
             var b = Body;
             if (decayFrom >= 0 && Now >= decayFrom && decayAmount > 0)
             {
@@ -168,6 +175,16 @@ public sealed partial class AnchorMode
             }
 
             NoticeUtility();
+
+            if (hop.Active)
+            {
+                var from = b.Feet;
+                b.Velocity = vel = hop.Update(G, m.MapSpot, Brain, (Tier == 0 ? 4.6f : Mover.RunSpeed) * SlowMul, dt);
+                m.Moved(this, from, b.Feet);
+                if (!hop.Active) m.Log($"{Name} landed at {b.Feet} after {hop.Time:0.00} s, up to {hop.Top:0.00} m");
+                Turn(LookDir(), dt);
+                return;
+            }
 
             // ---- desired velocity ----
             Vector3 want = Vector3.Zero;
@@ -249,7 +266,8 @@ public sealed partial class AnchorMode
             while (wp < Path.Count)
             {
                 var to = Path[wp] - Body.Feet; to.Y = 0;
-                if (to.Length() < 0.45f) { wp++; continue; }
+                if (hop.TryStart(m.nav, Brain, Path[wp])) m.Log($"{Name} jumps");
+                else if (to.Length() < 0.45f) { wp++; continue; }
                 return to.Normalized();
             }
             return Vector3.Zero;

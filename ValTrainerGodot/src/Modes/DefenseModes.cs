@@ -97,7 +97,7 @@ public sealed partial class AnchorMode : MapMode
 
     protected override void Setup()
     {
-        nav = BotNav.For($"{MapSpot.Key}:{G.Solid.Count}", G.Solid, MapSpot.StartFeet);
+        nav = BotNav.ForMap(MapSpot, G.Solid);
         ChooseAnchor();
         foreach (var a in Kit)
         {
@@ -248,7 +248,7 @@ public sealed partial class AnchorMode : MapMode
             var stack = approachPts[stackIdx];
             var body = G.SpawnBot(start);
             body.QuietSteps = true;
-            var brain = new BotBrain(body, Difficulty.Get(Tier).Bot, Rng) { ShoulderSight = Difficulty.ShoulderSight(Tier) };
+            var brain = new BotBrain(body, Difficulty.Get(Tier).Bot, Rng) { ShoulderSight = Difficulty.ShoulderSight(Tier), Enabled = !DevPeace };
             var at = new Attacker(this, i, body, brain) { Carrier = i == 0, StackAt = stack };
             var toStack = stack - start;
             body.FacingYaw = Mathf.RadToDeg(Mathf.Atan2(toStack.X, -toStack.Z));
@@ -312,6 +312,7 @@ public sealed partial class AnchorMode : MapMode
                 }
                 break;
             case Phase.After:
+                foreach (var a in attackers) a.FinishFall(dt);
                 if (phaseT >= 2f) NewRound();
                 break;
         }

@@ -372,6 +372,22 @@ if (-not $SkipSmoke) {
          elseif ($r2.Text -notmatch 'header: map=haven ') { "the run isn't saved with its map" } elseif ($r2.Text -notmatch 'replay-check: PASS') { "3D Rewind check didn't pass" } else { "" }
   Report "smoke: clutch1v3 on Haven ($kills flicks hit)" ($why -eq "") $why $r
 
+  # ---- 4a1. Bind: the only way from Hookah to the site is the jump out of the window. Attackers take it and plant, and
+  #           Sound Lock has corners to come from (bots only walk everywhere else) ----
+  $r = Invoke-Godot "smoke-map-anchor-bind" (@("--headless", "--fixed-fps", "120", "--quit-after", "6000", "--path", $Project, "--") + $sandbox +
+                                             @("--mode", "anchor", "--map", "bind", "--peace", "--duration", "40", "--tier", "2"))
+  $jumps = @($r.Text -split "`r?`n" | Where-Object { $_ -match '\[anchor\] .* landed at ' }).Count
+  $ex = Get-Exceptions $r.Text
+  $why = if ($r.TimedOut) { "timed out after $TimeoutSec s" } elseif ($r.Code -ne 0) { "exit code $($r.Code)" } elseif ($ex.Count -gt 0) { "exception: $($ex[0].Trim())" } `
+         elseif ($jumps -lt 2) { "$jumps attackers jumped out of the window" } elseif ($r.Text -notmatch 'SPIKE PLANTED') { "nobody planted" } else { "" }
+  Report "smoke: anchor on Bind ($jumps jumps out of the window)" ($why -eq "") $why $r
+  $r = Invoke-Godot "smoke-map-sound-bind" (@("--headless", "--fixed-fps", "120", "--quit-after", "1500", "--path", $Project, "--") + $sandbox +
+                                            @("--mode", "sound", "--map", "bind", "--simaim", "good", "--duration", "6"))
+  $ex = Get-Exceptions $r.Text
+  $why = if ($r.TimedOut) { "timed out after $TimeoutSec s" } elseif ($r.Code -ne 0) { "exit code $($r.Code)" } elseif ($ex.Count -gt 0) { "exception: $($ex[0].Trim())" } `
+         elseif ($r.Text -notmatch '\[sound\].* map bind .*: [1-9] entrances') { "no corner for an enemy to come from" } else { "" }
+  Report "smoke: sound on Bind" ($why -eq "") $why $r
+
   # ---- 4a. Picked guns: the same smoke run with --gun; the session must equip it, and the telemetry / Rewind header must
   #          name it (their own folder, so a plain run of the same drill can't stand in for it) ----
   $telGun = Join-Path $work "telemetry-gun"
