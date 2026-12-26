@@ -277,7 +277,29 @@ public static class MovementCheck
         r.JumpAndLand(0.5f);
         Check("jump disabled", r.Jumps == 0 && r.M.Grounded && r.MaxFeet == 0, $"jumps {r.Jumps}");
 
+        AscentJumps();
         GroundRegression();
+    }
+
+    /// <summary>Ascent's 1 m steps are one plain jump each: the edge of A Site, and the boxes on site up to Heaven.</summary>
+    static void AscentJumps()
+    {
+        var r = new Rig(MapSpots.All.First(m => m.Key == "ascent").Solid.ToList(), new Vector3(-8, 1, 7));
+        Hop("the A Site edge", Key.A, 2);
+        r.Feet = new Vector3(-22.5f, 2, -5.5f); r.M.Place(ref r.Feet, r.World);
+        Hop("the first box to Heaven", Key.W, 3);
+        Hop("the second box to Heaven", Key.W, 4);
+        Hop("Heaven from the second box", Key.A, 5);
+
+        void Hop(string name, Key key, float top)
+        {
+            float from = r.Feet.Y;
+            r.Hold(key); r.Step(90); // run up against it
+            bool low = r.Feet.Y < top - 0.5f;
+            r.JumpAndLand(each: g => { if (g.Feet.Y >= top && g.M.VelY <= 0) g.Release(key); });
+            r.Release(key); r.Step(60);
+            Check($"Ascent: plain jump onto {name}", low && r.Feet.Y >= top - 1e-3f, $"{F(from, "0.00")} → {F(r.Feet.Y, "0.00")} m (needs {F(top, "0.00")}), at ({F(r.Feet.X, "0.0")}, {F(r.Feet.Z, "0.0")})");
+        }
     }
 
     static void LedgeTest(string name, float h, bool crouch, bool expect, bool jump = true)

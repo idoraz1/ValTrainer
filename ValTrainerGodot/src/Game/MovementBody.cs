@@ -5,21 +5,21 @@ namespace ValTrainer.Game;
 
 /// <summary>
 /// The numbers behind jumping, falling and ability movement (metres, seconds). VALORANT runs on Unreal Engine 4's
-/// character movement. Riot publishes no jump numbers, so the jump uses Unreal's stock jump height (JumpZVelocity
-/// 420 cm/s at 980 cm/s² = 0.90 m apex), which matches the documented spots where ~1 m boxes need a crouch-jump, with the
-/// trainer's existing gravity (unchanged falls), so a jump lasts 0.60 s. Crouch-jumps follow Unreal (the capsule shrinks
-/// around its centre in the air). Weapon numbers are Riot's: airborne error per weapon (WeaponDef.AirErr: rifles 10°,
+/// character movement. Riot publishes no jump numbers. Known: a jump lasts 0.71 s (frame-counted) and its height is between
+/// 0.8 and 1.2 m (patch 0.50 raised the height at which fire hits a jumping player from 0.8 to 1.2 m). Within that, 1.12 m
+/// is an ESTIMATE: 1 m steps, which VALORANT's maps are full of, are one plain jump. Until 1.29 it was 0.90 m (Unreal's
+/// stock jump), 5 cm too low for them. Crouch-jumps follow Unreal (the capsule shrinks around its centre in the air). Weapon numbers are Riot's: airborne error per weapon (WeaponDef.AirErr: rifles 10°,
 /// Sheriff 7°, Operator 15°) and the patch 1.09 landing penalty (7° for 0.225 s). Fall damage per the official wiki.
 /// </summary>
 public static class MovementTuning
 {
     /// <summary>Gravity for jumps and falls (m/s²). With <see cref="JumpSpeed"/> it gives VALORANT's 0.71 s jump, frame-counted
     /// from a Range recording (2026-10-18: 10 jumps, 0.71 ± 0.01 s in the air, rise and fall equally long, so constant
-    /// gravity; research\jump-measure.md). Until 1.16: 20 m/s² and 6.0 m/s (the same apex in 0.60 s: too snappy).</summary>
-    public const float Gravity = 14.3f;
-    /// <summary>Take-off speed of a jump (m/s): apex = JumpSpeed² / 2g = 0.90 m (unchanged: the 0.95 m / 1.25 m ledge reach
-    /// stays), time in the air = 2·JumpSpeed / g = 0.71 s.</summary>
-    public const float JumpSpeed = 5.07f;
+    /// gravity; research\jump-measure.md). Until 1.29: 14.3 m/s² and 5.07 m/s (0.90 m high, as long in the air).</summary>
+    public const float Gravity = 17.8f;
+    /// <summary>Take-off speed of a jump (m/s): apex = JumpSpeed² / 2g = 1.12 m (ledge reach 1.17 m, crouch-jump
+    /// 1.47 m), time in the air = 2·JumpSpeed / g = 0.71 s.</summary>
+    public const float JumpSpeed = 6.32f;
     /// <summary>Air control (m/s²): the movement keys steer you while airborne (turning keeps your speed) and can brake,
     /// but never add speed beyond your take-off speed or the run speed: no bunny-hop gain.</summary>
     public const float AirAccel = 20f;
@@ -37,11 +37,10 @@ public static class MovementTuning
     /// <summary>… for this long (seconds).</summary>
     public const float LandingErrTime = 0.225f;
     /// <summary>Impact speed (m/s) at or above which a landing plays its sound (in-game: binary cue). Midpoint
-    /// between the two calibrated jumps — crouch-jump ≈4.23 (the tuck shortens the fall, silent) and standing
-    /// jump ≈5.22 (audible) — with a real margin under the standing jump: live framerates quantize the impact
-    /// speed by ±0.1, so the threshold must not sit within 1% of it. (At g = 20 these were 5.0 / 6.17 → 5.8; impact
-    /// speeds from the same heights scale with √g.)</summary>
-    public const float LandingSoundSpeed = 4.9f;
+    /// between the two jumps — crouch-jump ≈5.5 (the tuck shortens the fall, silent) and standing jump ≈6.4 (audible) —
+    /// with a real margin under the standing jump: live framerates quantize the impact speed by ±0.1, so the threshold
+    /// must not sit within 1% of it. (Impact speed = √(2 · gravity · fall height): work it out again if the jump changes.)</summary>
+    public const float LandingSoundSpeed = 5.95f;
     /// <summary>Falls shorter than this (highest point to landing, metres) never hurt. Wiki: ~15 damage at 8 m, ~100 at 17 m,
     /// to health only (shields don't absorb it).</summary>
     public const float FallDamageFrom = 8f;
