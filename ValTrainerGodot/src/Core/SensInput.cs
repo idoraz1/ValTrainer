@@ -28,7 +28,7 @@ public static class SensInput
 public static class MouseSetup
 {
     public const int MinDpi = 50, MaxDpi = 32000;
-    public static readonly int[] DpiPresets = { 400, 800, 1000, 1200, 1600, 2000, 3200 };
+    public static readonly int[] DpiPresets = { 400, 800, 1000, 1200, 1600, 2000, 2400, 3200, 4000, 4800, 6400, 8000 };
     /// <summary>Polling rate choices in Hz; 0 = not set.</summary>
     public static readonly int[] PollingPresets = { 0, 125, 250, 500, 1000, 2000, 4000, 8000 };
 

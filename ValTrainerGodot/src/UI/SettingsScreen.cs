@@ -203,9 +203,7 @@ public partial class SettingsScreen : ScreenBase
             St.UseSensOverride = custom;
         }));
         v.AddChild(SensRow());
-        v.AddChild(Selector("Mouse DPI", () => St.Dpi.ToString(Inv),
-            d => St.Dpi = MouseSetup.StepDpi(St.Dpi, d),
-            note: () => L.N("For eDPI, cm/360 and your sens history")));
+        v.AddChild(DpiRow());
         v.AddChild(Selector("Mouse polling rate", () => MouseSetup.PollingText(St.PollingHz),
             d => St.PollingHz = MouseSetup.StepPolling(St.PollingHz, d),
             note: () => L.N("As in your mouse software, for your sens history")));
@@ -1053,6 +1051,54 @@ public partial class SettingsScreen : ScreenBase
             edit.AddThemeColorOverride("font_color", St.UseSensOverride ? UiTheme.Warn : UiTheme.Text);
             row.Refresh();
         });
+        return row;
+    }
+
+    /// <summary>"Mouse DPI": arrows step through the presets around a box you click and type any DPI into (Enter), the same
+    /// as in the pause menu (Discord suggestion: DPIs over 3200).</summary>
+    SettingRow DpiRow()
+    {
+        float k = K;
+        var row = new SettingRow { K = k, Label = "Mouse DPI", Stacked = stacked, Note = () => L.N("Type yours or use the arrows · for eDPI, cm/360 and your sens history") };
+        var sel = HBox(6 * k);
+        sel.CustomMinimumSize = new Vector2(stacked ? 0 : 250 * k, 0);
+        sel.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        sel.SizeFlagsStretchRatio = 1.15f;
+        var l = new VButton { Kind = VButton.Look.Arrow, Dir = -1, K = k, CustomMinimumSize = new Vector2(36 * k, 36 * k), SizeFlagsVertical = SizeFlags.ShrinkCenter };
+        var r = new VButton { Kind = VButton.Look.Arrow, Dir = 1, K = k, CustomMinimumSize = new Vector2(36 * k, 36 * k), SizeFlagsVertical = SizeFlags.ShrinkCenter };
+        var edit = new LineEdit
+        {
+            MaxLength = 6, Alignment = HorizontalAlignment.Center, SelectAllOnFocus = true, CustomMinimumSize = new Vector2(0, 36 * k),
+            SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkCenter,
+            TooltipText = L.T("Click and type your mouse DPI, then Enter"),
+        };
+        StyleEdit(edit, k, 18);
+        string Shown() => St.Dpi.ToString(Inv);
+        edit.Text = Shown();
+        void Apply()
+        {
+            if (MouseSetup.TryParseDpi(edit.Text, out int dpi) && dpi != St.Dpi) { St.Dpi = dpi; Changed(); }
+            edit.Text = Shown(); // invalid input: back to the current value
+        }
+        l.Pressed += () => { St.Dpi = MouseSetup.StepDpi(St.Dpi, -1); Changed(); };
+        r.Pressed += () => { St.Dpi = MouseSetup.StepDpi(St.Dpi, 1); Changed(); };
+        edit.TextSubmitted += _ => { Apply(); edit.ReleaseFocus(); };
+        edit.FocusExited += Apply;
+        sel.AddChild(l); sel.AddChild(edit); sel.AddChild(r);
+        row.AddChild(sel);
+        refreshers.Add(() =>
+        {
+            if (!edit.HasFocus() && edit.Text != Shown()) edit.Text = Shown();
+            row.Refresh();
+        });
+        // Dev "--settings-type-dpi N": types N into the box and presses Enter after 1 s (test of the typed value)
+        if (CmdLine.DevAfter("--settings-type-dpi") is { } typed)
+            GetTree().CreateTimer(1.0).Timeout += () =>
+            {
+                if (!IsInstanceValid(edit) || !edit.IsInsideTree()) return;
+                edit.GrabFocus(); edit.Text = typed; edit.EmitSignal(LineEdit.SignalName.TextSubmitted, typed);
+                Log.Info($"[settings-type-dpi] typed {typed}: DPI {St.Dpi}, shown {edit.Text}");
+            };
         return row;
     }
 

@@ -178,7 +178,8 @@ static class SensHistoryCheck
         // 13. mouse setup input: typed DPI, DPI / polling presets step and wrap (typed values step to their neighbours)
         Ok(MouseSetup.TryParseDpi(" 1600 ", out int dp) && dp == 1600 && !MouseSetup.TryParseDpi("abc", out _) && !MouseSetup.TryParseDpi("0", out _)
            && !MouseSetup.TryParseDpi("99999", out _) && MouseSetup.StepDpi(800, 1) == 1000 && MouseSetup.StepDpi(1100, 1) == 1200
-           && MouseSetup.StepDpi(1100, -1) == 1000 && MouseSetup.StepDpi(3200, 1) == 400 && MouseSetup.StepDpi(400, -1) == 3200,
+           && MouseSetup.StepDpi(1100, -1) == 1000 && MouseSetup.StepDpi(3200, 1) == 4000 && MouseSetup.StepDpi(4000, 1) == 4800
+           && MouseSetup.StepDpi(8000, 1) == 400 && MouseSetup.StepDpi(400, -1) == 8000 && MouseSetup.TryParseDpi("4800", out int hi) && hi == 4800,
             "DPI: typed values, presets step and wrap");
         Ok(MouseSetup.StepPolling(0, 1) == 125 && MouseSetup.StepPolling(8000, 1) == 0 && MouseSetup.StepPolling(0, -1) == 8000
            && MouseSetup.StepPolling(1000, 1) == 2000 && MouseSetup.StepPolling(300, -1) == 250,
