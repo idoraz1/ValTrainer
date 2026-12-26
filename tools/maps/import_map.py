@@ -14,6 +14,8 @@ OUT = os.path.join(ROOT, "assets", "maps", KEY)
 CELL = 20.0
 # The Wine corner lies 1 m under A Main and the game's ground plane is 0, so the main floor is at 1.
 ORIGIN = {"ascent": (55.0, 3.0, -111.0)}[KEY]
+# Colour changes for ValTrainer: enemies have a red outline, so the red brick behind Heaven and Hell is made light.
+RECOLOUR = {"ascent": {"brick": (1.35, 2.1, 2.4)}}.get(KEY, {})
 COARSE = 0.1            # uneven ground made of many thin steps is joined to steps of this height
 os.makedirs(OUT, exist_ok=True)
 org = np.array(ORIGIN)
@@ -132,7 +134,7 @@ num = lambda v: f"{round(float(v), 4):g}f"
 for m in mats:
     if m["name"] not in names: continue
     p = m.get("pbrMetallicRoughness", {}); tex = lambda d, role: f'"{picture(d["index"], role)}"' if d else "null"
-    col = p.get("baseColorFactor", [1, 1, 1, 1]); em = m.get("emissiveFactor", [0, 0, 0])
+    col = [c * k for c, k in zip(p.get("baseColorFactor", [1, 1, 1, 1]), RECOLOUR.get(m["name"], (1, 1, 1)))]; em = m.get("emissiveFactor", [0, 0, 0])
     rows.append(f'            new("{m["name"]}", {tex(p.get("baseColorTexture"), "colour")}, {tex(m.get("normalTexture"), "normal")}, {tex(p.get("metallicRoughnessTexture"), "shade")}, new Vector3({", ".join(num(c) for c in col[:3])}), {num(p.get("roughnessFactor", 1))}, {num(p.get("metallicFactor", 1))}, new Vector3({", ".join(num(c) for c in em)}), {num(m.get("alphaCutoff", .5) if m.get("alphaMode") == "MASK" else 0)}),')
 ex = g["extras"]; lm = ex["lightmap"]; lk = ex["look"]; light = picture(lm["texture"], "light")
 assert lm["encoding"] == "sqrt"

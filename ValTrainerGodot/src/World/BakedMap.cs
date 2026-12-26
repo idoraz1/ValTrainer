@@ -79,7 +79,7 @@ public sealed class BakedMap
         var s = new ShaderMaterial { Shader = GD.Load<Shader>($"{SurfaceLib.ShaderDir}baked{(leaf ? "_leaf" : "")}{(lite ? "_lite" : "")}.gdshader") };
         s.SetShaderParameter("tex_colour", Tex(m.Colour));
         s.SetShaderParameter("tex_light", Tex(Light));
-        s.SetShaderParameter("tint", m.Name == "brick" && EnvDev.Has("palebrick") ? m.Tint * new Vector3(1.35f, 2.1f, 2.4f) : m.Tint);
+        s.SetShaderParameter("tint", m.Tint);
         s.SetShaderParameter("glow", m.Glow * 2.6f * Scale);
         s.SetShaderParameter("light_scale", LightRange * Scale);
         s.SetShaderParameter("rough", m.Rough);

@@ -23,7 +23,7 @@ public static partial class BakedMaps
             new("boards_red", "greywood.jpg", "greywood_n.jpg", "greywood_s.jpg", new Vector3(0.807f, 0.162f, 0.0931f), 1f, 0f, new Vector3(0f, 0f, 0f), 0f),
             new("boards_teal", "greenwood.jpg", "greenwood_n.jpg", "greenwood_s.jpg", new Vector3(0.7157f, 1f, 0.9216f), 1f, 0f, new Vector3(0f, 0f, 0f), 0f),
             new("boards_white", "greywood.jpg", "greywood_n.jpg", "greywood_s.jpg", new Vector3(1f, 1f, 1f), 1f, 0f, new Vector3(0f, 0f, 0f), 0f),
-            new("brick", "brick.jpg", "brick_n.jpg", "brick_s.jpg", new Vector3(0.807f, 0.8963f, 0.9387f), 1f, 0f, new Vector3(0f, 0f, 0f), 0f),
+            new("brick", "brick.jpg", "brick_n.jpg", "brick_s.jpg", new Vector3(1.0894f, 1.8822f, 2.2528f), 1f, 0f, new Vector3(0f, 0f, 0f), 0f),
             new("bronze", "bronze.png", "bronze_n.png", null, new Vector3(1f, 1f, 1f), 0.38f, 0.75f, new Vector3(0f, 0f, 0f), 0f),
             new("cloth_red", "cloth.jpg", "cloth_n.jpg", "cloth_s.jpg", new Vector3(0.807f, 0.0887f, 0.0612f), 1f, 0f, new Vector3(0f, 0f, 0f), 0f),
             new("cloth_teal", "cloth.jpg", "cloth_n.jpg", "cloth_s.jpg", new Vector3(0.0931f, 0.2384f, 0.2384f), 1f, 0f, new Vector3(0f, 0f, 0f), 0f),
