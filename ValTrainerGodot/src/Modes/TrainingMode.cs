@@ -77,6 +77,12 @@ public abstract class TrainingMode
     public virtual bool UsesHeadshots => false;
     /// <summary>null = the shooting range.</summary>
     public virtual MapSpot? Map => null;
+    /// <summary>The player chooses in the drill preview whether this drill takes place in the training room or on a map
+    /// (<see cref="DrillPlaces"/>); the drill reads its place when it is made.</summary>
+    public virtual bool CanChoosePlace => false;
+    /// <summary>Slow work this drill needs before it can start, safe to run on a worker thread (the preview does, and shows
+    /// "loading" meanwhile). The drill still starts correctly without it, only later. Null = nothing.</summary>
+    public virtual Action? Prepare => null;
     public virtual Vector3 StartFeet => Vector3.Zero;
     public virtual float StartYaw => 0f;
     public virtual string? Subtitle => null;

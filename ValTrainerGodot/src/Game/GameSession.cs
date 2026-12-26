@@ -257,8 +257,18 @@ public partial class GameSession : Node3D, IGame
             Log.Info($"[dev] session tier {Tier}{(Adaptive != null ? $", adaptive from {Adaptive.Level:0.0}" : "")}{(EaseLastSeconds > 0 ? $", ease last {EaseLastSeconds:0} s" : "")}");
     }
 
+    /// <summary>Dev "--preview-time": how long each part of the last <see cref="Restart"/> took (ms). Null = not measured.</summary>
+    internal static List<(string Part, double Ms)>? LoadParts;
+
     public void Restart()
     {
+        long mark = System.Diagnostics.Stopwatch.GetTimestamp();
+        void Mark(string part)
+        {
+            if (LoadParts == null) return;
+            LoadParts.Add((part, System.Diagnostics.Stopwatch.GetElapsedTime(mark).TotalMilliseconds));
+            mark = System.Diagnostics.Stopwatch.GetTimestamp();
+        }
         envRoot?.QueueFree();
         World?.QueueFree();
         viewmodel?.QueueFree();
@@ -293,6 +303,7 @@ public partial class GameSession : Node3D, IGame
         View.Zoom = View.VisualZoom = 1;
         View.RecoilPitch = View.RecoilYaw = 0;
 
+        Mark("drill");
         // The range's extra boxes are listed once: the Rewind records exactly what was built (some depend on the tier).
         var extras = Mode.Map == null ? Mode.ExtraSolids.ToList() : new List<Box>();
         var built = Mode.Map != null
@@ -301,18 +312,22 @@ public partial class GameSession : Node3D, IGame
         envRoot = built.Root;
         AddChild(envRoot);
         solid = built.Solid;
+        Mark("room");
 
         World = new Node3D { Name = "ModeWorld" };
         AddChild(World);
         Effects.Root = World;
         Effects.Prewarm();
         SkinRestart(); // skin kill effects / finishers: a fresh pool + tracker; Equip below builds the gun's recipes (SkinSession.cs)
+        Mark("effects");
         if (Mode is BotMode) BotCharacter.Prewarm(World, Enemy, Main.I.Settings.Outlines, Mode.StartFeet + new Vector3(0, -3f, -4f));
+        Mark("enemies");
 
         cam = new Camera3D { Fov = PlayerView.HipHFov, KeepAspect = Camera3D.KeepAspectEnum.Width, Near = 0.03f, Far = 400f, Current = true };
         AddChild(cam);
 
         Equip(Weapons.Get(Mode.ActiveWeapon));
+        Mark("gun");
         string? askedGun = CmdLine.DevAfter("--gun");
         if (Main.I.Dev && !Demo && (Mode.ActiveWeapon != Mode.Weapon || askedGun != null))
             Log.Info($"[gun] {Mode.Key}: {Mode.ActiveWeapon} active (drill default {Mode.Weapon}{(Mode.ForcePick ? ", dev --gun" : "")})"
@@ -327,6 +342,7 @@ public partial class GameSession : Node3D, IGame
         };
         replay = Demo || FreePlay ? null : StartReplay(extras); // before Begin: it spawns the first bots / targets
         Mode.Begin(this);
+        Mark("begin");
         if (Main.I.Dev && !Demo) DevAdsArgs(); // --force-ads (AdsSession.cs)
         if (Demo && Mode.Key == "counterstrafe") Mover.KeyOverride = DemoStrafeKey;
         if (Demo && Mode.Key == "siteclear") { demoPath = null; demoPathTask = null; Mover.KeyOverride = DemoWalkKey; }
@@ -338,6 +354,7 @@ public partial class GameSession : Node3D, IGame
         State = straightIn ? St.Running : St.Countdown;
         LockMouse();
         UpdateCamera();
+        Mark("rest");
     }
 
     // ---------------- input ----------------

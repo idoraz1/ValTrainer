@@ -83,7 +83,7 @@
     "src/Warmup/WarmupCard.cs:232"
   ],
   "180 flicks": [
-    "src/Modes/ClutchMode.cs:512"
+    "src/Modes/ClutchMode.cs:569"
   ],
   "1: not at all": [
     "src/Warmup/LockInMatchLog.cs:323"
@@ -98,7 +98,7 @@
     "src/Agents/AgentDrills.cs:313"
   ],
   "1v3 Clutch": [
-    "src/Modes/ClutchMode.cs:30"
+    "src/Modes/ClutchMode.cs:32"
   ],
   "1–2σ: could easily be luck": [
     "src/Modes/SensFinderCompare.cs:493"
@@ -308,7 +308,7 @@
     "src/Analysis/Assess.cs:436"
   ],
   "A glow on your gun only": [
-    "src/UI/SettingsScreen.cs:620"
+    "src/UI/SettingsScreen.cs:618"
   ],
   "A grenade that forces everyone inside to crouch and move slowly.": [
     "src/Agents/AgentRoster.cs:223"
@@ -486,7 +486,7 @@
     "src/UI/SettingsKeybinds.cs:48"
   ],
   "Abilities C Q E X": [
-    "src/UI/SettingsScreen.cs:696"
+    "src/UI/SettingsScreen.cs:694"
   ],
   "Ability C (grenade)": [
     "src/Valorant/Keybinds.cs:351"
@@ -619,7 +619,7 @@
     "src/Warmup/WarmupPlan.cs:32"
   ],
   "Add a crosshair code to your list": [
-    "src/UI/SettingsScreen.cs:314"
+    "src/UI/SettingsScreen.cs:312"
   ],
   "Add a title ({0}+ characters) and describe your idea ({1}+ characters)": [
     "src/UI/BugReport.cs:370"
@@ -634,7 +634,7 @@
     "src/UI/MenuScreen.cs:740"
   ],
   "ADD CODES IN SETTINGS (CROSSHAIR)": [
-    "src/Game/GameSession.cs:1070"
+    "src/Game/GameSession.cs:1087"
   ],
   "ADS": [
     "src/Modes/CrosshairFinderDraw.cs:139",
@@ -690,7 +690,7 @@
     "src/Modes/Agents/InitiatorDrill.cs:735"
   ],
   "Agent abilities + aim": [
-    "src/UI/DrillPreview.cs:531"
+    "src/UI/DrillPreview.cs:668"
   ],
   "AGENT LOCK-IN": [
     "src/UI/AgentsScreen.cs:504"
@@ -729,7 +729,7 @@
     "src/Modes/AimPlusMicroshot.cs:18",
     "src/Modes/AimPlusPopup.cs:19",
     "src/Modes/AimPlusSwitch.cs:20",
-    "src/Modes/ClutchMode.cs:32",
+    "src/Modes/ClutchMode.cs:34",
     "src/Modes/TrainingMode.cs:17"
   ],
   "AIM & ACCOUNT": [
@@ -754,7 +754,7 @@
     "src/UI/MenuScreen.cs:307"
   ],
   "Aim drill targets": [
-    "src/UI/SettingsScreen.cs:220"
+    "src/UI/SettingsScreen.cs:218"
   ],
   "Aim error at shot": [
     "src/Modes/StrafeDuelMode.cs:234"
@@ -790,7 +790,7 @@
     "src/UI/MenuScreen.cs:286"
   ],
   "Aim, Aim+ and movement rooms · {0} of {1} unlocked · click to see all": [
-    "src/UI/SettingsScreen.cs:565"
+    "src/UI/SettingsScreen.cs:563"
   ],
   "Aiming down sights (Vandal, Phantom, Headhunter): your own ADS crosshair, {0}.": [
     "src/UI/CrosshairView.cs:408"
@@ -858,10 +858,10 @@
     "src/Valorant/Keybinds.cs:350"
   ],
   "Ammo: normal · U for unlimited": [
-    "src/UI/DrillPreview.cs:170"
+    "src/UI/DrillPreview.cs:178"
   ],
   "Ammo: unlimited (practice) · U": [
-    "src/UI/DrillPreview.cs:170"
+    "src/UI/DrillPreview.cs:178"
   ],
   "An afterimage beam slows enemies, then you get a big speed boost.": [
     "src/Agents/AgentRoster.cs:91"
@@ -918,7 +918,7 @@
   ],
   "Anti-aliasing": [
     "src/UI/MenuScreen.cs:677",
-    "src/UI/SettingsScreen.cs:703"
+    "src/UI/SettingsScreen.cs:701"
   ],
   "Anyone who looks at it can only see 6 m.": [
     "src/Modes/Agents/InitiatorAbilities.cs:50"
@@ -927,18 +927,18 @@
     "src/Game/Skins/SkinCatalog.cs:105"
   ],
   "Applies on next drill": [
-    "src/UI/SettingsScreen.cs:548",
-    "src/UI/SettingsScreen.cs:582",
-    "src/UI/SettingsScreen.cs:584"
+    "src/UI/SettingsScreen.cs:546",
+    "src/UI/SettingsScreen.cs:580",
+    "src/UI/SettingsScreen.cs:582"
   ],
   "Applies on next drill · VALORANT uses left": [
-    "src/UI/SettingsScreen.cs:585"
+    "src/UI/SettingsScreen.cs:583"
   ],
   "Applies on next drill · VALORANT uses right": [
-    "src/UI/SettingsScreen.cs:585"
+    "src/UI/SettingsScreen.cs:583"
   ],
   "APPLY": [
-    "src/UI/SettingsScreen.cs:1137"
+    "src/UI/SettingsScreen.cs:1155"
   ],
   "APPLY TO ALL GUNS": [
     "src/UI/SkinPicker.cs:362",
@@ -969,16 +969,13 @@
     "src/Agents/AgentRoster.cs:143"
   ],
   "Arrows: every other gun · click to pick per gun": [
-    "src/UI/SettingsScreen.cs:608"
+    "src/UI/SettingsScreen.cs:606"
   ],
   "As a drill shows it": [
     "src/UI/SkinPicker.cs:673"
   ],
   "As a thank-you, supporters get every skin and room theme at once, new ones too: Settings → About → Get my code, with the email you donated with. These are cosmetic only: every drill and coach feature is free for everyone, and all cosmetics can still be earned by playing.": [
     "src/UI/SupportPrompt.cs:109"
-  ],
-  "As in your mouse software, for your sens history": [
-    "src/UI/SettingsScreen.cs:209"
   ],
   "AS {0}": [
     "src/Warmup/LockInHandoff.cs:101"
@@ -996,19 +993,19 @@
     "src/Core/Difficulty.cs:40"
   ],
   "Ask GitHub once now whether a newer release is out": [
-    "src/UI/SettingsScreen.cs:826"
+    "src/UI/SettingsScreen.cs:824"
   ],
   "ask github.com for the latest ValTrainer release, at startup and every 6 hours": [
     "src/UI/UpdatesPrompt.cs:102"
   ],
   "ASSETS": [
-    "src/UI/SettingsScreen.cs:1319"
+    "src/UI/SettingsScreen.cs:1337"
   ],
   "at search limit": [
     "src/Modes/SensFinderMode.cs:774"
   ],
   "At startup and every 6 hours, asks GitHub whether a newer release is out (nothing about you is sent)": [
-    "src/UI/SettingsScreen.cs:795"
+    "src/UI/SettingsScreen.cs:793"
   ],
   "At that sens: {0}.": [
     "src/UI/ProfileSensHistory.cs:272"
@@ -1042,7 +1039,7 @@
     "src/Modes/DefenseModes.cs:605"
   ],
   "AUDIO": [
-    "src/UI/SettingsScreen.cs:638"
+    "src/UI/SettingsScreen.cs:636"
   ],
   "Aurora": [
     "src/Game/Skins/SkinCatalog.cs:80"
@@ -1051,13 +1048,13 @@
     "src/UI/SettingsScreen.cs:42"
   ],
   "Auto follows your VALORANT language (then Windows')": [
-    "src/UI/SettingsScreen.cs:265"
+    "src/UI/SettingsScreen.cs:263"
   ],
   "Auto · {0}": [
-    "src/UI/SettingsScreen.cs:252"
+    "src/UI/SettingsScreen.cs:250"
   ],
   "Auto · {0}: {1}": [
-    "src/UI/SettingsScreen.cs:252"
+    "src/UI/SettingsScreen.cs:250"
   ],
   "auto-imported": [
     "src/UI/MenuScreen.cs:648"
@@ -1115,7 +1112,7 @@
     "src/Modes/SheriffMode.cs:342",
     "src/Modes/TacticalModes.cs:596",
     "src/Modes/TacticalModes.cs:881",
-    "src/Modes/TrainingMode.cs:201"
+    "src/Modes/TrainingMode.cs:207"
   ],
   "avg {0:0.0} m": [
     "src/Modes/Agents/DuelistKits.cs:717",
@@ -1128,18 +1125,18 @@
     "src/UI/StatsScreen.cs:57"
   ],
   "B picks the gun": [
-    "src/UI/DrillPreview.cs:250"
+    "src/UI/DrillPreview.cs:284"
   ],
   "B picks the gun ({0} mid-drill)": [
-    "src/UI/DrillPreview.cs:250"
+    "src/UI/DrillPreview.cs:284"
   ],
   "B picks the gun, also mid-drill": [
-    "src/UI/DrillPreview.cs:250"
+    "src/UI/DrillPreview.cs:284"
   ],
   "BACK": [
     "src/Modes/SensFinderCompare.cs:338",
     "src/UI/AgentsScreen.cs:100",
-    "src/UI/DrillPreview.cs:259",
+    "src/UI/DrillPreview.cs:298",
     "src/UI/ProfileScreen.cs:115",
     "src/UI/ProgressScreen.cs:39",
     "src/UI/SettingsScreen.cs:100"
@@ -1154,7 +1151,7 @@
     "src/Modes/TacticalModes.cs:549"
   ],
   "BACK TO MENU": [
-    "src/UI/Hud.cs:883"
+    "src/UI/Hud.cs:917"
   ],
   "BACK TO YOUR REAL SENS FROM HERE ON": [
     "src/Warmup/WarmupCard.cs:201"
@@ -1181,13 +1178,13 @@
     "src/Progress/ProgressEngine.cs:202"
   ],
   "Badges are rated with the {0}": [
-    "src/UI/Hud.cs:1251"
+    "src/UI/Hud.cs:1282"
   ],
   "Badges are rated with the {0} or {1}": [
-    "src/UI/Hud.cs:1252"
+    "src/UI/Hud.cs:1283"
   ],
   "Badges are rated with {0}": [
-    "src/UI/Hud.cs:1253"
+    "src/UI/Hud.cs:1284"
   ],
   "BAITED — WIDE SWING NOW": [
     "src/Modes/MovementPlusModes.cs:327"
@@ -1248,12 +1245,12 @@
     "src/Warmup/LockInSetupCheck.cs:85"
   ],
   "BELOW ROOKIE": [
-    "src/UI/Hud.cs:1003",
+    "src/UI/Hud.cs:1034",
     "src/UI/StatsScreen.cs:311"
   ],
   "Below Rookie": [
     "src/Core/Difficulty.cs:304",
-    "src/UI/DrillPreview.cs:490"
+    "src/UI/DrillPreview.cs:627"
   ],
   "BELOW YOUR USUAL RANGE TODAY": [
     "src/Warmup/WarmupData.cs:289"
@@ -1268,7 +1265,7 @@
     "src/Modes/AimModes.cs:378"
   ],
   "BEST BADGE": [
-    "src/UI/DrillPreview.cs:488",
+    "src/UI/DrillPreview.cs:625",
     "src/UI/StatsScreen.cs:57",
     "src/UI/StatsScreen.cs:187"
   ],
@@ -1282,7 +1279,7 @@
     "src/UI/ProgressScreen.cs:143"
   ],
   "BEST · {0}": [
-    "src/UI/DrillPreview.cs:457"
+    "src/UI/DrillPreview.cs:594"
   ],
   "BETTER AT": [
     "src/Modes/SensFinderCompare.cs:437"
@@ -1297,10 +1294,10 @@
     "src/Modes/CrosshairFinderTabs.cs:276"
   ],
   "Bigger than this monitor: its own resolution is used": [
-    "src/UI/SettingsScreen.cs:494"
+    "src/UI/SettingsScreen.cs:492"
   ],
   "Black bars keep its shape, like VALORANT's letterbox": [
-    "src/UI/SettingsScreen.cs:493"
+    "src/UI/SettingsScreen.cs:491"
   ],
   "Blind A/B test": [
     "src/Modes/SensFinderMode.cs:39"
@@ -1356,7 +1353,7 @@
     "src/Warmup/WarmupPlan.cs:33"
   ],
   "bots and targets scale with it": [
-    "src/UI/DrillPreview.cs:213"
+    "src/UI/DrillPreview.cs:245"
   ],
   "Bots cross a gap between cover at 22–45 m. Operator: 2.5x scope, one-shot body, bolt action (or pick the Marshal / Outlaw).": [
     "src/Modes/BotModes.cs:328"
@@ -1364,7 +1361,7 @@
   "Bots react in ~{0:0} ms": [
     "src/Core/I18nCheck.cs:89",
     "src/UI/MenuScreen.cs:614",
-    "src/UI/SettingsScreen.cs:578"
+    "src/UI/SettingsScreen.cs:576"
   ],
   "bots run-and-gun": [
     "src/UI/MenuScreen.cs:615"
@@ -1452,7 +1449,7 @@
     "src/Agents/AgentRoster.cs:238"
   ],
   "BUY ME A COFFEE": [
-    "src/UI/SettingsScreen.cs:849",
+    "src/UI/SettingsScreen.cs:847",
     "src/UI/SupportPrompt.cs:114"
   ],
   "Buy Me a Coffee or Ko-fi: ValTrainer stays free either way": [
@@ -1556,7 +1553,7 @@
     "src/Modes/SensFinderMode.cs:847"
   ],
   "Change it in SETTINGS → Language": [
-    "src/UI/MenuScreen.cs:1445"
+    "src/UI/MenuScreen.cs:1457"
   ],
   "CHANGE RANK": [
     "src/UI/ProfileScreen.cs:308"
@@ -1569,6 +1566,12 @@
   ],
   "CHANGE · B": [
     "src/UI/GunPicker.cs:562"
+  ],
+  "CHANGE · P": [
+    "src/UI/DrillPreview.cs:214"
+  ],
+  "CHANGE · T": [
+    "src/UI/DrillPreview.cs:232"
   ],
   "Changed in VALORANT": [
     "src/UI/SettingsKeybinds.cs:337"
@@ -1592,7 +1595,7 @@
     "src/Modes/SensFinderDraw.cs:193"
   ],
   "Check for updates": [
-    "src/UI/SettingsScreen.cs:786"
+    "src/UI/SettingsScreen.cs:784"
   ],
   "Check GitHub for new versions and download them in the background": [
     "src/UI/UpdatesPrompt.cs:117"
@@ -1601,7 +1604,7 @@
     "src/UI/UpdatesPrompt.cs:98"
   ],
   "CHECK NOW": [
-    "src/UI/SettingsScreen.cs:803"
+    "src/UI/SettingsScreen.cs:801"
   ],
   "CHECK-IN": [
     "src/Warmup/LockInCheckIn.cs:172",
@@ -1611,7 +1614,7 @@
     "src/UI/AgentsScreen.cs:566"
   ],
   "Checking GitHub…": [
-    "src/UI/SettingsScreen.cs:948"
+    "src/UI/SettingsScreen.cs:946"
   ],
   "CHOKEHOLD · {0} held": [
     "src/Modes/DefenseModes.cs:491"
@@ -1629,10 +1632,10 @@
     "src/Modes/CrosshairFinderCore.cs:406"
   ],
   "CLASSIC": [
-    "src/UI/SettingsScreen.cs:220"
+    "src/UI/SettingsScreen.cs:218"
   ],
   "Classic hit sounds": [
-    "src/UI/SettingsScreen.cs:617"
+    "src/UI/SettingsScreen.cs:615"
   ],
   "Clean": [
     "src/World/RoomThemes.cs:209"
@@ -1716,8 +1719,12 @@
     "src/UI/Hud.cs:758"
   ],
   "Click and type your mouse DPI, then Enter": [
-    "src/UI/Hud.cs:829",
-    "src/UI/SettingsScreen.cs:1073"
+    "src/UI/Hud.cs:826",
+    "src/UI/SettingsScreen.cs:1057"
+  ],
+  "Click and type your polling rate in Hz, then Enter (empty = not set)": [
+    "src/UI/Hud.cs:846",
+    "src/UI/SettingsScreen.cs:1064"
   ],
   "Click equips · ←/→ skins · 1–5 levels · V variants · ↑/↓ guns · Y inspect · R reload · Tab view · Esc closes": [
     "src/UI/SkinPicker.cs:368"
@@ -1752,10 +1759,10 @@
     "src/Modes/SensFinderDraw.cs:109"
   ],
   "Click to pick from the buy menu · B in a drill's preview": [
-    "src/UI/SettingsScreen.cs:597"
+    "src/UI/SettingsScreen.cs:595"
   ],
   "Click to pick per gun, with a 3D preview · cosmetic only": [
-    "src/UI/SettingsScreen.cs:608"
+    "src/UI/SettingsScreen.cs:606"
   ],
   "Click to rename · {0}": [
     "src/UI/SettingsCrosshair.cs:142"
@@ -1770,7 +1777,7 @@
     "src/UI/SettingsKeybinds.cs:213"
   ],
   "Click, type your sensitivity (e.g. 0.35), press Enter": [
-    "src/UI/SettingsScreen.cs:1020"
+    "src/UI/SettingsScreen.cs:1018"
   ],
   "click: how to unlock": [
     "src/UI/SkinPicker.cs:743"
@@ -1798,13 +1805,13 @@
     "src/Modes/CrosshairFinderCore.cs:379"
   ],
   "CLUTCH": [
-    "src/Modes/ClutchMode.cs:414"
+    "src/Modes/ClutchMode.cs:470"
   ],
   "CM / 360 VS PROS": [
     "src/UI/ProfileScreen.cs:781"
   ],
   "CM / 360°": [
-    "src/UI/SettingsScreen.cs:439"
+    "src/UI/SettingsScreen.cs:437"
   ],
   "COACH": [
     "src/UI/BugReport.cs:337",
@@ -1834,8 +1841,8 @@
     "src/Progress/CoachTrack.cs:139"
   ],
   "COACH REVIEW": [
-    "src/UI/Hud.cs:1307",
-    "src/UI/Hud.cs:1309"
+    "src/UI/Hud.cs:1338",
+    "src/UI/Hud.cs:1340"
   ],
   "Coach: {0}": [
     "src/Progress/ProgressApi.cs:298"
@@ -1853,7 +1860,7 @@
     "src/Warmup/PlaylistsScreen.cs:109"
   ],
   "Code of the crosshair ValTrainer uses now": [
-    "src/UI/SettingsScreen.cs:236"
+    "src/UI/SettingsScreen.cs:234"
   ],
   "codes start with VT-": [
     "src/Warmup/PlaylistsScreen.cs:199"
@@ -1883,7 +1890,7 @@
     "src/Warmup/LockInWidgets.cs:15"
   ],
   "COMMUNITY": [
-    "src/UI/DrillPreview.cs:343",
+    "src/UI/DrillPreview.cs:437",
     "src/UI/MenuScreen.cs:948"
   ],
   "COMPARE 2 SENS": [
@@ -1955,7 +1962,7 @@
     "src/Modes/SensFinderMode.cs:773"
   ],
   "CONFIRM?": [
-    "src/UI/SettingsScreen.cs:1259"
+    "src/UI/SettingsScreen.cs:1277"
   ],
   "Confirmation · round {0} / {1}": [
     "src/Modes/SensFinderMode.cs:815"
@@ -1995,11 +2002,11 @@
     "src/UI/SettingsCrosshair.cs:186"
   ],
   "Copied": [
-    "src/UI/SettingsScreen.cs:901"
+    "src/UI/SettingsScreen.cs:899"
   ],
   "COPIED ✓": [
     "src/UI/MenuScreen.cs:707",
-    "src/UI/SettingsScreen.cs:414"
+    "src/UI/SettingsScreen.cs:412"
   ],
   "Copied. Paste it anywhere (Ctrl+V).": [
     "src/UI/BugReport.cs:1071"
@@ -2023,8 +2030,8 @@
   "COPY": [
     "src/UI/SettingsCrosshair.cs:183",
     "src/UI/SettingsCrosshair.cs:188",
-    "src/UI/SettingsScreen.cs:411",
-    "src/UI/SettingsScreen.cs:416"
+    "src/UI/SettingsScreen.cs:409",
+    "src/UI/SettingsScreen.cs:414"
   ],
   "COPY CALIBRATION LINE": [
     "src/UI/ProfileScreen.cs:314"
@@ -2044,7 +2051,7 @@
     "src/UI/BugReport.cs:784"
   ],
   "Copy it in VALORANT (Export Profile Code), then PASTE here": [
-    "src/UI/SettingsScreen.cs:315"
+    "src/UI/SettingsScreen.cs:313"
   ],
   "Copy it with the button": [
     "src/Modes/CrosshairFinderMode.cs:1034"
@@ -2057,7 +2064,7 @@
     "src/UI/BugReport.cs:781"
   ],
   "COPY SYSTEM INFO": [
-    "src/UI/SettingsScreen.cs:888"
+    "src/UI/SettingsScreen.cs:886"
   ],
   "Copy the code, then paste it in VALORANT: Settings → Crosshair → Import Profile Code": [
     "src/UI/SettingsCrosshair.cs:190"
@@ -2066,7 +2073,7 @@
     "src/Modes/CrosshairFinderMode.cs:1044"
   ],
   "Copy, then paste it in VALORANT: Settings → Crosshair → Import Profile Code": [
-    "src/UI/SettingsScreen.cs:419"
+    "src/UI/SettingsScreen.cs:417"
   ],
   "Core": [
     "src/Game/Skins/SkinCatalog.cs:105"
@@ -2075,19 +2082,19 @@
     "src/UI/SkinLevelTrack.cs:336"
   ],
   "Cosmetic only · never in Sens / Crosshair Finder": [
-    "src/UI/SettingsScreen.cs:613"
+    "src/UI/SettingsScreen.cs:611"
   ],
   "Cosmic controller who places stars across the map and turns them into smokes, pulls or stuns.": [
     "src/Agents/AgentRoster.cs:154"
   ],
   "Couldn't check for updates": [
-    "src/UI/SettingsScreen.cs:951"
+    "src/UI/SettingsScreen.cs:949"
   ],
   "Couldn't check for updates: {0}": [
-    "src/UI/SettingsScreen.cs:951"
+    "src/UI/SettingsScreen.cs:949"
   ],
   "Couldn't reach the supporter server: check your connection and try again": [
-    "src/UI/SettingsScreen.cs:1182"
+    "src/UI/SettingsScreen.cs:1200"
   ],
   "Couldn't read your VALORANT crosshair profiles, so this is VALORANT's default crosshair. Paste your crosshair code in Settings → Crosshair to use yours.": [
     "src/Valorant/ValorantImporter.cs:284"
@@ -2148,14 +2155,14 @@
     "src/Modes/TacticalSite.cs:51"
   ],
   "CROSSHAIR": [
-    "src/UI/Hud.cs:933",
+    "src/UI/Hud.cs:964",
     "src/UI/MenuScreen.cs:682",
     "src/UI/SettingsKeybinds.cs:323",
-    "src/UI/SettingsScreen.cs:227"
+    "src/UI/SettingsScreen.cs:225"
   ],
   "Crosshair": [
     "src/Modes/CrosshairFinderMode.cs:1025",
-    "src/UI/SettingsScreen.cs:228",
+    "src/UI/SettingsScreen.cs:226",
     "src/Warmup/LockInSetupCheck.cs:60"
   ],
   "Crosshair at head height": [
@@ -2174,7 +2181,7 @@
     "src/Modes/CrosshairFinderMode.cs:42"
   ],
   "CROSSHAIR FINDER PICKS THE CROSSHAIR HERE": [
-    "src/Game/GameSession.cs:1067"
+    "src/Game/GameSession.cs:1084"
   ],
   "Crosshair Finder result": [
     "src/UI/SettingsCrosshair.cs:20"
@@ -2202,7 +2209,7 @@
   ],
   "Crosshair profile": [
     "src/UI/MenuScreen.cs:679",
-    "src/UI/SettingsScreen.cs:709"
+    "src/UI/SettingsScreen.cs:707"
   ],
   "crosshair result: colour, shape|{0} {1}": [
     "src/Modes/CrosshairFinderMode.cs:972"
@@ -2324,13 +2331,13 @@
     "src/UI/SettingsKeybinds.cs:198"
   ],
   "Custom · type a value or use the arrows (Shift ±0.001)": [
-    "src/UI/SettingsScreen.cs:1008"
+    "src/UI/SettingsScreen.cs:1006"
   ],
   "Custom · VALORANT: {0}": [
     "src/UI/SettingsKeybinds.cs:200"
   ],
   "CUSTOM · {0:0.0} CM/360 · CLICK TO TYPE · SHIFT ±0.001": [
-    "src/UI/Hud.cs:916"
+    "src/UI/Hud.cs:950"
   ],
   "Custom: {0} cm ([ and ] to adjust)": [
     "src/Modes/SensFinderSetup.cs:152"
@@ -2367,7 +2374,7 @@
     "src/World/RoomThemes.cs:208"
   ],
   "Dark body + highlight outline, like VALORANT enemies": [
-    "src/UI/SettingsScreen.cs:222"
+    "src/UI/SettingsScreen.cs:220"
   ],
   "Dark frosted ice with green and violet northern lights flowing through it": [
     "src/Game/Skins/SkinCatalog.cs:80"
@@ -2443,8 +2450,8 @@
     "src/UI/SettingsScreen.cs:51",
     "src/UI/SettingsScreen.cs:52",
     "src/UI/SettingsScreen.cs:53",
-    "src/UI/SettingsScreen.cs:702",
-    "src/UI/SettingsScreen.cs:705",
+    "src/UI/SettingsScreen.cs:700",
+    "src/UI/SettingsScreen.cs:703",
     "src/World/RoomThemes.cs:207"
   ],
   "default size, fully solid": [
@@ -2498,9 +2505,9 @@
     "src/Warmup/PlaylistsScreen.cs:313"
   ],
   "DELETE ALL": [
-    "src/UI/SettingsScreen.cs:1252",
-    "src/UI/SettingsScreen.cs:1264",
-    "src/UI/SettingsScreen.cs:1271"
+    "src/UI/SettingsScreen.cs:1270",
+    "src/UI/SettingsScreen.cs:1282",
+    "src/UI/SettingsScreen.cs:1289"
   ],
   "Delete from ValTrainer (click twice)": [
     "src/UI/SettingsCrosshair.cs:216"
@@ -2512,10 +2519,10 @@
     "src/Warmup/PlaylistsScreen.cs:304"
   ],
   "Deleted automatically: problems you fixed, and runs older than {0} days.": [
-    "src/UI/SettingsScreen.cs:1242"
+    "src/UI/SettingsScreen.cs:1260"
   ],
   "Deletes every Rewind recording. Your stats, scores and coach results are kept.": [
-    "src/UI/SettingsScreen.cs:1276"
+    "src/UI/SettingsScreen.cs:1294"
   ],
   "DEMO DATA": [
     "src/UI/ProgressScreen.cs:36",
@@ -2523,7 +2530,7 @@
     "src/Warmup/WarmupSummary.cs:64"
   ],
   "Describe the problem and send it to #bug-reports on the ValTrainer Discord. You see everything before it's sent": [
-    "src/UI/SettingsScreen.cs:875"
+    "src/UI/SettingsScreen.cs:873"
   ],
   "Describe your idea in at least {0} characters": [
     "src/UI/BugReport.cs:373"
@@ -2541,7 +2548,7 @@
     "src/Warmup/LockInMatchLog.cs:427"
   ],
   "Dev pseudo-language: plain English = not translatable yet": [
-    "src/UI/SettingsScreen.cs:266"
+    "src/UI/SettingsScreen.cs:264"
   ],
   "DIA": [
     "src/UI/CoachUi.cs:21"
@@ -2556,16 +2563,16 @@
     "src/Modes/TacticalModes.cs:582"
   ],
   "DIFFICULTY": [
-    "src/UI/DrillPreview.cs:213"
+    "src/UI/DrillPreview.cs:245"
   ],
   "DIFFICULTY TIER": [
     "src/UI/MenuScreen.cs:463"
   ],
   "Difficulty tier": [
-    "src/UI/SettingsScreen.cs:575"
+    "src/UI/SettingsScreen.cs:573"
   ],
   "Digits on the gun of skins that have one": [
-    "src/UI/SettingsScreen.cs:624"
+    "src/UI/SettingsScreen.cs:622"
   ],
   "direction changes": [
     "src/Analysis/Assess.cs:547",
@@ -2606,7 +2613,7 @@
   ],
   "DISCORD": [
     "src/UI/MenuScreen.cs:342",
-    "src/UI/SettingsScreen.cs:870"
+    "src/UI/SettingsScreen.cs:868"
   ],
   "DISCORD USERNAME": [
     "src/UI/BugReport.cs:881",
@@ -2616,17 +2623,17 @@
     "src/Modes/Agents/HushKit.cs:358"
   ],
   "DISPLAY": [
-    "src/UI/SettingsScreen.cs:502"
+    "src/UI/SettingsScreen.cs:500"
   ],
   "Display": [
     "src/Warmup/LockInSetupCheck.cs:146",
     "src/Warmup/LockInSetupCheck.cs:147"
   ],
   "Display mode": [
-    "src/UI/SettingsScreen.cs:503"
+    "src/UI/SettingsScreen.cs:501"
   ],
   "Display mode / monitor": [
-    "src/UI/SettingsScreen.cs:699"
+    "src/UI/SettingsScreen.cs:697"
   ],
   "Distance {0:0} m": [
     "src/Modes/AimPlusLongTaps.cs:251"
@@ -2683,7 +2690,7 @@
     "src/UI/SupportPrompt.cs:131"
   ],
   "Donated on Ko-fi or Buy Me a Coffee? Enter the email you paid with": [
-    "src/UI/SettingsScreen.cs:1151"
+    "src/UI/SettingsScreen.cs:1169"
   ],
   "DONE": [
     "src/UI/CoachUi.cs:753",
@@ -2707,12 +2714,12 @@
   "Double-clicks ignored": [
     "src/Modes/AimModes.cs:177",
     "src/Modes/AimPlusMicroDense.cs:130",
-    "src/Modes/ClutchMode.cs:523",
-    "src/Modes/TrainingMode.cs:203"
+    "src/Modes/ClutchMode.cs:580",
+    "src/Modes/TrainingMode.cs:209"
   ],
   "DOWNLOAD": [
     "src/UI/MenuScreen.cs:231",
-    "src/UI/SettingsScreen.cs:807"
+    "src/UI/SettingsScreen.cs:805"
   ],
   "download a newer version in the background and install it when you restart ValTrainer": [
     "src/UI/UpdatesPrompt.cs:103"
@@ -2724,22 +2731,22 @@
     "src/Core/Updater.cs:283"
   ],
   "Download updates automatically": [
-    "src/UI/SettingsScreen.cs:797"
+    "src/UI/SettingsScreen.cs:795"
   ],
   "Downloading update {0:0}%": [
-    "src/UI/MenuScreen.cs:1357"
+    "src/UI/MenuScreen.cs:1369"
   ],
   "Downloading {0}… {1:0}%": [
     "src/Core/Updater.cs:424"
   ],
   "Downloads new versions in the background; RESTART TO UPDATE installs them (Windows asks for permission)": [
-    "src/UI/SettingsScreen.cs:928"
+    "src/UI/SettingsScreen.cs:926"
   ],
   "Downloads new versions in the background; they install when you restart ValTrainer": [
-    "src/UI/SettingsScreen.cs:929"
+    "src/UI/SettingsScreen.cs:927"
   ],
   "Downloads new versions in the background; ValTrainer.exe is replaced when you restart": [
-    "src/UI/SettingsScreen.cs:927"
+    "src/UI/SettingsScreen.cs:925"
   ],
   "DPI": [
     "src/UI/ProfileSensHistory.cs:74",
@@ -2765,15 +2772,15 @@
     "src/Warmup/WarmupSummary.cs:214"
   ],
   "DRILL DEFAULT": [
-    "src/UI/DrillPreview.cs:307",
-    "src/UI/DrillPreview.cs:309",
+    "src/UI/DrillPreview.cs:350",
+    "src/UI/DrillPreview.cs:352",
     "src/UI/GunPicker.cs:314"
   ],
   "DRILL DEFAULT ({0})": [
     "src/UI/GunPicker.cs:247"
   ],
   "DRILL LENGTH": [
-    "src/UI/Hud.cs:950"
+    "src/UI/Hud.cs:981"
   ],
   "DRILL {0} OF {1}": [
     "src/Warmup/WarmupCard.cs:150"
@@ -2860,7 +2867,7 @@
     "src/UI/GunPicker.cs:247"
   ],
   "Each drill's default": [
-    "src/UI/SettingsScreen.cs:591"
+    "src/UI/SettingsScreen.cs:589"
   ],
   "Each polling rate includes every sens and DPI you played at it; FULL SETUP keeps them apart.": [
     "src/UI/ProfileSensHistory.cs:203"
@@ -2960,7 +2967,7 @@
     "src/Warmup/LockInMatchLog.cs:135"
   ],
   "ENEMIES": [
-    "src/UI/SettingsScreen.cs:213"
+    "src/UI/SettingsScreen.cs:211"
   ],
   "enemies appeared {0:0.0}° above your crosshair": [
     "src/Analysis/Assess.cs:593"
@@ -2995,11 +3002,11 @@
   ],
   "Enemy highlight": [
     "src/UI/MenuScreen.cs:672",
-    "src/UI/SettingsScreen.cs:214",
-    "src/UI/SettingsScreen.cs:706"
+    "src/UI/SettingsScreen.cs:212",
+    "src/UI/SettingsScreen.cs:704"
   ],
   "Enemy outlines + fresnel": [
-    "src/UI/SettingsScreen.cs:218"
+    "src/UI/SettingsScreen.cs:216"
   ],
   "Enemy sight blocked by smoke": [
     "src/Modes/Agents/ControllerDraw.cs:644"
@@ -3009,7 +3016,7 @@
     "src/Warmup/LockInMatchLog.cs:128"
   ],
   "ENGINE PARTS": [
-    "src/UI/SettingsScreen.cs:1319"
+    "src/UI/SettingsScreen.cs:1337"
   ],
   "ENJOYING VALTRAINER?": [
     "src/UI/SupportPrompt.cs:104"
@@ -3084,7 +3091,7 @@
     "src/UI/SettingsKeybinds.cs:307"
   ],
   "Esc goes back": [
-    "src/UI/DrillPreview.cs:254"
+    "src/UI/DrillPreview.cs:290"
   ],
   "ESC PAUSES · IN A DRILL, ESC → BACK TO MENU ENDS THE LOCK-IN": [
     "src/Warmup/WarmupCard.cs:256"
@@ -3099,10 +3106,10 @@
     "src/UI/SettingsScreen.cs:112"
   ],
   "ESC — RESUME": [
-    "src/UI/Hud.cs:889"
+    "src/UI/Hud.cs:923"
   ],
   "ESC — RESUME · {0} — BUY MENU": [
-    "src/UI/Hud.cs:889"
+    "src/UI/Hud.cs:923"
   ],
   "Escaped": [
     "src/Modes/BotModes.cs:294",
@@ -3190,7 +3197,7 @@
     "src/Modes/SensFinderSetup.cs:275"
   ],
   "F free play": [
-    "src/UI/DrillPreview.cs:249"
+    "src/UI/DrillPreview.cs:283"
   ],
   "face a few flashes": [
     "src/Analysis/RunSummary.cs:39"
@@ -3204,13 +3211,13 @@
     "src/UI/SkinPicker.cs:949"
   ],
   "Factory body and headshot sounds on every skin": [
-    "src/UI/SettingsScreen.cs:618"
+    "src/UI/SettingsScreen.cs:616"
   ],
   "FACTORY SOUNDS": [
     "src/UI/SkinPreview.cs:522"
   ],
   "Factory sounds only": [
-    "src/UI/SettingsScreen.cs:616"
+    "src/UI/SettingsScreen.cs:614"
   ],
   "FACTORY · NO UPGRADES": [
     "src/UI/SkinLevelTrack.cs:319"
@@ -3317,13 +3324,13 @@
     "src/UI/SkinLevelTrack.cs:54"
   ],
   "Finishers": [
-    "src/UI/SettingsScreen.cs:621"
+    "src/UI/SettingsScreen.cs:619"
   ],
   "Fire": [
     "src/Valorant/Keybinds.cs:350"
   ],
   "Fire / alt fire": [
-    "src/UI/SettingsScreen.cs:694"
+    "src/UI/SettingsScreen.cs:692"
   ],
   "Fire as soon as the crosshair touches the head.": [
     "src/Analysis/Assess.cs:422"
@@ -3351,10 +3358,10 @@
     "src/Modes/Agents/DuelistDrills.cs:387"
   ],
   "FIRST RUN AT {0}": [
-    "src/UI/Hud.cs:997"
+    "src/UI/Hud.cs:1028"
   ],
   "FIRST RUN WITH THE {0} AT {1}": [
-    "src/UI/Hud.cs:997"
+    "src/UI/Hud.cs:1028"
   ],
   "FIRST SHOT": [
     "src/UI/RewindDraw.cs:390"
@@ -3382,7 +3389,7 @@
     "src/Analysis/Assess.cs:440"
   ],
   "FIXED": [
-    "src/UI/SettingsScreen.cs:579"
+    "src/UI/SettingsScreen.cs:577"
   ],
   "FLASH": [
     "src/Agents/AgentDrills.cs:301"
@@ -3451,7 +3458,7 @@
     "src/Modes/SensFinderMode.cs:818"
   ],
   "Flick: one fast snap, a small correction, click": [
-    "src/Modes/ClutchMode.cs:441"
+    "src/Modes/ClutchMode.cs:497"
   ],
   "FLICKING": [
     "src/UI/CoachUi.cs:113"
@@ -3525,19 +3532,22 @@
     "src/Game/Skins/SkinCatalog.cs:65"
   ],
   "FOLDERS": [
-    "src/UI/SettingsScreen.cs:777"
+    "src/UI/SettingsScreen.cs:775"
   ],
   "follows VALORANT": [
     "src/UI/SettingsCrosshair.cs:19"
   ],
   "For drills that offer it · your pick for a drill still wins": [
-    "src/UI/SettingsScreen.cs:597"
+    "src/UI/SettingsScreen.cs:595"
   ],
   "for practice days, not right before ranked": [
     "src/Warmup/WarmupPlan.cs:119"
   ],
+  "for this drill · RANDOM picks a new map every run": [
+    "src/UI/MenuScreen.cs:1209"
+  ],
   "Found it! Your code is filled in above and applied": [
-    "src/UI/SettingsScreen.cs:1176"
+    "src/UI/SettingsScreen.cs:1194"
   ],
   "Foundry": [
     "src/Game/Skins/SkinCatalog.cs:79"
@@ -3549,7 +3559,7 @@
     "src/Warmup/LockInSetupCheck.cs:139"
   ],
   "FPS cap": [
-    "src/UI/SettingsScreen.cs:533"
+    "src/UI/SettingsScreen.cs:531"
   ],
   "FPS cap / VSync": [
     "src/UI/MenuScreen.cs:676"
@@ -3565,7 +3575,7 @@
     "src/Progress/Requirements.cs:127"
   ],
   "FREE PLAY": [
-    "src/UI/DrillPreview.cs:264",
+    "src/UI/DrillPreview.cs:303",
     "src/UI/Hud.cs:251"
   ],
   "free play: a new gun comes out right away": [
@@ -3575,7 +3585,7 @@
     "src/Game/Skins/SkinCatalog.cs:111"
   ],
   "Free, fan-made aim trainer · open source (GPL-3.0) · not affiliated with Riot Games": [
-    "src/UI/SettingsScreen.cs:757"
+    "src/UI/SettingsScreen.cs:755"
   ],
   "Free-for-all against bots at your tier on a VALORANT map. They hunt you and shoot back; respawn and keep fighting.": [
     "src/Modes/DeathmatchMode.cs:56"
@@ -3591,10 +3601,10 @@
     "src/UI/SettingsKeybinds.cs:209"
   ],
   "From VALORANT · type a value or use the arrows to set your own": [
-    "src/UI/SettingsScreen.cs:1008"
+    "src/UI/SettingsScreen.cs:1006"
   ],
   "FROM VALORANT · {0:0.0} CM/360 · CLICK TO TYPE": [
-    "src/UI/Hud.cs:917"
+    "src/UI/Hud.cs:951"
   ],
   "Frostbite": [
     "src/Game/Skins/SkinCatalog.cs:75"
@@ -3603,13 +3613,13 @@
     "src/Modes/Agents/ControllerDraw.cs:491"
   ],
   "FULL": [
-    "src/UI/SettingsScreen.cs:619"
+    "src/UI/SettingsScreen.cs:617"
   ],
   "Full": [
-    "src/UI/Hud.cs:967"
+    "src/UI/Hud.cs:998"
   ],
   "FULL COACH PROFILE  ›": [
-    "src/UI/Hud.cs:1414"
+    "src/UI/Hud.cs:1445"
   ],
   "Full mutation: combat stim, regeneration and immunity to debuffs.": [
     "src/Agents/AgentRoster.cs:247"
@@ -3635,10 +3645,10 @@
     "src/Agents/AgentRoster.cs:228"
   ],
   "GAMEPLAY": [
-    "src/UI/SettingsScreen.cs:574"
+    "src/UI/SettingsScreen.cs:572"
   ],
   "Gameplay sounds always play at full volume": [
-    "src/UI/SettingsScreen.cs:631"
+    "src/UI/SettingsScreen.cs:629"
   ],
   "Gekko's Dizzy: shoot her or get out of her sight": [
     "src/Modes/MapModes.cs:603"
@@ -3650,7 +3660,7 @@
     "src/UI/AgentsScreen.cs:501"
   ],
   "GET": [
-    "src/UI/SettingsScreen.cs:1187"
+    "src/UI/SettingsScreen.cs:1205"
   ],
   "Get a confirmed coach rank": [
     "src/Progress/Requirements.cs:132"
@@ -3659,7 +3669,7 @@
     "src/Analysis/RunSummary.cs:38"
   ],
   "Get my code": [
-    "src/UI/SettingsScreen.cs:1150"
+    "src/UI/SettingsScreen.cs:1168"
   ],
   "GET RATED": [
     "src/UI/ProfileScreen.cs:449"
@@ -3675,7 +3685,7 @@
     "src/UI/Hud.cs:597"
   ],
   "GET {0}": [
-    "src/UI/SettingsScreen.cs:830"
+    "src/UI/SettingsScreen.cs:828"
   ],
   "gets harder or easier to keep you near 80% hits": [
     "src/Warmup/WarmupCharts.cs:158"
@@ -3684,7 +3694,7 @@
     "src/Core/UpdateCheck.cs:246"
   ],
   "GITHUB PAGE": [
-    "src/UI/SettingsScreen.cs:884"
+    "src/UI/SettingsScreen.cs:882"
   ],
   "GitHub rate limit reached (HTTP {0}), try again later": [
     "src/Core/UpdateCheck.cs:245"
@@ -3696,7 +3706,7 @@
     "src/Game/Skins/SkinCatalog.cs:70"
   ],
   "GLIDE · {0:0}° in {1:0} ms. Snap first, then correct": [
-    "src/Modes/ClutchMode.cs:391"
+    "src/Modes/ClutchMode.cs:447"
   ],
   "Gliding instead of flicking": [
     "src/Analysis/Assess.cs:433"
@@ -3737,14 +3747,14 @@
     "src/Agents/AgentRoster.cs:40"
   ],
   "GRAPHICS": [
-    "src/UI/SettingsScreen.cs:545"
+    "src/UI/SettingsScreen.cs:543"
   ],
   "Graphics card": [
-    "src/UI/SettingsScreen.cs:773"
+    "src/UI/SettingsScreen.cs:771"
   ],
   "Graphics quality": [
-    "src/UI/SettingsScreen.cs:546",
-    "src/UI/SettingsScreen.cs:774"
+    "src/UI/SettingsScreen.cs:544",
+    "src/UI/SettingsScreen.cs:772"
   ],
   "Great control — the spray stayed centred.": [
     "src/Modes/RecoilModes.cs:154"
@@ -3798,13 +3808,13 @@
     "src/Modes/Agents/ChamberDrill.cs:323"
   ],
   "GUN ONLY": [
-    "src/UI/SettingsScreen.cs:619"
+    "src/UI/SettingsScreen.cs:617"
   ],
   "GUN SKINS": [
     "src/UI/SkinPicker.cs:166"
   ],
   "Gun skins": [
-    "src/UI/SettingsScreen.cs:602"
+    "src/UI/SettingsScreen.cs:600"
   ],
   "Gun skins for the highlighted gun: original finishes, cosmetic only": [
     "src/UI/GunPicker.cs:275"
@@ -3875,7 +3885,7 @@
     "src/Modes/RecoilModes.cs:173"
   ],
   "Headshots": [
-    "src/Modes/ClutchMode.cs:522"
+    "src/Modes/ClutchMode.cs:579"
   ],
   "Headshots ducked": [
     "src/Modes/CrouchPeekMode.cs:317"
@@ -3914,7 +3924,7 @@
     "src/Modes/CrosshairFinderMode.cs:904"
   ],
   "HELP & FEEDBACK": [
-    "src/UI/SettingsScreen.cs:864"
+    "src/UI/SettingsScreen.cs:862"
   ],
   "Hesitation, or your arm runs out of room on wide angles, so every flick ends with a slow drag onto the head.": [
     "src/Analysis/Assess.cs:342"
@@ -4015,7 +4025,7 @@
     "src/Game/Skins/SkinCatalog.cs:76"
   ],
   "Hold": [
-    "src/UI/SettingsScreen.cs:691"
+    "src/UI/SettingsScreen.cs:689"
   ],
   "Hold a head-height line and move the crosshair along it.": [
     "src/Analysis/Assess.cs:588"
@@ -4045,7 +4055,7 @@
     "src/Modes/Agents/InitiatorAbilities.cs:55"
   ],
   "Hold Mouse 1 and stay on the strafer": [
-    "src/Modes/ClutchMode.cs:440"
+    "src/Modes/ClutchMode.cs:496"
   ],
   "Hold Mouse 1 on a target that A-D strafes like a real player (realistic stops and reversals).": [
     "src/Modes/AimModes.cs:265"
@@ -4169,7 +4179,7 @@
     "src/Warmup/PlaylistsScreen.cs:131"
   ],
   "IMPORTED FROM VALORANT": [
-    "src/UI/SettingsScreen.cs:654"
+    "src/UI/SettingsScreen.cs:652"
   ],
   "IMPORTED FROM VALORANT · CHANGE ANY BIND FOR VALTRAINER · BINDS YOU DON'T CHANGE FOLLOW YOUR GAME": [
     "src/UI/SettingsScreen.cs:83"
@@ -4178,7 +4188,7 @@
     "src/Warmup/PlaylistsScreen.cs:224"
   ],
   "Improve clarity / Bloom": [
-    "src/UI/SettingsScreen.cs:704"
+    "src/UI/SettingsScreen.cs:702"
   ],
   "in a few days": [
     "src/Modes/SensFinderMode.cs:852"
@@ -4188,7 +4198,7 @@
     "src/Modes/Agents/HushKit.cs:387"
   ],
   "In fullscreen: on = black bars, off = stretched": [
-    "src/UI/SettingsScreen.cs:523"
+    "src/UI/SettingsScreen.cs:521"
   ],
   "IN HAND": [
     "src/UI/SkinPicker.cs:253"
@@ -4251,7 +4261,7 @@
     "src/UI/UpdatingScreen.cs:38"
   ],
   "INSTALLING VALTRAINER {0}…": [
-    "src/UI/MenuScreen.cs:1352"
+    "src/UI/MenuScreen.cs:1364"
   ],
   "Installing {0}…": [
     "src/Core/Updater.cs:426"
@@ -4260,13 +4270,13 @@
     "src/UI/MenuScreen.cs:220"
   ],
   "Installs the update and restarts ValTrainer": [
-    "src/UI/SettingsScreen.cs:833"
+    "src/UI/SettingsScreen.cs:831"
   ],
   "Installs the update and restarts ValTrainer (takes a few seconds; settings and stats are kept)": [
     "src/UI/MenuScreen.cs:216"
   ],
   "Installs the update and restarts ValTrainer (Windows asks for permission)": [
-    "src/UI/SettingsScreen.cs:832"
+    "src/UI/SettingsScreen.cs:830"
   ],
   "Installs the update and restarts ValTrainer. ValTrainer is installed for all users, so Windows asks for permission": [
     "src/UI/MenuScreen.cs:215"
@@ -4309,7 +4319,7 @@
     "src/Analysis/RunSummary.cs:54"
   ],
   "It runs on your own picks and reactions. Press START to try it.": [
-    "src/UI/DrillPreview.cs:368"
+    "src/UI/DrillPreview.cs:462"
   ],
   "It took {0:0} ms to get back on after a direction change (typical for {1}: {2:0} ms)": [
     "src/Analysis/Assess.cs:566"
@@ -4318,7 +4328,7 @@
     "src/Modes/DefenseSetup.cs:232"
   ],
   "It's usually a graphics driver problem · change it in SETTINGS → Renderer": [
-    "src/UI/MenuScreen.cs:1504"
+    "src/UI/MenuScreen.cs:1516"
   ],
   "JIGGLE": [
     "src/Agents/AgentDrills.cs:314"
@@ -4354,7 +4364,7 @@
     "src/Modes/MovementPlusModes.cs:21"
   ],
   "Jump Peek and Jiggle Peek · turn it off per drill in its preview (M)": [
-    "src/UI/SettingsScreen.cs:580"
+    "src/UI/SettingsScreen.cs:578"
   ],
   "Jump-peek: {0} + {1} out, {2} back before you land": [
     "src/Modes/MovementPlusModes.cs:223"
@@ -4369,11 +4379,11 @@
     "src/UI/ProfileScreen.cs:236"
   ],
   "just now": [
-    "src/UI/DrillPreview.cs:506",
-    "src/UI/SettingsScreen.cs:960"
+    "src/UI/DrillPreview.cs:643",
+    "src/UI/SettingsScreen.cs:958"
   ],
   "K skins": [
-    "src/UI/DrillPreview.cs:251"
+    "src/UI/DrillPreview.cs:285"
   ],
   "KEEP": [
     "src/UI/ProfileScreen.cs:758"
@@ -4400,7 +4410,7 @@
     "src/Modes/SensFinderMode.cs:876"
   ],
   "keep practising": [
-    "src/UI/Hud.cs:1004"
+    "src/UI/Hud.cs:1035"
   ],
   "Keep strafing A / D — a bot appears while you're running": [
     "src/Modes/MovementModes.cs:99"
@@ -4463,7 +4473,7 @@
     "src/Game/BuySession.cs:106"
   ],
   "Kept: your last {0} runs + examples of problems the coach still sees.": [
-    "src/UI/SettingsScreen.cs:1241"
+    "src/UI/SettingsScreen.cs:1259"
   ],
   "KEYBINDS": [
     "src/UI/SettingsScreen.cs:92"
@@ -4493,7 +4503,7 @@
     "src/UI/SkinLevelTrack.cs:72"
   ],
   "Kill counter": [
-    "src/UI/SettingsScreen.cs:623",
+    "src/UI/SettingsScreen.cs:621",
     "src/UI/SkinPreview.cs:521"
   ],
   "Kill counter on the gun": [
@@ -4507,7 +4517,7 @@
     "src/UI/SkinPreview.cs:519"
   ],
   "Kill effects": [
-    "src/UI/SettingsScreen.cs:619"
+    "src/UI/SettingsScreen.cs:617"
   ],
   "Kill in {0:0} ms": [
     "src/Analysis/InsightsBuilder.cs:345"
@@ -4549,7 +4559,7 @@
     "src/Modes/AimPlusLongTaps.cs:258",
     "src/Modes/AimPlusSwitch.cs:206",
     "src/Modes/StrafeJumpMode.cs:561",
-    "src/Modes/TrainingMode.cs:200",
+    "src/Modes/TrainingMode.cs:206",
     "src/Modes/Agents/ControllerDraw.cs:643",
     "src/UI/RewindData.cs:89"
   ],
@@ -4643,7 +4653,7 @@
     "src/UI/StatsScreen.cs:57"
   ],
   "Last Crosshair Finder result": [
-    "src/UI/SettingsScreen.cs:238"
+    "src/UI/SettingsScreen.cs:236"
   ],
   "Last head {0:0} ms": [
     "src/Modes/AimPlusMicroDense.cs:123",
@@ -4733,7 +4743,7 @@
     "src/Analysis/SensAdvisor.cs:157"
   ],
   "LEFT": [
-    "src/UI/SettingsScreen.cs:583"
+    "src/UI/SettingsScreen.cs:581"
   ],
   "Left": [
     "src/Modes/MovementPlusModes.cs:302"
@@ -4751,7 +4761,7 @@
     "src/Modes/Agents/ControllerDraw.cs:325"
   ],
   "Length": [
-    "src/UI/DrillPreview.cs:152"
+    "src/UI/DrillPreview.cs:160"
   ],
   "length = how many flicks": [
     "src/UI/RewindDraw.cs:661"
@@ -4772,13 +4782,13 @@
     "src/Agents/AgentDrills.cs:256"
   ],
   "Letterbox": [
-    "src/UI/SettingsScreen.cs:520"
+    "src/UI/SettingsScreen.cs:518"
   ],
   "LEVEL": [
     "src/Warmup/WarmupCharts.cs:302"
   ],
   "Level at {0:0}% hits": [
-    "src/Modes/TrainingMode.cs:212"
+    "src/Modes/TrainingMode.cs:218"
   ],
   "Level the crosshair at head height first, then flick sideways along that line.": [
     "src/Analysis/Assess.cs:464"
@@ -4809,7 +4819,7 @@
     "src/UI/SkinPicker.cs:149"
   ],
   "Level {0} ({1:0.0}) · adapts to {2:0}% hits": [
-    "src/Modes/TrainingMode.cs:189"
+    "src/Modes/TrainingMode.cs:195"
   ],
   "Level {0} / {1}": [
     "src/Progress/Requirements.cs:155"
@@ -4827,7 +4837,7 @@
     "src/UI/ProgressWidgets.cs:466"
   ],
   "LICENSES": [
-    "src/UI/SettingsScreen.cs:1284"
+    "src/UI/SettingsScreen.cs:1302"
   ],
   "Light-speed duelist who dashes in, strikes and zips back to safety.": [
     "src/Agents/AgentRoster.cs:86"
@@ -4928,6 +4938,9 @@
   "Loading 3D replay…": [
     "src/UI/RewindView3D.cs:240"
   ],
+  "LOADING PREVIEW": [
+    "src/UI/DrillPreview.cs:513"
+  ],
   "LOADING RUN…": [
     "src/UI/ProfileScreen.cs:596"
   ],
@@ -4998,7 +5011,7 @@
     "src/Agents/AgentRoster.cs:285"
   ],
   "Logs (attach godot.log to bug reports)": [
-    "src/UI/SettingsScreen.cs:781"
+    "src/UI/SettingsScreen.cs:779"
   ],
   "LONG": [
     "src/Modes/SheriffMode.cs:62"
@@ -5010,7 +5023,7 @@
     "src/Game/Bots/StrafePlanner.cs:34"
   ],
   "LONG RUNS ARE PRACTICE: NOT SAVED TO YOUR BESTS": [
-    "src/UI/Hud.cs:958"
+    "src/UI/Hud.cs:989"
   ],
   "Long-range kills": [
     "src/Modes/SheriffMode.cs:340"
@@ -5031,7 +5044,7 @@
     "src/Analysis/Assess.cs:347"
   ],
   "Looking up your donation…": [
-    "src/UI/SettingsScreen.cs:1167"
+    "src/UI/SettingsScreen.cs:1185"
   ],
   "Lost": [
     "src/Warmup/LockInMatchLog.cs:310"
@@ -5090,7 +5103,7 @@
     "src/UI/SkinPicker.cs:922"
   ],
   "M minimap": [
-    "src/UI/DrillPreview.cs:253"
+    "src/UI/DrillPreview.cs:289"
   ],
   "Machine gun": [
     "src/UI/GunPicker.cs:296"
@@ -5100,16 +5113,16 @@
     "src/UI/SkinPicker.cs:39"
   ],
   "Machine translation · change it in SETTINGS → Language": [
-    "src/UI/MenuScreen.cs:1446"
+    "src/UI/MenuScreen.cs:1458"
   ],
   "Machine translation · help improve it: translations folder on ValTrainer's GitHub": [
-    "src/UI/SettingsScreen.cs:269"
+    "src/UI/SettingsScreen.cs:267"
   ],
   "MADE BY THE COMMUNITY · @{0}": [
     "src/UI/Hud.cs:603"
   ],
   "Made by the community: @{0}": [
-    "src/UI/DrillPreview.cs:146",
+    "src/UI/DrillPreview.cs:154",
     "src/UI/MenuScreen.cs:884"
   ],
   "MAJOR": [
@@ -5137,8 +5150,7 @@
     "src/UI/BugReport.cs:337",
     "src/UI/MenuScreen.cs:1030",
     "src/UI/MenuScreen.cs:1048",
-    "src/UI/MenuScreen.cs:1199",
-    "src/UI/MenuScreen.cs:1201"
+    "src/UI/MenuScreen.cs:1208"
   ],
   "Map": [
     "src/Modes/DeathmatchMode.cs:460",
@@ -5149,26 +5161,25 @@
     "src/Modes/MapModes.cs:144"
   ],
   "Map drills pick a random map each run": [
-    "src/UI/MenuScreen.cs:1225"
+    "src/UI/MenuScreen.cs:1236"
   ],
   "Map drills start straight on the map, so there is no live preview.": [
-    "src/UI/DrillPreview.cs:367"
+    "src/UI/DrillPreview.cs:461"
   ],
   "Map drills use {0}{1}": [
-    "src/UI/MenuScreen.cs:1225"
+    "src/UI/MenuScreen.cs:1236"
   ],
   "Map for the map, utility and agent drills · click to see every map": [
     "src/UI/MenuScreen.cs:1035"
   ],
   "Map play: angles, clearing, crosshair placement": [
-    "src/UI/DrillPreview.cs:532"
+    "src/UI/DrillPreview.cs:669"
   ],
   "Map targeter: CLICK to mark 2 smokes (click a mark to remove it) · RIGHT-CLICK to launch": [
     "src/Modes/Agents/ControllerKit.cs:121"
   ],
   "map, utility and agent drills · RANDOM picks a new one every run": [
-    "src/UI/MenuScreen.cs:1203",
-    "src/UI/MenuScreen.cs:1205"
+    "src/UI/MenuScreen.cs:1209"
   ],
   "MARGIN": [
     "src/Modes/SensFinderCompare.cs:487"
@@ -5190,7 +5201,7 @@
     "src/Warmup/LockInMatchLog.cs:187"
   ],
   "Material / Texture / Detail": [
-    "src/UI/SettingsScreen.cs:701"
+    "src/UI/SettingsScreen.cs:699"
   ],
   "MAYBE LATER": [
     "src/UI/SupportPrompt.cs:137"
@@ -5244,8 +5255,8 @@
     "src/Warmup/WarmupSummary.cs:75"
   ],
   "MENU  (ESC)": [
-    "src/UI/Hud.cs:1048",
-    "src/UI/Hud.cs:1058"
+    "src/UI/Hud.cs:1079",
+    "src/UI/Hud.cs:1089"
   ],
   "MICRO": [
     "src/Agents/AgentDrills.cs:307"
@@ -5307,13 +5318,13 @@
     "src/Modes/SensFinderCompare.cs:272"
   ],
   "Minimap": [
-    "src/UI/SettingsScreen.cs:579"
+    "src/UI/SettingsScreen.cs:577"
   ],
   "Minimap: off · M to show": [
-    "src/UI/DrillPreview.cs:189"
+    "src/UI/DrillPreview.cs:197"
   ],
   "Minimap: on · M": [
-    "src/UI/DrillPreview.cs:189"
+    "src/UI/DrillPreview.cs:197"
   ],
   "MINOR": [
     "src/UI/CoachUi.cs:168"
@@ -5373,7 +5384,7 @@
     "src/UI/RewindView3D.cs:359"
   ],
   "Monitor": [
-    "src/UI/SettingsScreen.cs:526"
+    "src/UI/SettingsScreen.cs:524"
   ],
   "mostly overshoot": [
     "src/UI/RewindDraw.cs:657"
@@ -5385,16 +5396,16 @@
     "src/Game/Skins/SkinCatalog.cs:74"
   ],
   "MOUSE DPI": [
-    "src/UI/Hud.cs:922"
+    "src/UI/Hud.cs:956"
   ],
   "Mouse DPI": [
-    "src/UI/SettingsScreen.cs:1062"
+    "src/UI/SettingsScreen.cs:1057"
   ],
   "Mouse polling rate": [
-    "src/UI/SettingsScreen.cs:207"
+    "src/UI/SettingsScreen.cs:1063"
   ],
   "Move (forward left back right)": [
-    "src/UI/SettingsScreen.cs:692"
+    "src/UI/SettingsScreen.cs:690"
   ],
   "Move back": [
     "src/Valorant/Keybinds.cs:348"
@@ -5426,7 +5437,7 @@
     "src/UI/SettingsKeybinds.cs:48"
   ],
   "Movement: peeks and stops": [
-    "src/UI/DrillPreview.cs:533"
+    "src/UI/DrillPreview.cs:670"
   ],
   "Moving bullets are wildly inaccurate in VALORANT — the first shot can land metres off.": [
     "src/Analysis/Assess.cs:623"
@@ -5488,7 +5499,7 @@
     "src/Modes/SensFinderDraw.cs:221"
   ],
   "NEW PERSONAL BEST": [
-    "src/UI/Hud.cs:996"
+    "src/UI/Hud.cs:1027"
   ],
   "NEW PLAYLIST": [
     "src/Warmup/PlaylistEditor.cs:88"
@@ -5586,7 +5597,7 @@
     "src/UI/ProfileSensHistory.cs:182"
   ],
   "NO CLEAR PROBLEMS THIS RUN": [
-    "src/UI/Hud.cs:1304"
+    "src/UI/Hud.cs:1335"
   ],
   "No clear problems this run — raise the tier or play longer runs for a sharper read.": [
     "src/Analysis/RunSummary.cs:65"
@@ -5618,7 +5629,7 @@
     "src/Warmup/WarmupCharts.cs:309"
   ],
   "No donation found for this email yet. Just donated? Try again in a minute, or ask on Discord": [
-    "src/UI/SettingsScreen.cs:1183"
+    "src/UI/SettingsScreen.cs:1201"
   ],
   "No dot": [
     "src/Modes/CrosshairFinderTabs.cs:278"
@@ -5684,7 +5695,7 @@
     "src/Core/Updater.cs:236"
   ],
   "No kill effects": [
-    "src/UI/SettingsScreen.cs:620"
+    "src/UI/SettingsScreen.cs:618"
   ],
   "no level (too few shots)": [
     "src/Warmup/WarmupCard.cs:176"
@@ -5705,7 +5716,7 @@
     "src/UI/GunPicker.cs:251"
   ],
   "NO PREVIEW FOR THIS ONE": [
-    "src/UI/DrillPreview.cs:366"
+    "src/UI/DrillPreview.cs:460"
   ],
   "No problems found in your recent runs — solid fundamentals. Keep playing: the coach re-checks after every run.": [
     "src/UI/ProfileScreen.cs:469"
@@ -5808,14 +5819,14 @@
     "src/Modes/DefenseKit.cs:152"
   ],
   "No {0} runs at this tier yet": [
-    "src/UI/DrillPreview.cs:469"
+    "src/UI/DrillPreview.cs:606"
   ],
   "Nobody flashed": [
     "src/Modes/Agents/InitiatorDrill.cs:368"
   ],
   "None": [
     "src/UI/SettingsScreen.cs:51",
-    "src/UI/SettingsScreen.cs:697"
+    "src/UI/SettingsScreen.cs:695"
   ],
   "none": [
     "src/Modes/SensFinderCompare.cs:270",
@@ -5864,13 +5875,13 @@
     "src/Progress/Requirements.cs:145"
   ],
   "Not available: this build has no GitHub page set": [
-    "src/UI/SettingsScreen.cs:794"
+    "src/UI/SettingsScreen.cs:792"
   ],
   "Not available: this copy can't update itself": [
-    "src/UI/SettingsScreen.cs:924"
+    "src/UI/SettingsScreen.cs:922"
   ],
   "Not available: {0}": [
-    "src/UI/SettingsScreen.cs:924"
+    "src/UI/SettingsScreen.cs:922"
   ],
   "Not back on target within 1.5 s of a direction change": [
     "src/Analysis/InsightsBuilder.cs:203"
@@ -5919,7 +5930,7 @@
     "src/Valorant/ValorantImporter.cs:26"
   ],
   "Not found — Valorant defaults": [
-    "src/UI/SettingsScreen.cs:688"
+    "src/UI/SettingsScreen.cs:686"
   ],
   "not found: defaults": [
     "src/UI/SettingsKeybinds.cs:335"
@@ -5940,7 +5951,7 @@
     "src/UI/ProgressScreen.cs:165"
   ],
   "Not played at this tier yet": [
-    "src/UI/DrillPreview.cs:469",
+    "src/UI/DrillPreview.cs:606",
     "src/UI/StatsScreen.cs:291"
   ],
   "Not played in 14 days": [
@@ -5964,13 +5975,13 @@
     "src/UI/CoachUi.cs:649"
   ],
   "not set": [
-    "src/Core/SensInput.cs:61"
+    "src/Core/SensInput.cs:78"
   ],
   "NOT SURE": [
     "src/Modes/SensFinderSetup.cs:275"
   ],
   "Not translated yet: shows English · help translate it on ValTrainer's GitHub": [
-    "src/UI/SettingsScreen.cs:270"
+    "src/UI/SettingsScreen.cs:268"
   ],
   "NOT YET": [
     "src/UI/ProfileScreen.cs:768"
@@ -5992,35 +6003,35 @@
     "src/UI/ProfileScreen.cs:798"
   ],
   "Now and then the menu shows the Buy Me a Coffee / Ko-fi panel (at most every 14 days)": [
-    "src/UI/SettingsScreen.cs:844"
+    "src/UI/SettingsScreen.cs:842"
   ],
   "Now: eDPI {0:0}, {1:0.0} cm/360 (pro median 240 eDPI ≈ 54 cm; your sens is higher than {2:0}% of pros').": [
     "src/Analysis/SensAdvisor.cs:174"
   ],
   "Now: {0} · applies when you restart ValTrainer": [
-    "src/UI/SettingsScreen.cs:555"
+    "src/UI/SettingsScreen.cs:553"
   ],
   "NVIDIA Reflex": [
-    "src/UI/SettingsScreen.cs:705"
+    "src/UI/SettingsScreen.cs:703"
   ],
   "NVIDIA Reflex is on in VALORANT; ValTrainer can't use Reflex.": [
     "src/Warmup/LockInSetupCheck.cs:155"
   ],
   "OFF": [
-    "src/UI/SettingsScreen.cs:218",
-    "src/UI/SettingsScreen.cs:581",
-    "src/UI/SettingsScreen.cs:614",
-    "src/UI/SettingsScreen.cs:619",
-    "src/UI/SettingsScreen.cs:786",
-    "src/UI/SettingsScreen.cs:797"
+    "src/UI/SettingsScreen.cs:216",
+    "src/UI/SettingsScreen.cs:579",
+    "src/UI/SettingsScreen.cs:612",
+    "src/UI/SettingsScreen.cs:617",
+    "src/UI/SettingsScreen.cs:784",
+    "src/UI/SettingsScreen.cs:795"
   ],
   "Off": [
     "src/UI/MenuScreen.cs:676",
     "src/UI/SettingsScreen.cs:53",
-    "src/UI/SettingsScreen.cs:521",
-    "src/UI/SettingsScreen.cs:531",
-    "src/UI/SettingsScreen.cs:700",
-    "src/UI/SettingsScreen.cs:705"
+    "src/UI/SettingsScreen.cs:519",
+    "src/UI/SettingsScreen.cs:529",
+    "src/UI/SettingsScreen.cs:698",
+    "src/UI/SettingsScreen.cs:703"
   ],
   "Off in Settings: {0}": [
     "src/UI/SkinPreview.cs:526"
@@ -6038,38 +6049,38 @@
     "src/Analysis/Assess.cs:329"
   ],
   "Off: the panel only opens from the menu's SUPPORT VALTRAINER button": [
-    "src/UI/SettingsScreen.cs:845"
+    "src/UI/SettingsScreen.cs:843"
   ],
   "Off: ValTrainer makes no network requests. ON asks GitHub at startup and every 6 hours; CHECK NOW asks once": [
-    "src/UI/SettingsScreen.cs:796"
+    "src/UI/SettingsScreen.cs:794"
   ],
   "old Easy/Normal/Hard runs": [
     "src/UI/StatsScreen.cs:86"
   ],
   "ON": [
-    "src/UI/SettingsScreen.cs:218",
-    "src/UI/SettingsScreen.cs:581",
-    "src/UI/SettingsScreen.cs:614",
-    "src/UI/SettingsScreen.cs:786",
-    "src/UI/SettingsScreen.cs:797",
-    "src/UI/SettingsScreen.cs:842"
+    "src/UI/SettingsScreen.cs:216",
+    "src/UI/SettingsScreen.cs:579",
+    "src/UI/SettingsScreen.cs:612",
+    "src/UI/SettingsScreen.cs:784",
+    "src/UI/SettingsScreen.cs:795",
+    "src/UI/SettingsScreen.cs:840"
   ],
   "On": [
     "src/UI/MenuScreen.cs:676",
     "src/UI/SettingsScreen.cs:53",
-    "src/UI/SettingsScreen.cs:521",
-    "src/UI/SettingsScreen.cs:531",
-    "src/UI/SettingsScreen.cs:700",
-    "src/UI/SettingsScreen.cs:705"
+    "src/UI/SettingsScreen.cs:519",
+    "src/UI/SettingsScreen.cs:529",
+    "src/UI/SettingsScreen.cs:698",
+    "src/UI/SettingsScreen.cs:703"
   ],
   "On + Boost": [
-    "src/UI/SettingsScreen.cs:705"
+    "src/UI/SettingsScreen.cs:703"
   ],
   "on after import": [
     "src/Modes/CrosshairFinderMode.cs:1033"
   ],
   "On screen": [
-    "src/UI/DrillPreview.cs:203"
+    "src/UI/DrillPreview.cs:209"
   ],
   "On site": [
     "src/Modes/TacticalSite.cs:51"
@@ -6087,7 +6098,7 @@
     "src/Analysis/Assess.cs:417"
   ],
   "On the kill that wins the round": [
-    "src/UI/SettingsScreen.cs:622"
+    "src/UI/SettingsScreen.cs:620"
   ],
   "On the plus side: {0}": [
     "src/Analysis/RunSummary.cs:67"
@@ -6103,7 +6114,7 @@
     "src/UI/SkinPicker.cs:467"
   ],
   "On your gun and where the bot falls": [
-    "src/UI/SettingsScreen.cs:620"
+    "src/UI/SettingsScreen.cs:618"
   ],
   "Once switched on, it destroys enemy utility thrown near it.": [
     "src/Agents/AgentRoster.cs:246"
@@ -6187,7 +6198,7 @@
     "src/UI/ProfileSensHistory.cs:250"
   ],
   "ONLY ONE CROSSHAIR": [
-    "src/Game/GameSession.cs:1070"
+    "src/Game/GameSession.cs:1087"
   ],
   "Only real improvement earns stars:": [
     "src/UI/ProgressScreen.cs:117"
@@ -6238,8 +6249,8 @@
     "src/Modes/MovementPlusOp.cs:535"
   ],
   "OPEN": [
-    "src/UI/SettingsScreen.cs:993",
-    "src/UI/SettingsScreen.cs:1246"
+    "src/UI/SettingsScreen.cs:991",
+    "src/UI/SettingsScreen.cs:1264"
   ],
   "OPEN COLLECTION": [
     "src/UI/ProgressOverlays.cs:362",
@@ -6258,7 +6269,7 @@
     "src/UI/MenuScreen.cs:449"
   ],
   "open-source notices": [
-    "src/UI/SettingsScreen.cs:1284"
+    "src/UI/SettingsScreen.cs:1302"
   ],
   "OpenGL (safe graphics)": [
     "src/UI/SettingsScreen.cs:45"
@@ -6274,7 +6285,7 @@
   ],
   "Opens the release page in your browser": [
     "src/UI/MenuScreen.cs:233",
-    "src/UI/SettingsScreen.cs:831"
+    "src/UI/SettingsScreen.cs:829"
   ],
   "Opens the releases page in your browser": [
     "src/UI/WhatsNewPanel.cs:148"
@@ -6283,7 +6294,7 @@
     "src/UI/BugReport.cs:795"
   ],
   "Opens the ValTrainer Discord invite: help, bug reports, suggestions and voice chats": [
-    "src/UI/SettingsScreen.cs:871"
+    "src/UI/SettingsScreen.cs:869"
   ],
   "Opens your idea on the ValTrainer Discord (join the server first to see it)": [
     "src/UI/BugReport.cs:805"
@@ -6292,7 +6303,7 @@
     "src/UI/BugReport.cs:806"
   ],
   "Opens {0} in your browser": [
-    "src/UI/SettingsScreen.cs:853",
+    "src/UI/SettingsScreen.cs:851",
     "src/UI/SupportPrompt.cs:115",
     "src/UI/SupportPrompt.cs:119"
   ],
@@ -6391,7 +6402,7 @@
     "src/Modes/AimPlusSwitch.cs:213"
   ],
   "OVERFLICK · {0:0}° past him": [
-    "src/Modes/ClutchMode.cs:392"
+    "src/Modes/ClutchMode.cs:448"
   ],
   "Overflicks {0} / {1} switches": [
     "src/Modes/AimPlusSwitch.cs:201"
@@ -6436,6 +6447,9 @@
   "Own muzzle flash, tracers and impacts": [
     "src/UI/SkinLevelTrack.cs:59"
   ],
+  "P room or map": [
+    "src/UI/DrillPreview.cs:286"
+  ],
   "Packs thrown / boosts": [
     "src/Modes/Agents/DuelistKits.cs:510"
   ],
@@ -6476,8 +6490,8 @@
     "src/UI/AgentsWidgets.cs:307"
   ],
   "PASTE": [
+    "src/UI/SettingsScreen.cs:322",
     "src/UI/SettingsScreen.cs:324",
-    "src/UI/SettingsScreen.cs:326",
     "src/Warmup/PlaylistsScreen.cs:214"
   ],
   "Paste a code, e.g. VT-0AJ6…": [
@@ -6487,13 +6501,13 @@
     "src/Warmup/PlaylistCode.cs:87"
   ],
   "Paste your supporter code and press APPLY": [
-    "src/UI/SettingsScreen.cs:1124"
+    "src/UI/SettingsScreen.cs:1142"
   ],
   "Patient": [
     "src/Warmup/LockInWidgets.cs:19"
   ],
   "PAUSED": [
-    "src/UI/Hud.cs:899"
+    "src/UI/Hud.cs:933"
   ],
   "PAUSED · SPACE TO START · ESC AGAIN TO QUIT THE LOCK-IN": [
     "src/Warmup/WarmupCard.cs:247"
@@ -6545,7 +6559,7 @@
     "src/Warmup/WarmupCharts.cs:202"
   ],
   "PERFORMED AT": [
-    "src/UI/Hud.cs:1190"
+    "src/UI/Hud.cs:1221"
   ],
   "PERSONAL BESTS": [
     "src/UI/ProgressOverlays.cs:432"
@@ -6569,7 +6583,7 @@
     "src/UI/GunPicker.cs:533"
   ],
   "Pick the gun for this drill (B) · K: its skin": [
-    "src/UI/DrillPreview.cs:155"
+    "src/UI/DrillPreview.cs:163"
   ],
   "PICK UP TO 4 DOTS": [
     "src/Modes/CrosshairFinderDraw.cs:338"
@@ -6687,8 +6701,8 @@
     "src/Warmup/WarmupSummary.cs:71"
   ],
   "PLAY AGAIN  (R)": [
-    "src/UI/Hud.cs:1046",
-    "src/UI/Hud.cs:1057"
+    "src/UI/Hud.cs:1077",
+    "src/UI/Hud.cs:1088"
   ],
   "play at least 15 seconds and hit a few targets": [
     "src/Analysis/RunSummary.cs:30"
@@ -6709,7 +6723,7 @@
     "src/Warmup/WarmupPlan.cs:74"
   ],
   "Play it with no clock and no score, and nothing saved. It starts over when the time is up; Esc → menu to stop.": [
-    "src/UI/DrillPreview.cs:265"
+    "src/UI/DrillPreview.cs:304"
   ],
   "PLAY MADE — punished the missed shot": [
     "src/Modes/MovementPlusModes.cs:155"
@@ -6741,6 +6755,18 @@
   "Play these drills normally a few times and the next run compares you with your usual level.": [
     "src/Warmup/WarmupSummary.cs:162"
   ],
+  "Play this drill in the training room": [
+    "src/UI/MenuScreen.cs:1183"
+  ],
+  "Play this drill in the training room or on a map (P)": [
+    "src/UI/DrillPreview.cs:214"
+  ],
+  "Play this drill on a random map each run": [
+    "src/UI/MenuScreen.cs:1184"
+  ],
+  "Play this drill on {0}": [
+    "src/UI/MenuScreen.cs:1184"
+  ],
   "Play this drill with its own gun again": [
     "src/UI/GunPicker.cs:251"
   ],
@@ -6763,8 +6789,8 @@
     "src/UI/CoachUi.cs:706"
   ],
   "PLAYED AT": [
-    "src/UI/Hud.cs:1116",
-    "src/UI/Hud.cs:1145"
+    "src/UI/Hud.cs:1147",
+    "src/UI/Hud.cs:1176"
   ],
   "PLAYED {0} TIME|PLAYED {0} TIMES": [
     "src/Warmup/PlaylistsScreen.cs:266"
@@ -6801,7 +6827,7 @@
     "src/Modes/CrosshairFinderCore.cs:388"
   ],
   "POLLING RATE": [
-    "src/UI/Hud.cs:923",
+    "src/UI/Hud.cs:957",
     "src/UI/ProfileSensHistory.cs:75",
     "src/UI/ProfileSensHistory.cs:322"
   ],
@@ -6843,7 +6869,7 @@
     "src/UI/BugReport.cs:786"
   ],
   "PRACTISE": [
-    "src/UI/Hud.cs:1350",
+    "src/UI/Hud.cs:1381",
     "src/UI/ProfileScreen.cs:533"
   ],
   "Pre-aim error": [
@@ -6875,13 +6901,13 @@
     "src/Analysis/Coach.cs:165"
   ],
   "PREFERRED": [
-    "src/UI/DrillPreview.cs:308"
+    "src/UI/DrillPreview.cs:351"
   ],
   "PREFERRED GUN": [
     "src/UI/GunPicker.cs:185"
   ],
   "Preferred gun": [
-    "src/UI/SettingsScreen.cs:590"
+    "src/UI/SettingsScreen.cs:588"
   ],
   "PREFERRED GUN · EVERY DRILL THAT OFFERS A CHOICE": [
     "src/UI/GunPicker.cs:143"
@@ -6910,13 +6936,13 @@
     "src/UI/SkinPicker.cs:470"
   ],
   "PREVIEW · SIMULATED PLAYER": [
-    "src/UI/DrillPreview.cs:398"
+    "src/UI/DrillPreview.cs:494"
   ],
   "Preview: the built-in simulated player, muted. {0}": [
-    "src/UI/DrillPreview.cs:256"
+    "src/UI/DrillPreview.cs:292"
   ],
   "previous best {0}": [
-    "src/UI/Hud.cs:1001"
+    "src/UI/Hud.cs:1032"
   ],
   "Previous crosshair": [
     "src/Valorant/Keybinds.cs:355"
@@ -7072,11 +7098,12 @@
     "src/Analysis/InsightsBuilder.cs:206"
   ],
   "RANDOM": [
-    "src/UI/DrillPreview.cs:204",
+    "src/UI/DrillPreview.cs:215",
+    "src/UI/DrillPreview.cs:225",
     "src/UI/MenuScreen.cs:1015"
   ],
   "random": [
-    "src/UI/DrillPreview.cs:204"
+    "src/UI/DrillPreview.cs:225"
   ],
   "range|CLOSE": [
     "src/Modes/SheriffMode.cs:62"
@@ -7091,7 +7118,7 @@
     "src/Warmup/LockInMatchLog.cs:164"
   ],
   "Rated: {0}": [
-    "src/UI/DrillPreview.cs:491"
+    "src/UI/DrillPreview.cs:628"
   ],
   "Rates {0}": [
     "src/UI/CoachUi.cs:756"
@@ -7106,10 +7133,10 @@
     "src/Analysis/Assess.cs:192"
   ],
   "RE-IMPORT FROM VALORANT": [
-    "src/UI/SettingsScreen.cs:712"
+    "src/UI/SettingsScreen.cs:710"
   ],
   "Re-imported · {0} account|Re-imported · {0} accounts": [
-    "src/UI/SettingsScreen.cs:729"
+    "src/UI/SettingsScreen.cs:727"
   ],
   "Reach level {0}": [
     "src/Progress/Requirements.cs:128"
@@ -7150,7 +7177,7 @@
     "src/Modes/AimModes.cs:331"
   ],
   "read-only": [
-    "src/UI/SettingsScreen.cs:654"
+    "src/UI/SettingsScreen.cs:652"
   ],
   "read-only · EDIT A COPY to change one": [
     "src/Warmup/PlaylistsScreen.cs:178"
@@ -7268,7 +7295,7 @@
     "src/Valorant/Keybinds.cs:350"
   ],
   "Reload / use / plant-defuse": [
-    "src/UI/SettingsScreen.cs:695"
+    "src/UI/SettingsScreen.cs:693"
   ],
   "Reload the gun in your hands, with the skin's special reload where it has one (same reload time) · R": [
     "src/UI/SkinPicker.cs:273"
@@ -7283,8 +7310,8 @@
     "src/UI/SettingsKeybinds.cs:409"
   ],
   "Renderer": [
-    "src/UI/SettingsScreen.cs:549",
-    "src/UI/SettingsScreen.cs:772"
+    "src/UI/SettingsScreen.cs:547",
+    "src/UI/SettingsScreen.cs:770"
   ],
   "Rep {0} · on the angle {1}/{2}": [
     "src/Modes/DefenseSound.cs:558"
@@ -7304,7 +7331,7 @@
   "REPORT A BUG": [
     "src/UI/BugReport.cs:749",
     "src/UI/MenuScreen.cs:336",
-    "src/UI/SettingsScreen.cs:874"
+    "src/UI/SettingsScreen.cs:872"
   ],
   "REROLL": [
     "src/UI/ProgressWidgets.cs:269"
@@ -7338,8 +7365,8 @@
   ],
   "Resolution": [
     "src/UI/MenuScreen.cs:674",
-    "src/UI/SettingsScreen.cs:507",
-    "src/UI/SettingsScreen.cs:698"
+    "src/UI/SettingsScreen.cs:505",
+    "src/UI/SettingsScreen.cs:696"
   ],
   "Respawning in {0:0.0}s": [
     "src/Modes/DeathmatchMode.cs:431"
@@ -7352,10 +7379,10 @@
   ],
   "RESTART TO UPDATE": [
     "src/UI/MenuScreen.cs:213",
-    "src/UI/SettingsScreen.cs:830"
+    "src/UI/SettingsScreen.cs:828"
   ],
   "restart to update · you have {0}": [
-    "src/UI/MenuScreen.cs:1358"
+    "src/UI/MenuScreen.cs:1370"
   ],
   "Rested": [
     "src/Progress/ProgressEngine.cs:169",
@@ -7375,8 +7402,8 @@
     "src/Modes/SensFinderMode.cs:843"
   ],
   "RESULTS": [
-    "src/UI/Hud.cs:1101",
-    "src/UI/Hud.cs:1103",
+    "src/UI/Hud.cs:1132",
+    "src/UI/Hud.cs:1134",
     "src/Warmup/WarmupSummary.cs:83"
   ],
   "RESULTS IN {0}  ·  CLICK TO CONTINUE": [
@@ -7413,12 +7440,12 @@
     "src/Agents/AgentRoster.cs:174"
   ],
   "REWIND": [
-    "src/UI/Hud.cs:1047",
+    "src/UI/Hud.cs:1078",
     "src/UI/RewindScreen.cs:341",
     "src/UI/RewindScreen.cs:343"
   ],
   "Rewind recordings · {0} run · {1} MB|Rewind recordings · {0} runs · {1} MB": [
-    "src/UI/SettingsScreen.cs:1239"
+    "src/UI/SettingsScreen.cs:1257"
   ],
   "Rhythm-clicking: the click is timed to the motion instead of to the crosshair being on target.": [
     "src/Analysis/Assess.cs:403"
@@ -7437,7 +7464,7 @@
     "src/UI/SkinPicker.cs:39"
   ],
   "RIGHT": [
-    "src/UI/SettingsScreen.cs:583"
+    "src/UI/SettingsScreen.cs:581"
   ],
   "Right": [
     "src/Modes/MovementPlusModes.cs:300"
@@ -7502,11 +7529,15 @@
   "Rookie": [
     "src/Core/Difficulty.cs:37"
   ],
+  "ROOM": [
+    "src/UI/MenuScreen.cs:1159"
+  ],
   "ROOM THEME": [
     "src/UI/ThemePicker.cs:53"
   ],
   "Room theme": [
-    "src/UI/SettingsScreen.cs:557"
+    "src/UI/DrillPreview.cs:232",
+    "src/UI/SettingsScreen.cs:555"
   ],
   "Rose Gold": [
     "src/Game/Skins/SkinLooks.cs:114"
@@ -7515,7 +7546,7 @@
     "src/Modes/DefenseModes.cs:655"
   ],
   "ROTATING": [
-    "src/UI/SettingsScreen.cs:579"
+    "src/UI/SettingsScreen.cs:577"
   ],
   "Round held": [
     "src/Modes/Agents/ChamberDrill.cs:257"
@@ -7535,7 +7566,7 @@
     "src/Modes/TacticalModes.cs:865"
   ],
   "Round {0}  ·  Clutches {1}": [
-    "src/Modes/ClutchMode.cs:447"
+    "src/Modes/ClutchMode.cs:503"
   ],
   "ROUND {0} / 5": [
     "src/Modes/Agents/ControllerDraw.cs:301",
@@ -7548,7 +7579,7 @@
     "src/Modes/Agents/ControllerReplay.cs:117"
   ],
   "Rounds": [
-    "src/Modes/ClutchMode.cs:508"
+    "src/Modes/ClutchMode.cs:565"
   ],
   "Rounds held / died": [
     "src/Modes/Agents/ChamberDrill.cs:338"
@@ -7660,7 +7691,7 @@
     "src/Warmup/LockInMatchLog.cs:399"
   ],
   "Saves the crosshair code on your clipboard to SAVED CROSSHAIRS and uses it in ValTrainer. VALORANT isn't changed.": [
-    "src/UI/SettingsScreen.cs:334"
+    "src/UI/SettingsScreen.cs:332"
   ],
   "Saves the crosshair ValTrainer draws now to SAVED CROSSHAIRS (named after it). VALORANT isn't changed.": [
     "src/UI/SettingsCrosshair.cs:85"
@@ -7678,7 +7709,7 @@
     "src/Warmup/LockInHandoff.cs:173"
   ],
   "Scaled up to fill the screen": [
-    "src/UI/SettingsScreen.cs:492"
+    "src/UI/SettingsScreen.cs:490"
   ],
   "Scan: nobody seen": [
     "src/Modes/Agents/InitiatorDrill.cs:401"
@@ -7697,11 +7728,11 @@
   ],
   "Scoped / ADS multiplier": [
     "src/UI/MenuScreen.cs:671",
-    "src/UI/SettingsScreen.cs:690"
+    "src/UI/SettingsScreen.cs:688"
   ],
   "SCORE": [
     "src/UI/Hud.cs:286",
-    "src/UI/Hud.cs:1157"
+    "src/UI/Hud.cs:1188"
   ],
   "score / min": [
     "src/Warmup/WarmupData.cs:189"
@@ -7775,7 +7806,7 @@
     "src/Agents/AgentRoster.cs:97"
   ],
   "Send an idea for a drill, an agent, a map or a setting to #suggestions on the ValTrainer Discord": [
-    "src/UI/SettingsScreen.cs:879"
+    "src/UI/SettingsScreen.cs:877"
   ],
   "send nothing about you: no settings, stats, recordings or IDs (GitHub sees an ordinary web request)": [
     "src/UI/UpdatesPrompt.cs:104"
@@ -7854,16 +7885,16 @@
     "src/Warmup/LockInSetupCheck.cs:139"
   ],
   "SENSITIVITY": [
-    "src/UI/Hud.cs:905",
+    "src/UI/Hud.cs:939",
     "src/UI/ProfileScreen.cs:640",
     "src/UI/ProfileSensHistory.cs:83",
     "src/UI/SettingsScreen.cs:198",
-    "src/UI/SettingsScreen.cs:437"
+    "src/UI/SettingsScreen.cs:435"
   ],
   "Sensitivity": [
     "src/UI/MenuScreen.cs:669",
-    "src/UI/SettingsScreen.cs:689",
-    "src/UI/SettingsScreen.cs:1007"
+    "src/UI/SettingsScreen.cs:687",
+    "src/UI/SettingsScreen.cs:1005"
   ],
   "SENSITIVITY (RIGHT AXIS)": [
     "src/Warmup/WarmupCharts.cs:216"
@@ -7917,7 +7948,7 @@
     "src/Progress/Requirements.cs:140"
   ],
   "SET BY THE CROSSHAIR FINDER": [
-    "src/UI/Hud.cs:941"
+    "src/UI/Hud.cs:972"
   ],
   "set it yourself": [
     "src/Modes/SensFinderCompare.cs:282",
@@ -7968,7 +7999,7 @@
     "src/Warmup/LockInSetupCheck.cs:130"
   ],
   "Settings, stats & recordings": [
-    "src/UI/SettingsScreen.cs:778"
+    "src/UI/SettingsScreen.cs:776"
   ],
   "SETTLE": [
     "src/UI/RewindDraw.cs:366"
@@ -8071,9 +8102,6 @@
   "SHOOT TO START": [
     "src/Modes/CrosshairFinderDraw.cs:161"
   ],
-  "Shooting range": [
-    "src/UI/DrillPreview.cs:203"
-  ],
   "Shooting while moving": [
     "src/Analysis/Assess.cs:615"
   ],
@@ -8093,7 +8121,7 @@
     "src/Modes/SensFinderSetup.cs:119"
   ],
   "SHORT RUNS ARE PRACTICE: NOT SAVED TO YOUR BESTS": [
-    "src/UI/Hud.cs:958"
+    "src/UI/Hud.cs:989"
   ],
   "Short shoulder peeks to bait the shot, then punish the miss.": [
     "src/Agents/AgentDrills.cs:247"
@@ -8168,15 +8196,15 @@
     "src/Modes/MovementPlusModes.cs:293"
   ],
   "Show FPS counter": [
-    "src/UI/SettingsScreen.cs:708"
+    "src/UI/SettingsScreen.cs:706"
   ],
   "SHOW ME": [
     "src/UI/ProfileScreen.cs:554",
     "src/UI/ProfileScreen.cs:603"
   ],
   "SHOW ME ›": [
-    "src/UI/Hud.cs:1356",
-    "src/UI/Hud.cs:1358"
+    "src/UI/Hud.cs:1387",
+    "src/UI/Hud.cs:1389"
   ],
   "Show only the {0}": [
     "src/UI/AgentsWidgets.cs:386"
@@ -8282,13 +8310,13 @@
     "src/Progress/CoachTrack.cs:144"
   ],
   "SKIN EFFECTS": [
-    "src/UI/SettingsScreen.cs:613"
+    "src/UI/SettingsScreen.cs:611"
   ],
   "Skin effects volume": [
-    "src/UI/SettingsScreen.cs:625"
+    "src/UI/SettingsScreen.cs:623"
   ],
   "Skin sounds": [
-    "src/UI/SettingsScreen.cs:615"
+    "src/UI/SettingsScreen.cs:613"
   ],
   "SKINS": [
     "src/UI/GunPicker.cs:274",
@@ -8301,7 +8329,7 @@
     "src/UI/ProgressScreen.cs:350"
   ],
   "Skins with their own hit sounds use them": [
-    "src/UI/SettingsScreen.cs:618"
+    "src/UI/SettingsScreen.cs:616"
   ],
   "SKIP": [
     "src/Warmup/LockInMatchLog.cs:329",
@@ -8445,16 +8473,16 @@
     "src/Analysis/Assess.cs:732"
   ],
   "Snap / glide / over": [
-    "src/Modes/ClutchMode.cs:516"
+    "src/Modes/ClutchMode.cs:573"
   ],
   "SNAP · {0:0}° in {1:0} ms": [
-    "src/Modes/ClutchMode.cs:390"
+    "src/Modes/ClutchMode.cs:446"
   ],
   "snap, then correct": [
-    "src/Modes/ClutchMode.cs:519"
+    "src/Modes/ClutchMode.cs:576"
   ],
   "Snaps {0}  ·  Glides {1}  ·  Overflicks {2}": [
-    "src/Modes/ClutchMode.cs:449"
+    "src/Modes/ClutchMode.cs:505"
   ],
   "SNIPER": [
     "src/Modes/CrosshairFinderDraw.cs:139",
@@ -8471,7 +8499,7 @@
     "src/Modes/CrosshairFinderMode.cs:1024"
   ],
   "Sniper scope input": [
-    "src/UI/SettingsScreen.cs:691"
+    "src/UI/SettingsScreen.cs:689"
   ],
   "SNIPERS": [
     "src/UI/GunPicker.cs:34",
@@ -8493,7 +8521,7 @@
     "src/Analysis/RunSummary.cs:64"
   ],
   "Solid spheres in the highlight colour": [
-    "src/UI/SettingsScreen.cs:222"
+    "src/UI/SettingsScreen.cs:220"
   ],
   "some map surfaces": [
     "src/Modes/CrosshairHint.cs:76"
@@ -8545,10 +8573,10 @@
   ],
   "Source": [
     "src/UI/MenuScreen.cs:659",
-    "src/UI/SettingsScreen.cs:688"
+    "src/UI/SettingsScreen.cs:686"
   ],
   "Space / Enter starts": [
-    "src/UI/DrillPreview.cs:248"
+    "src/UI/DrillPreview.cs:282"
   ],
   "SPACE PLAY · 1 2 3 SPEED · ← → MOMENT · Z ZOOM · V 2D/3D · TAB CHARTS · ESC CLOSE": [
     "src/UI/RewindScreen.cs:525"
@@ -8734,7 +8762,7 @@
     "src/UI/ProgressOverlays.cs:482"
   ],
   "START": [
-    "src/UI/DrillPreview.cs:269"
+    "src/UI/DrillPreview.cs:308"
   ],
   "start a little faster": [
     "src/Warmup/WarmupScreen.cs:147"
@@ -8911,7 +8939,7 @@
     "src/Progress/ProgressEngine.cs:111"
   ],
   "Stretched to fill the screen, like VALORANT": [
-    "src/UI/SettingsScreen.cs:493"
+    "src/UI/SettingsScreen.cs:491"
   ],
   "STUCK": [
     "src/Modes/Agents/HushKit.cs:387"
@@ -8922,16 +8950,16 @@
   "SUGGEST A FEATURE": [
     "src/UI/BugReport.cs:749",
     "src/UI/MenuScreen.cs:339",
-    "src/UI/SettingsScreen.cs:878"
+    "src/UI/SettingsScreen.cs:876"
   ],
   "Sunset": [
     "src/World/RoomThemes.cs:213"
   ],
   "SUPPORT": [
-    "src/UI/SettingsScreen.cs:841"
+    "src/UI/SettingsScreen.cs:839"
   ],
   "Support reminders": [
-    "src/UI/SettingsScreen.cs:842"
+    "src/UI/SettingsScreen.cs:840"
   ],
   "Support sentinel who walls, slows and heals, and can bring a teammate back.": [
     "src/Agents/AgentRoster.cs:235"
@@ -8941,10 +8969,10 @@
     "src/UI/SupportPrompt.cs:89"
   ],
   "Supporter code": [
-    "src/UI/SettingsScreen.cs:1112"
+    "src/UI/SettingsScreen.cs:1130"
   ],
   "Supporters get a code that unlocks every skin and room theme, new ones too (cosmetic only, all training is free): paste it here, or use Get my code below": [
-    "src/UI/SettingsScreen.cs:1114"
+    "src/UI/SettingsScreen.cs:1132"
   ],
   "SURE": [
     "src/Warmup/LockInCheckIn.cs:205"
@@ -8980,8 +9008,8 @@
     "src/Agents/AgentDrills.cs:308"
   ],
   "SWITCH AFTER THE TEST": [
-    "src/Game/GameSession.cs:1067",
-    "src/UI/Hud.cs:942"
+    "src/Game/GameSession.cs:1084",
+    "src/UI/Hud.cs:973"
   ],
   "Switch crosshair (ValTrainer only: VALORANT isn't changed)": [
     "src/UI/MenuScreen.cs:728"
@@ -8991,6 +9019,9 @@
   ],
   "Switch time": [
     "src/Modes/AimPlusSwitch.cs:209"
+  ],
+  "T room theme": [
+    "src/UI/DrillPreview.cs:287"
   ],
   "Tactical map: CLICK to mark up to 3 smokes (click a mark to remove it) · RIGHT-CLICK to launch": [
     "src/Modes/Agents/ControllerKit.cs:69"
@@ -9084,10 +9115,10 @@
     "src/Modes/Agents/DuelistKits.cs:937"
   ],
   "Thank you, {0}! Every skin and room theme is unlocked, new ones too": [
-    "src/UI/SettingsScreen.cs:1113"
+    "src/UI/SettingsScreen.cs:1131"
   ],
   "That doesn't look like an email address": [
-    "src/UI/SettingsScreen.cs:1181"
+    "src/UI/SettingsScreen.cs:1199"
   ],
   "That isn't a playlist code: \"{0}\" can't be in one": [
     "src/Warmup/PlaylistCode.cs:91"
@@ -9147,7 +9178,7 @@
     "src/Warmup/WarmupScreen.cs:212"
   ],
   "The email you donated with. ValTrainer asks the supporter server once, when you press GET": [
-    "src/UI/SettingsScreen.cs:1160"
+    "src/UI/SettingsScreen.cs:1178"
   ],
   "The eye drifts 10 m forward, straight through walls.": [
     "src/Modes/Agents/InitiatorAbilities.cs:50"
@@ -9194,11 +9225,14 @@
   "The Lock-In routines before ranked (Tab)": [
     "src/Warmup/PlaylistsScreen.cs:40"
   ],
+  "The look of the training room (T): the same setting as Settings → Graphics → Room theme": [
+    "src/UI/DrillPreview.cs:233"
+  ],
   "the main movement": [
     "src/UI/RewindDraw.cs:552"
   ],
   "The minimap in the top-left corner, like in VALORANT: walls, you and your view, and enemies while you spot them. Rotating or fixed: Settings → Gameplay.": [
-    "src/UI/DrillPreview.cs:184"
+    "src/UI/DrillPreview.cs:192"
   ],
   "the most common pro shape": [
     "src/Modes/CrosshairFinderCore.cs:347"
@@ -9216,7 +9250,7 @@
     "src/UI/SkinPicker.cs:363"
   ],
   "The skin's own shots, hits and kill sounds": [
-    "src/UI/SettingsScreen.cs:616"
+    "src/UI/SettingsScreen.cs:614"
   ],
   "The spike is down: hold your post-plant angle while defenders retake. Play the defuse, not the peek.": [
     "src/Modes/TacticalModes.cs:48"
@@ -9263,7 +9297,7 @@
     "src/Modes/SensFinderMode.cs:853"
   ],
   "These are ValTrainer recordings (.vtt run data + .vtr 3D replay), played back inside ValTrainer's Rewind — not video files.": [
-    "src/UI/SettingsScreen.cs:1248"
+    "src/UI/SettingsScreen.cs:1266"
   ],
   "THEY COMPLETE ON THEIR OWN · NOTHING TO CLAIM": [
     "src/UI/ProgressScreen.cs:206"
@@ -9302,7 +9336,7 @@
     "src/Warmup/PlaylistCode.cs:92"
   ],
   "This code isn't valid: paste the whole code": [
-    "src/UI/SettingsScreen.cs:1115"
+    "src/UI/SettingsScreen.cs:1133"
   ],
   "This code was made by a newer ValTrainer. Update to import it": [
     "src/Warmup/PlaylistCode.cs:95",
@@ -9335,7 +9369,7 @@
     "src/UI/SkinPicker.cs:355"
   ],
   "THIS PC": [
-    "src/UI/SettingsScreen.cs:770"
+    "src/UI/SettingsScreen.cs:768"
   ],
   "This playlist can't be shared": [
     "src/Warmup/PlaylistsScreen.cs:114"
@@ -9446,7 +9480,7 @@
     "src/Modes/SensFinderMode.cs:827"
   ],
   "Tip": [
-    "src/Modes/ClutchMode.cs:519"
+    "src/Modes/ClutchMode.cs:576"
   ],
   "Tip: {0}.": [
     "src/Modes/RecoilModes.cs:154"
@@ -9473,7 +9507,7 @@
     "src/UI/ProgressScreen.cs:244"
   ],
   "Toggle": [
-    "src/UI/SettingsScreen.cs:691"
+    "src/UI/SettingsScreen.cs:689"
   ],
   "toggle|OFF": [
     "src/Modes/Agents/ControllerTools.cs:454"
@@ -9512,7 +9546,7 @@
     "src/Modes/DefenseSetup.cs:207"
   ],
   "TOO LATE · you never got to him": [
-    "src/Modes/ClutchMode.cs:393"
+    "src/Modes/ClutchMode.cs:449"
   ],
   "Too many ideas, try again in {0} min. You can also COPY IDEA and post it in #suggestions.": [
     "src/UI/BugReport.cs:1008"
@@ -9521,7 +9555,7 @@
     "src/UI/BugReport.cs:1009"
   ],
   "Too many tries: wait an hour and try again": [
-    "src/UI/SettingsScreen.cs:1180"
+    "src/UI/SettingsScreen.cs:1198"
   ],
   "Too narrow": [
     "src/Modes/DefenseSetup.cs:190"
@@ -9545,10 +9579,10 @@
     "src/Analysis/InsightsBuilder.cs:155"
   ],
   "TOP ISSUE": [
-    "src/UI/Hud.cs:1339"
+    "src/UI/Hud.cs:1370"
   ],
   "TOP ISSUES": [
-    "src/UI/Hud.cs:1339"
+    "src/UI/Hud.cs:1370"
   ],
   "Top rank confirmed: skill rank-ups still earn stars": [
     "src/UI/ProgressScreen.cs:178"
@@ -9566,11 +9600,11 @@
     "src/UI/SkinLevelTrack.cs:72"
   ],
   "TRACK": [
-    "src/Modes/ClutchMode.cs:456",
+    "src/Modes/ClutchMode.cs:512",
     "src/Warmup/WarmupPlan.cs:165"
   ],
-  "Track a strafing enemy with Mouse 1 held, then flick to one that pops up wide and a last one behind you. Learn a real snap from a slow glide.": [
-    "src/Modes/ClutchMode.cs:31"
+  "Track a strafing enemy with Mouse 1 held, then flick to one that pops up wide and a last one behind you. Learn a real snap from a slow glide, in a room or on a map.": [
+    "src/Modes/ClutchMode.cs:33"
   ],
   "Track with your arm and wrist; keep the fingers quiet.": [
     "src/Analysis/Assess.cs:556"
@@ -9581,7 +9615,7 @@
   ],
   "Tracking": [
     "src/Analysis/Coach.cs:166",
-    "src/Modes/ClutchMode.cs:509",
+    "src/Modes/ClutchMode.cs:566",
     "src/Modes/SensFinderCompare.cs:280"
   ],
   "tracking": [
@@ -9591,7 +9625,7 @@
     "src/Modes/SensFinderMode.cs:828"
   ],
   "Tracking {0:0}% on target (last {1:0}%)": [
-    "src/Modes/ClutchMode.cs:448"
+    "src/Modes/ClutchMode.cs:504"
   ],
   "Tracking · {0:0} s": [
     "src/Modes/SensFinderMode.cs:820"
@@ -9635,17 +9669,20 @@
   "training only · first phase only · back to your sens before the calibration": [
     "src/Warmup/WarmupScreen.cs:134"
   ],
+  "Training room": [
+    "src/UI/DrillPreview.cs:209"
+  ],
   "TRAINING ROOMS · AIM, AIM+ AND MOVEMENT DRILLS · MAPS KEEP THEIR OWN LOOK": [
     "src/UI/ThemePicker.cs:53"
   ],
   "Trains": [
-    "src/UI/DrillPreview.cs:207"
+    "src/UI/DrillPreview.cs:239"
   ],
   "TRANSFER": [
     "src/Agents/AgentDrills.cs:323"
   ],
   "Translated by the community · fixes welcome on ValTrainer's GitHub": [
-    "src/UI/SettingsScreen.cs:271"
+    "src/UI/SettingsScreen.cs:269"
   ],
   "Translucent amber honeycomb lit from within, in a bronze frame": [
     "src/Game/Skins/SkinCatalog.cs:76"
@@ -9693,7 +9730,7 @@
     "src/Analysis/Assess.cs:699"
   ],
   "Turn speed": [
-    "src/Modes/ClutchMode.cs:517"
+    "src/Modes/ClutchMode.cs:574"
   ],
   "Turn V-Sync off and check your FPS cap and mouse polling rate.": [
     "src/Analysis/Assess.cs:500"
@@ -9731,20 +9768,23 @@
   "TYPE A NUMBER · ENTER TO CONFIRM · TAB: THE OTHER ONE": [
     "src/Modes/SensFinderCompare.cs:359"
   ],
+  "Type yours or use the arrows · as in your mouse software, for your sens history": [
+    "src/UI/SettingsScreen.cs:1063"
+  ],
   "Type yours or use the arrows · for eDPI, cm/360 and your sens history": [
-    "src/UI/SettingsScreen.cs:1062"
+    "src/UI/SettingsScreen.cs:1057"
   ],
   "TYPICAL": [
     "src/UI/RewindDraw.cs:577"
   ],
   "U unlimited ammo": [
-    "src/UI/DrillPreview.cs:252"
+    "src/UI/DrillPreview.cs:288"
   ],
   "UI / SETTINGS": [
     "src/UI/BugReport.cs:338"
   ],
   "UI quality / Anisotropic": [
-    "src/UI/SettingsScreen.cs:702"
+    "src/UI/SettingsScreen.cs:700"
   ],
   "Ultimate (X)": [
     "src/Valorant/Keybinds.cs:352"
@@ -9764,7 +9804,7 @@
   ],
   "Unknown": [
     "src/Core/SysInfo.cs:36",
-    "src/UI/SettingsScreen.cs:773"
+    "src/UI/SettingsScreen.cs:771"
   ],
   "Unknown drill: {0}": [
     "src/Warmup/Playlists.cs:158"
@@ -9774,9 +9814,9 @@
   ],
   "Unlimited": [
     "src/UI/MenuScreen.cs:676",
-    "src/UI/SettingsScreen.cs:534",
-    "src/UI/SettingsScreen.cs:535",
-    "src/UI/SettingsScreen.cs:700"
+    "src/UI/SettingsScreen.cs:532",
+    "src/UI/SettingsScreen.cs:533",
+    "src/UI/SettingsScreen.cs:698"
   ],
   "unlimited": [
     "src/Warmup/LockInSetupCheck.cs:103"
@@ -9785,10 +9825,10 @@
     "src/UI/Hud.cs:256"
   ],
   "UNLIMITED AMMO · PRACTICE, NOT SAVED TO YOUR BESTS": [
-    "src/UI/Hud.cs:998"
+    "src/UI/Hud.cs:1029"
   ],
   "Unlimited ammo: no reloads. The run still gets a score and a coach review, but it doesn't count for your personal bests.": [
-    "src/UI/DrillPreview.cs:165"
+    "src/UI/DrillPreview.cs:173"
   ],
   "Unlock level {0} first": [
     "src/Progress/ProgressApi.cs:374",
@@ -9810,7 +9850,7 @@
     "src/UI/SkinPicker.cs:715"
   ],
   "Unlocks at level {0} · Default until then": [
-    "src/UI/SettingsScreen.cs:566"
+    "src/UI/SettingsScreen.cs:564"
   ],
   "UNRANKED": [
     "src/UI/ProfileScreen.cs:190"
@@ -9819,7 +9859,7 @@
     "src/UI/ProfileScreen.cs:379"
   ],
   "UNRATED": [
-    "src/UI/Hud.cs:1003"
+    "src/UI/Hud.cs:1034"
   ],
   "Unrated": [
     "src/Analysis/Benchmarks.cs:202"
@@ -9828,7 +9868,7 @@
     "src/UI/StatsScreen.cs:306"
   ],
   "Unrated gun: badges count with {0}": [
-    "src/UI/DrillPreview.cs:497"
+    "src/UI/DrillPreview.cs:634"
   ],
   "Unrated here: a score and a PB with it, badges only with {0}": [
     "src/UI/GunPicker.cs:132"
@@ -9837,7 +9877,7 @@
     "src/Modes/Agents/ChamberDrill.cs:334"
   ],
   "Until you finish it": [
-    "src/UI/DrillPreview.cs:152"
+    "src/UI/DrillPreview.cs:160"
   ],
   "Until you say yes, ValTrainer makes no network requests. You can change this any time in Settings → About, where CHECK NOW also checks once.": [
     "src/UI/UpdatesPrompt.cs:106"
@@ -9864,7 +9904,7 @@
     "src/Core/Updater.cs:313"
   ],
   "UPDATES": [
-    "src/UI/SettingsScreen.cs:784",
+    "src/UI/SettingsScreen.cs:782",
     "src/UI/UpdatesPrompt.cs:83"
   ],
   "UPDATING VALTRAINER": [
@@ -9946,7 +9986,7 @@
     "src/Modes/Agents/DuelistDrills.cs:392"
   ],
   "USED ✓": [
-    "src/UI/SettingsScreen.cs:330"
+    "src/UI/SettingsScreen.cs:328"
   ],
   "Uses a dead enemy to show where their whole team is.": [
     "src/Agents/AgentRoster.cs:219"
@@ -9984,18 +10024,18 @@
   "VALORANT": [
     "src/UI/SettingsKeybinds.cs:335",
     "src/UI/SettingsScreen.cs:199",
-    "src/UI/SettingsScreen.cs:220"
+    "src/UI/SettingsScreen.cs:218"
   ],
   "Valorant": [
     "src/Modes/AimPlusLongTaps.cs:22"
   ],
   "Valorant ({0})": [
-    "src/UI/SettingsScreen.cs:215",
-    "src/UI/SettingsScreen.cs:504",
-    "src/UI/SettingsScreen.cs:508",
-    "src/UI/SettingsScreen.cs:521",
-    "src/UI/SettingsScreen.cs:527",
-    "src/UI/SettingsScreen.cs:531"
+    "src/UI/SettingsScreen.cs:213",
+    "src/UI/SettingsScreen.cs:502",
+    "src/UI/SettingsScreen.cs:506",
+    "src/UI/SettingsScreen.cs:519",
+    "src/UI/SettingsScreen.cs:525",
+    "src/UI/SettingsScreen.cs:529"
   ],
   "VALORANT ACCOUNT": [
     "src/UI/SettingsScreen.cs:173"
@@ -10021,7 +10061,7 @@
     "src/UI/SettingsCrosshair.cs:44"
   ],
   "VALORANT keybinds (primary · secondary)": [
-    "src/UI/SettingsScreen.cs:680"
+    "src/UI/SettingsScreen.cs:678"
   ],
   "VALORANT not found: its default crosshair": [
     "src/UI/SettingsCrosshair.cs:41"
@@ -10057,10 +10097,10 @@
     "src/UI/SettingsKeybinds.cs:347"
   ],
   "Valorant: \"Hide outlines and fresnel\" off = ON": [
-    "src/UI/SettingsScreen.cs:219"
+    "src/UI/SettingsScreen.cs:217"
   ],
   "ValTrainer": [
-    "src/Main.cs:138"
+    "src/Main.cs:139"
   ],
   "VALTRAINER 1.19 · PROGRESSION": [
     "src/UI/ProgressOverlays.cs:416"
@@ -10072,13 +10112,13 @@
     "src/UI/ProfileScreen.cs:666"
   ],
   "ValTrainer closed unexpectedly last time, so it now uses {0}": [
-    "src/UI/MenuScreen.cs:1503"
+    "src/UI/MenuScreen.cs:1515"
   ],
   "ValTrainer custom": [
     "src/Valorant/CrosshairList.cs:166"
   ],
   "ValTrainer custom keybinds": [
-    "src/UI/SettingsScreen.cs:697"
+    "src/UI/SettingsScreen.cs:695"
   ],
   "ValTrainer default (VALORANT has no crosshair bind)": [
     "src/UI/SettingsKeybinds.cs:208"
@@ -10087,10 +10127,10 @@
     "src/UI/SupportPrompt.cs:107"
   ],
   "ValTrainer is now in {0}, like Windows": [
-    "src/UI/MenuScreen.cs:1439"
+    "src/UI/MenuScreen.cs:1451"
   ],
   "ValTrainer is now in {0}, like your VALORANT": [
-    "src/UI/MenuScreen.cs:1440"
+    "src/UI/MenuScreen.cs:1452"
   ],
   "ValTrainer is using the recommended sens. Click to go back to your previous sens.": [
     "src/UI/ProfileScreen.cs:689"
@@ -10103,19 +10143,19 @@
     "src/UI/SettingsKeybinds.cs:323"
   ],
   "ValTrainer restarts by itself": [
-    "src/UI/MenuScreen.cs:1359"
+    "src/UI/MenuScreen.cs:1371"
   ],
   "ValTrainer uses your custom binds on top of these (KEYBINDS tab)": [
-    "src/UI/SettingsScreen.cs:682"
+    "src/UI/SettingsScreen.cs:680"
   ],
   "VALTRAINER {0} IS AVAILABLE": [
-    "src/UI/MenuScreen.cs:1353"
+    "src/UI/MenuScreen.cs:1365"
   ],
   "ValTrainer {0} is available": [
-    "src/UI/SettingsScreen.cs:949"
+    "src/UI/SettingsScreen.cs:947"
   ],
   "VALTRAINER {0} IS READY": [
-    "src/UI/MenuScreen.cs:1351"
+    "src/UI/MenuScreen.cs:1363"
   ],
   "Vandal Spray": [
     "src/Modes/RecoilModes.cs:44"
@@ -10127,16 +10167,16 @@
     "src/Game/Skins/SkinLooks.cs:97"
   ],
   "Version": [
-    "src/UI/SettingsScreen.cs:771"
+    "src/UI/SettingsScreen.cs:769"
   ],
   "version {0}": [
-    "src/UI/SettingsScreen.cs:742"
+    "src/UI/SettingsScreen.cs:740"
   ],
   "VERSION · UPDATES · FOLDERS · OPEN-SOURCE LICENSES": [
     "src/UI/SettingsScreen.cs:84"
   ],
   "Version, renderer, GPU and folders, for a bug report": [
-    "src/UI/SettingsScreen.cs:893"
+    "src/UI/SettingsScreen.cs:891"
   ],
   "Veteran": [
     "src/Core/Difficulty.cs:39",
@@ -10160,7 +10200,7 @@
     "src/UI/BugReport.cs:799"
   ],
   "Viewmodel (first-person gun)": [
-    "src/UI/SettingsScreen.cs:581"
+    "src/UI/SettingsScreen.cs:579"
   ],
   "Viper  —  {0} · Viper's Pit": [
     "src/Modes/TacticalModes.cs:50"
@@ -10199,7 +10239,7 @@
     "src/Modes/PeekMixMode.cs:443"
   ],
   "Volume": [
-    "src/UI/SettingsScreen.cs:639"
+    "src/UI/SettingsScreen.cs:637"
   ],
   "VS USUAL": [
     "src/Warmup/WarmupSummary.cs:214"
@@ -10217,10 +10257,10 @@
     "src/Warmup/WarmupScreen.cs:233"
   ],
   "VSync": [
-    "src/UI/SettingsScreen.cs:530"
+    "src/UI/SettingsScreen.cs:528"
   ],
   "VSync / FPS limit": [
-    "src/UI/SettingsScreen.cs:700"
+    "src/UI/SettingsScreen.cs:698"
   ],
   "VSync is on in VALORANT. It adds input delay; most players turn it off.": [
     "src/Warmup/LockInSetupCheck.cs:154"
@@ -10245,7 +10285,7 @@
     "src/Valorant/Keybinds.cs:349"
   ],
   "Walk / crouch / jump": [
-    "src/UI/SettingsScreen.cs:693"
+    "src/UI/SettingsScreen.cs:691"
   ],
   "Walked / crouched across": [
     "src/Modes/StrafeJumpMode.cs:559"
@@ -10286,12 +10326,12 @@
     "src/Agents/AgentRoster.cs:176"
   ],
   "Weapon": [
-    "src/UI/DrillPreview.cs:155",
-    "src/UI/DrillPreview.cs:159",
+    "src/UI/DrillPreview.cs:163",
+    "src/UI/DrillPreview.cs:167",
     "src/UI/GunPicker.cs:521"
   ],
   "Weapon hand": [
-    "src/UI/SettingsScreen.cs:583"
+    "src/UI/SettingsScreen.cs:581"
   ],
   "WEEKLY": [
     "src/UI/ProgressScreen.cs:213"
@@ -10339,10 +10379,10 @@
     "src/UI/ProfileScreen.cs:449"
   ],
   "WHAT TO FIX NEXT RUN": [
-    "src/UI/Hud.cs:1304"
+    "src/UI/Hud.cs:1335"
   ],
   "WHAT WENT WELL": [
-    "src/UI/Hud.cs:1396",
+    "src/UI/Hud.cs:1427",
     "src/Warmup/LockInHandoff.cs:236"
   ],
   "What went wrong? Error messages, what you saw on screen…": [
@@ -10380,8 +10420,12 @@
   "When you move, slide the crosshair along the wall edge with you.": [
     "src/Analysis/Assess.cs:605"
   ],
+  "WHERE": [
+    "src/UI/MenuScreen.cs:1208"
+  ],
   "Where": [
-    "src/UI/DrillPreview.cs:201"
+    "src/UI/DrillPreview.cs:214",
+    "src/UI/DrillPreview.cs:224"
   ],
   "Where the bolt sticks it scans twice and reveals the enemies it can see.": [
     "src/Modes/Agents/InitiatorAbilities.cs:56"
@@ -10426,7 +10470,7 @@
     "src/UI/BugReport.cs:864"
   ],
   "WIDE": [
-    "src/Modes/ClutchMode.cs:456"
+    "src/Modes/ClutchMode.cs:512"
   ],
   "Wide": [
     "src/Modes/PeekMixMode.cs:35"
@@ -10435,7 +10479,7 @@
     "src/Analysis/SensAdvisor.cs:58"
   ],
   "Wide flicks": [
-    "src/Modes/ClutchMode.cs:510"
+    "src/Modes/ClutchMode.cs:567"
   ],
   "wide flicks (25°+) fall short ({0:0}% of the distance vs {1:0}% on small ones)": [
     "src/Analysis/SensAdvisor.cs:58"
@@ -10465,10 +10509,10 @@
     "src/Warmup/LockInSetupCheck.cs:101"
   ],
   "Windowed: the window is cut to fit the monitor": [
-    "src/UI/SettingsScreen.cs:490"
+    "src/UI/SettingsScreen.cs:488"
   ],
   "Windows will ask for permission": [
-    "src/UI/MenuScreen.cs:1358"
+    "src/UI/MenuScreen.cs:1370"
   ],
   "WINNER": [
     "src/Modes/SensFinderCompare.cs:425"
@@ -10489,7 +10533,7 @@
     "src/UI/SkinPicker.cs:505"
   ],
   "WITH THE {0}": [
-    "src/UI/Hud.cs:1190"
+    "src/UI/Hud.cs:1221"
   ],
   "with your text above, nothing else": [
     "src/UI/BugReport.cs:920"
@@ -10564,7 +10608,7 @@
     "src/UI/ProgressScreen.cs:342"
   ],
   "yesterday": [
-    "src/UI/DrillPreview.cs:508"
+    "src/UI/DrillPreview.cs:645"
   ],
   "you (path)": [
     "src/Modes/Agents/ControllerReplay.cs:145"
@@ -10608,13 +10652,13 @@
     "src/Modes/CrouchPeekMode.cs:263"
   ],
   "You have the latest version": [
-    "src/UI/SettingsScreen.cs:950"
+    "src/UI/SettingsScreen.cs:948"
   ],
   "You have the latest version · checked {0}": [
-    "src/UI/SettingsScreen.cs:950"
+    "src/UI/SettingsScreen.cs:948"
   ],
   "you have {0}": [
-    "src/UI/MenuScreen.cs:1360"
+    "src/UI/MenuScreen.cs:1372"
   ],
   "You have {0} playlists. Delete one first": [
     "src/Warmup/PlaylistsScreen.cs:81",
@@ -10908,7 +10952,7 @@
     "src/Warmup/WarmupCard.cs:215"
   ],
   "YOUR GUN · {0} · B TO CHANGE": [
-    "src/UI/DrillPreview.cs:374"
+    "src/UI/DrillPreview.cs:468"
   ],
   "your hits": [
     "src/Warmup/LockInHandoff.cs:210"
@@ -10954,8 +10998,8 @@
     "src/Agents/AgentRoster.cs:70"
   ],
   "YOUR PICK": [
-    "src/UI/DrillPreview.cs:307",
-    "src/UI/DrillPreview.cs:309"
+    "src/UI/DrillPreview.cs:350",
+    "src/UI/DrillPreview.cs:352"
   ],
   "your preference": [
     "src/Modes/CrosshairFinderMode.cs:903",
@@ -10975,7 +11019,7 @@
     "src/Warmup/WarmupData.cs:253"
   ],
   "YOUR RECORD": [
-    "src/UI/DrillPreview.cs:209"
+    "src/UI/DrillPreview.cs:241"
   ],
   "Your report is posted in #bug-reports on the ValTrainer Discord, where server members can see it. Join the server to follow it: we reply in your post and mark it Fixed when an update fixes it. Personal details like your Windows user name are removed.": [
     "src/UI/BugReport.cs:760"
@@ -10992,7 +11036,7 @@
     "src/Warmup/WarmupCharts.cs:217"
   ],
   "Your sens / crosshair": [
-    "src/UI/DrillPreview.cs:534"
+    "src/UI/DrillPreview.cs:671"
   ],
   "your sens and +20%": [
     "src/Modes/SensFinderCompare.cs:339"
@@ -11082,7 +11126,7 @@
     "src/Modes/CrosshairHint.cs:66"
   ],
   "Your VALORANT crosshair stands out on common map colours.": [
-    "src/UI/SettingsScreen.cs:381"
+    "src/UI/SettingsScreen.cs:379"
   ],
   "YOUR VALORANT RANK": [
     "src/UI/ProfileScreen.cs:272",
@@ -11282,7 +11326,7 @@
     "src/Modes/PeekMixMode.cs:444"
   ],
   "{0:0} ms to 90%": [
-    "src/Modes/ClutchMode.cs:517"
+    "src/Modes/ClutchMode.cs:574"
   ],
   "{0:0} ms to hit": [
     "src/Analysis/Assess.cs:157"
@@ -11321,7 +11365,7 @@
     "src/Analysis/Assess.cs:158"
   ],
   "{0:0} s": [
-    "src/UI/DrillPreview.cs:152"
+    "src/UI/DrillPreview.cs:160"
   ],
   "{0:0} · {1:0.0} cm": [
     "src/Modes/SensFinderDraw.cs:133"
@@ -11459,7 +11503,7 @@
   ],
   "{0:0}% on target": [
     "src/Analysis/Assess.cs:190",
-    "src/Modes/ClutchMode.cs:509",
+    "src/Modes/ClutchMode.cs:566",
     "src/Modes/SensFinderCompare.cs:446"
   ],
   "{0:0}% short": [
@@ -11512,7 +11556,7 @@
     "src/Modes/TacticalModes.cs:548"
   ],
   "{0}  ·  {1} clutched": [
-    "src/Modes/ClutchMode.cs:508"
+    "src/Modes/ClutchMode.cs:565"
   ],
   "{0}  ·  {1} OF {2} LEFT TO MARK": [
     "src/Modes/Agents/ControllerDraw.cs:377"
@@ -11521,16 +11565,16 @@
     "src/Modes/Agents/ControllerDraw.cs:382"
   ],
   "{0} (default)": [
-    "src/UI/SettingsScreen.cs:689"
+    "src/UI/SettingsScreen.cs:687"
   ],
   "{0} (dev run)": [
-    "src/UI/SettingsScreen.cs:771"
+    "src/UI/SettingsScreen.cs:769"
   ],
   "{0} (died within 2 s)": [
     "src/Modes/Agents/DuelistKits.cs:940"
   ],
   "{0} (KEYBINDS tab)": [
-    "src/UI/SettingsScreen.cs:697"
+    "src/UI/SettingsScreen.cs:695"
   ],
   "{0} (VALORANT's default)": [
     "src/Modes/CrosshairFinderMode.cs:201"
@@ -11539,7 +11583,7 @@
     "src/Modes/Agents/DuelistKits.cs:160"
   ],
   "{0} ({1:0.0}) · {2:0}% of {3}": [
-    "src/Modes/TrainingMode.cs:212"
+    "src/Modes/TrainingMode.cs:218"
   ],
   "{0} ({1}): back to the default {2}": [
     "src/UI/SettingsKeybinds.cs:240"
@@ -11618,13 +11662,13 @@
     "src/Modes/Agents/DuelistKits.cs:1046"
   ],
   "{0} best": [
-    "src/UI/Hud.cs:1000"
+    "src/UI/Hud.cs:1031"
   ],
   "{0} best with the {1}": [
-    "src/UI/Hud.cs:1000"
+    "src/UI/Hud.cs:1031"
   ],
   "{0} best {1}": [
-    "src/UI/DrillPreview.cs:479"
+    "src/UI/DrillPreview.cs:616"
   ],
   "{0} bind|{0} binds": [
     "src/UI/SettingsKeybinds.cs:337",
@@ -11667,7 +11711,7 @@
     "src/UI/SettingsKeybinds.cs:405"
   ],
   "{0} d ago": [
-    "src/UI/SettingsScreen.cs:963"
+    "src/UI/SettingsScreen.cs:961"
   ],
   "{0} dashes": [
     "src/Modes/Agents/DuelistKits.cs:159"
@@ -11676,7 +11720,7 @@
     "src/UI/ProgressScreen.cs:342"
   ],
   "{0} days ago": [
-    "src/UI/DrillPreview.cs:509"
+    "src/UI/DrillPreview.cs:646"
   ],
   "{0} defender|{0} defenders": [
     "src/Modes/Agents/DuelistDrills.cs:398"
@@ -11776,8 +11820,8 @@
     "src/Game/Weapon/GunSkins.cs:287"
   ],
   "{0} h ago": [
-    "src/UI/DrillPreview.cs:507",
-    "src/UI/SettingsScreen.cs:962"
+    "src/UI/DrillPreview.cs:644",
+    "src/UI/SettingsScreen.cs:960"
   ],
   "{0} h {1} min": [
     "src/UI/ProgressText.cs:200"
@@ -11821,7 +11865,7 @@
     "src/UI/Hud.cs:258"
   ],
   "{0} LENGTH · PRACTICE, NOT SAVED TO YOUR BESTS": [
-    "src/UI/Hud.cs:999"
+    "src/UI/Hud.cs:1030"
   ],
   "{0} Lock-In: aim, {1} and a deathmatch": [
     "src/Agents/AgentDrills.cs:216"
@@ -11836,7 +11880,7 @@
     "src/UI/ProgressText.cs:200"
   ],
   "{0} min ago": [
-    "src/UI/SettingsScreen.cs:961"
+    "src/UI/SettingsScreen.cs:959"
   ],
   "{0} missed|{0} missed": [
     "src/Modes/CrosshairFinderDraw.cs:321"
@@ -11984,7 +12028,7 @@
     "src/UI/GunPicker.cs:335"
   ],
   "{0} run at this tier · last {1}|{0} runs at this tier · last {1}": [
-    "src/UI/DrillPreview.cs:463"
+    "src/UI/DrillPreview.cs:600"
   ],
   "{0} run from before DPI was saved|{0} runs from before DPI was saved": [
     "src/UI/ProfileSensHistory.cs:152"
@@ -12121,7 +12165,7 @@
     "src/Warmup/LockInCheckIn.cs:172"
   ],
   "{0} · auto ({1})": [
-    "src/UI/SettingsScreen.cs:774"
+    "src/UI/SettingsScreen.cs:772"
   ],
   "{0} · drills": [
     "src/UI/AgentsScreen.cs:378"
@@ -12139,7 +12183,7 @@
     "src/Warmup/WarmupSummary.cs:151"
   ],
   "{0} · native": [
-    "src/UI/SettingsScreen.cs:473"
+    "src/UI/SettingsScreen.cs:471"
   ],
   "{0} · NEXT LIFE": [
     "src/Game/BuySession.cs:167"
@@ -12198,10 +12242,10 @@
     "src/UI/GunPicker.cs:225"
   ],
   "{0} × {1} (letterbox)": [
-    "src/UI/SettingsScreen.cs:698"
+    "src/UI/SettingsScreen.cs:696"
   ],
   "{0} — CROSSHAIR": [
-    "src/UI/Hud.cs:890"
+    "src/UI/Hud.cs:924"
   ],
   "{0} — Deathmatch · first to {1}": [
     "src/Modes/DeathmatchMode.cs:63"
@@ -12210,6 +12254,7 @@
     "src/Analysis/Assess.cs:293"
   ],
   "{0} — Post-Plant": [
+    "src/Modes/ClutchMode.cs:55",
     "src/Modes/TacticalModes.cs:50"
   ],
   "{0} — Retake": [
@@ -12247,8 +12292,8 @@
     "src/UI/GunPicker.cs:505"
   ],
   "{0}/{1}  ·  {2:0} ms": [
-    "src/Modes/ClutchMode.cs:511",
-    "src/Modes/ClutchMode.cs:513"
+    "src/Modes/ClutchMode.cs:568",
+    "src/Modes/ClutchMode.cs:570"
   ],
   "{0}/{1}  ·  {2} head + tap": [
     "src/Modes/SheriffMode.cs:340"
@@ -12257,8 +12302,8 @@
     "src/Modes/SensFinderMode.cs:770"
   ],
   "{0}/{1} hit": [
-    "src/Modes/ClutchMode.cs:511",
-    "src/Modes/ClutchMode.cs:513"
+    "src/Modes/ClutchMode.cs:568",
+    "src/Modes/ClutchMode.cs:570"
   ],
   "{0}/{1} on target": [
     "src/Modes/RecoilModes.cs:245"

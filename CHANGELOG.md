@@ -13,8 +13,12 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 - A Clean room theme (suggested on Discord), free from the start: flat walls, floor and sky with no lines, logos or scenery, so only the targets stand out. Settings → Graphics → Room theme.
 - Longer drills (suggested on Discord): the drill length in the pause menu now also goes to 1.5×, 2× and 3×. Long runs are practice, so they are not saved to your bests.
 - More mouse DPI values in Settings (suggested on Discord): the arrows now go up to 8000, and you can type any value you use.
+- Type your own mouse polling rate, in the pause menu and in Settings: click the value, type the Hz (for example 500 or 8k) and press Enter. The arrows still step through the common rates.
+- 1v3 Clutch on a map: choose the training room, any of the 11 maps or a random one in the drill's preview (Where, or P). On a map you hold a post-plant next to the spike, and many enemies step out from a corner, a box or a doorway. Same three parts, same difficulty levels.
+- Change the room theme from a drill's preview (T): the live preview shows it right away.
 
 ### Changed
+- Drill previews open at once: what the first one needs is loaded during the loading screen now, so starting the app takes a little longer (most of all the first start after an update) and the first preview shows about four times sooner.
 - Reloading is safe now (suggested on Discord): in Strafe Bots, Peek Practice, Operator, Long-Range Taps, Sheriff One-Taps and Counter-Strafe, the next enemy waits until you have finished your reload.
 - The "How did your first match after Lock-In go?" card also appears on the Lock-In end screen when you come back from your match, and it stays until you answer or skip it.
 - Long tips during a drill now fit on the screen: the headline on top, what to do under it, and more time to read them.

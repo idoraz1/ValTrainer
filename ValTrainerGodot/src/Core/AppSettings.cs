@@ -68,6 +68,9 @@ public sealed class AppSettings
     /// <summary>Drills (mode keys) where the player turned the minimap off in the drill preview (M). Only drills that offer
     /// one (<see cref="Modes.TrainingMode.Minimap"/>, on by default there). Null = on everywhere it is offered.</summary>
     public HashSet<string>? MinimapOffDrills;
+    /// <summary>Where drills that can be played in the training room or on a map take place, per drill (its preview, P):
+    /// "random" or a map key. No entry = the training room (<see cref="Modes.DrillPlaces"/>).</summary>
+    public Dictionary<string, string>? DrillPlaces;
     /// <summary>Minimap orientation (Settings → Gameplay): false = rotating with your view (VALORANT's default), true = fixed, north up.</summary>
     public bool MinimapFixed;
     /// <summary>Drill length (pause menu; Discord suggestion "time controls for every event"): the share of a timed drill's

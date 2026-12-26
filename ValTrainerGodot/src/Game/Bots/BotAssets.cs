@@ -28,15 +28,20 @@ internal static class BotAssets
     static ShaderMaterial? flashMat;
     static QuadMesh? flashMesh;
 
-    public static PackedScene Scene(int v) => scenes[v] ??= GD.Load<PackedScene>($"res://assets/characters/{Variants[v]}.gltf");
-    public static AnimationLibrary Library => lib ??= GD.Load<AnimationLibrary>("res://assets/characters/animations/UAL1_Standard.glb");
-    public static PackedScene Rifle => rifle ??= GD.Load<PackedScene>("res://assets/weapons/AssaultRifle_AK.tscn");
+    const string LibraryPath = "res://assets/characters/animations/UAL1_Standard.glb", AkPath = "res://assets/weapons/AssaultRifle_AK.tscn",
+        M4Path = "res://assets/weapons/AssaultRifle_M4.tscn";
+    static string ScenePath(int v) => $"res://assets/characters/{Variants[v]}.gltf";
+    /// <summary>Every file an enemy is made of (read ahead at startup: <see cref="UI.Warm3D"/>).</summary>
+    public static IEnumerable<string> Files => Enumerable.Range(0, Variants.Length).Select(ScenePath).Concat(new[] { LibraryPath, AkPath, M4Path });
+    public static PackedScene Scene(int v) => scenes[v] ??= GD.Load<PackedScene>(ScenePath(v));
+    public static AnimationLibrary Library => lib ??= GD.Load<AnimationLibrary>(LibraryPath);
+    public static PackedScene Rifle => rifle ??= GD.Load<PackedScene>(AkPath);
     static PackedScene? rifleM4;
     /// <summary>The rifle a bot carries for <paramref name="kind"/>: the M4 wrapper for a Phantom (Deathmatch bots roll
     /// Vandal or Phantom), the AK for everything else. Both wrappers have their root at the grip, so
     /// <see cref="RifleInHand"/> fits either.</summary>
     public static PackedScene RifleFor(WeaponKind kind) => kind == WeaponKind.Phantom
-        ? rifleM4 ??= GD.Load<PackedScene>("res://assets/weapons/AssaultRifle_M4.tscn")
+        ? rifleM4 ??= GD.Load<PackedScene>(M4Path)
         : Rifle;
 
     // ---------------------------------------------------------------- skeleton bone indices (same rig for all agents)

@@ -181,6 +181,20 @@ $fail = @($r.Text -split "`r?`n" | Where-Object { $_ -match '\[dm-spawncheck\] F
 $why = if ($r.Code -ne 0) { "exit code $($r.Code) ($res) " + ($fail -join "; ") } elseif ($res -notmatch 'RESULT: PASS') { "no PASS result" } else { "" }
 Report "deathmatch spawn check" ($why -eq "") $why $r
 
+# ---- 3c0. 1v3 Clutch on a map: on every map, whole rounds work from each position it may pick (the strafer in front, the next
+#           man 60-120 degrees to the side, the last one behind, all in sight); then its preview plays on a map ----
+$r = Invoke-Godot "clutch-sites" (@("--headless", "--path", $Project, "--") + $sandbox + @("--clutch-sites"))
+$res = ($r.Text -split "`r?`n" | Where-Object { $_ -match '\[clutch-sites\] RESULT:' } | Select-Object -Last 1)
+$fail = @($r.Text -split "`r?`n" | Where-Object { $_ -match '\[clutch-sites\] FAIL ' })
+$why = if ($r.Code -ne 0) { "exit code $($r.Code) ($res) " + ($fail -join "; ") } elseif ($res -notmatch 'RESULT: PASS') { "no PASS result" } else { "" }
+Report "1v3 Clutch positions on every map" ($why -eq "") $why $r
+$r = Invoke-Godot "preview-check-map" (@("--headless", "--fixed-fps", "60", "--path", $Project, "--") + $sandbox + @("--preview-check", "--preview-check-secs", "8", "--preview-check-only", "clutch1v3", "--map", "random"))
+$res = ($r.Text -split "`r?`n" | Where-Object { $_ -match '\[preview-check\] RESULT:' } | Select-Object -Last 1)
+$ex = Get-Exceptions $r.Text
+$why = if ($r.Code -ne 0) { "exit code $($r.Code) ($res)" } elseif ($ex.Count -gt 0) { "exception: $($ex[0].Trim())" } elseif ($res -notmatch 'RESULT: PASS') { "no PASS result" } `
+       elseif ($r.Text -notmatch '\[preview-check\] ok\s+clutch1v3.* kills, on \w+') { "the demo wasn't on a map" } else { "" }
+Report "1v3 Clutch preview on a map" ($why -eq "") $why $r
+
 # ---- 3c1. Bot reactions: per tier, swings against a real BotBrain in a test world; the time from the bot first on your screen
 #           to its first shot. No shot before the bot is visible; Pro median of first sightings >= 170 ms and never under
 #           140 ms; Rookie's time-to-kill well over twice Pro's. ----
@@ -336,6 +350,19 @@ if (-not $SkipSmoke) {
   $why = if ($r.Code -ne 0) { "exit code $($r.Code)" } elseif ($ex.Count -gt 0) { "exception: $($ex[0].Trim())" } `
          elseif ($rl.Count -ne $files) { "checked $($rl.Count) of $files runs" } elseif ($rf.Count -gt 0) { "$($rf.Count) run(s) failed: " + ($rf -join "; ").Trim() } else { "" }
   Report "3D Rewind sidecars of $files smoke runs ($vtr .vtr)" ($why -eq "") $why $r
+
+  # ---- 4a0. A drill the player moved to a map (1v3 Clutch, --map): finishes, and its run and 3D Rewind belong to that map ----
+  $telMap = Join-Path $work "telemetry-map"
+  New-Item -ItemType Directory -Force $telMap | Out-Null
+  $r = Invoke-Godot "smoke-map-clutch1v3" (@("--headless", "--fixed-fps", "120", "--quit-after", "3000", "--path", $Project, "--") + $sandbox +
+                                           @("--mode", "clutch1v3", "--map", "haven", "--simaim", "good", "--duration", "15", "--telemetry-out", $telMap))
+  $r2 = Invoke-Godot "replay-check-map" (@("--headless", "--path", $Project, "--") + $sandbox + @("--coach-analyze", $telMap, "--brief", "--replay-check", "--replay-dump"))
+  $ex = @(Get-Exceptions $r.Text) + @(Get-Exceptions $r2.Text)
+  $kills = @($r.Text -split "`r?`n" | Where-Object { $_ -match '\[clutch1v3\] .* hit:' }).Count
+  $why = if ($r.TimedOut) { "timed out after $TimeoutSec s" } elseif ($r.Code -ne 0) { "exit code $($r.Code)" } elseif ($ex.Count -gt 0) { "exception: $($ex[0].Trim())" } `
+         elseif ($r.Text -notmatch '\[clutch1v3\] haven: standing at') { "it wasn't on Haven" } elseif ($kills -lt 3) { "only $kills flicks hit in 15 s" } `
+         elseif ($r2.Text -notmatch 'header: map=haven ') { "the run isn't saved with its map" } elseif ($r2.Text -notmatch 'replay-check: PASS') { "3D Rewind check didn't pass" } else { "" }
+  Report "smoke: clutch1v3 on Haven ($kills flicks hit)" ($why -eq "") $why $r
 
   # ---- 4a. Picked guns: the same smoke run with --gun; the session must equip it, and the telemetry / Rewind header must
   #          name it (their own folder, so a plain run of the same drill can't stand in for it) ----

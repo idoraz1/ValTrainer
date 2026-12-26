@@ -2,6 +2,7 @@ using Godot;
 using ValTrainer.Core;
 using ValTrainer.Game;
 using ValTrainer.Game.Bots;
+using ValTrainer.Maps;
 using ValTrainer.UI;
 
 namespace ValTrainer.Modes;
@@ -9,8 +10,9 @@ namespace ValTrainer.Modes;
 /// <summary>
 /// 1v3 Clutch (Discord #suggestions "1v3", 2026-12: "track a dummy going left to right, then … another dummy appears so
 /// you can tap it, then another dummy opposite of the first for a flick … helps people know the difference between
-/// tracking and a slow flick (I glide my flicks instead of actually flicking)"). Each round, in a walled site room built
-/// from the range's own boxes (no map copy):
+/// tracking and a slow flick (I glide my flicks instead of actually flicking)"). Played in a walled site room built from the
+/// range's own boxes, or as a post-plant on a map ("like a post plant 1v3 clutch in Haven"): the preview's place choice
+/// (<see cref="DrillPlaces"/>, <see cref="ClutchSite"/>), same three parts, angles and tiers. Each round:
 /// <list type="number">
 /// <item>Track: an enemy strafes A-D in front of you for up to <see cref="TrackWindow"/> s. Hold Mouse 1 on him (head or
 /// body, like Strafe Tracking but on an agent): <see cref="TrackHp"/> s on target takes him down.</item>
@@ -28,12 +30,41 @@ public sealed class ClutchMode : BotMode
 {
     public override string Key => "clutch1v3";
     public override string Name => L.N("1v3 Clutch");
-    public override string Description => L.N("Track a strafing enemy with Mouse 1 held, then flick to one that pops up wide and a last one behind you. Learn a real snap from a slow glide.");
+    public override string Description => L.N("Track a strafing enemy with Mouse 1 held, then flick to one that pops up wide and a last one behind you. Learn a real snap from a slow glide, in a room or on a map.");
     public override string Category => L.N("Aim");
     public override WeaponKind Weapon => WeaponKind.None;
     public override bool InfiniteAmmo => true;
     public override string SimKind => "mix";
     public override float Duration => 75f;
+
+    // =====================================================================================================
+    // the place: the room below, or a post-plant position on a map
+    // =====================================================================================================
+
+    readonly MapSpot? map = DrillPlaces.MapFor("clutch1v3");
+    ClutchSite.Stand? stand;
+    /// <summary>Your position on the map (null in the room): one of the map's best, picked once per run.</summary>
+    ClutchSite.Stand? Stand => map == null ? null : stand ??= ClutchSite.For(map).Pick(Random.Shared);
+    public override MapSpot? Map => map;
+    public override bool CanChoosePlace => true;
+    public override Action? Prepare => map == null ? null : () => ClutchSite.For(map);
+    public override bool HasPreview => true;
+    public override bool PreviewDemo => true; // on a map too: the preview shows the place you picked
+    public override Vector3 StartFeet => Stand?.Feet ?? Vector3.Zero;
+    public override float StartYaw => Stand?.Yaw ?? 0f;
+    public override string? Subtitle => map == null ? null : L.F($"{map.Map} — Post-Plant");
+    /// <summary>On a map enemies may stand this much farther away than the tier's room distance (sites are bigger).</summary>
+    const float MapFar = 3.5f;
+
+    protected override void Setup()
+    {
+        if (Stand is not { } st) return;
+        DrillPlaces.Played(Key, m => ClutchSite.For(m));
+        var spike = Game.Fx.SpikeFx.Create();
+        G.World.AddChild(spike);
+        spike.GlobalPosition = st.Spike;
+        if (DevLog) GD.Print(FormattableString.Invariant($"[clutch1v3] {map!.Key}: standing at ({st.Feet.X:0.0},{st.Feet.Y:0.0},{st.Feet.Z:0.0}), {st.Lanes.Length} lanes, {st.Spots.Length} spots, site built in {ClutchSite.For(map).BuildMs:0} ms"));
+    }
 
     // =====================================================================================================
     // the site room: walls in ~4 m panels, a few site boxes, the planted spike at your feet
@@ -83,7 +114,7 @@ public sealed class ClutchMode : BotMode
     /// <summary>Seconds on target that take the strafer down (a perfect track ends the part early).</summary>
     float TrackHp => Difficulty.T(Tier, 1.0f, 1.0f, 1.1f, 1.1f, 1.2f);
     float TrackDist => Difficulty.T(Tier, 7.5f, 8f, 8.5f, 9f, 9f);
-    const float TrackHalf = 3.2f;   // the strafer moves within ±3.2 m of his lane's centre
+    const float TrackHalf = 3.2f;   // the strafer moves within ±3.2 m of his lane's centre (less on a map's shorter lanes)
     /// <summary>How long a flick target waits for the tap (s); the 180 gets a little longer for the turn.</summary>
     float FlickLife(bool opp) => Difficulty.T(Tier, 3.0f, 2.4f, 2.0f, 1.6f, 1.3f) + (opp ? 0.3f : 0f);
     (float Min, float Max) FlickDist => Tier switch { 0 => (5.5f, 7.5f), 1 => (6f, 8.5f), 2 => (6.5f, 9f), 3 => (7f, 9.5f), _ => (7.5f, 10f) };
@@ -107,7 +138,10 @@ public sealed class ClutchMode : BotMode
 
     // the strafer's lane
     Vector3 laneC, laneU;
-    float laneS, vS, targetVs, turnIn, trackOn, tickAcc;
+    float laneHalf = TrackHalf, laneS, vS, targetVs, turnIn, trackOn, tickAcc;
+    /// <summary>On a map the strafer can start beside your view: seconds left to turn to him before the tracking clock runs.</summary>
+    float turnGrace;
+    Vector3 lastSpot = Vector3.Inf;
 
     /// <summary>Flick verdicts (telemetry "clutch_flick" B).</summary>
     public enum Verdict { Snap = 0, Glide = 1, Overflick = 2, Unreached = 3 }
@@ -164,7 +198,7 @@ public sealed class ClutchMode : BotMode
     float lastVerdictAt = -9f;
 
     static bool Alive(BotCharacter? b) => b != null && GodotObject.IsInstanceValid(b) && !b.Dead;
-    Vector3 PlayerFeet => new(G.View.Eye.X, 0, G.View.Eye.Z);
+    Vector3 PlayerFeet => new(G.View.Eye.X, Stand?.Feet.Y ?? 0, G.View.Eye.Z);
     static Vector3 HeadOf(Vector3 feet) => feet + new Vector3(0, PlayerView.EyeHeight, 0);
     static Vector3 Flat(float yaw) { var d = PlayerView.Dir(yaw, 0); return new Vector3(d.X, 0, d.Z).Normalized(); }
     float FaceMe(Vector3 feet) { var d = PlayerFeet - feet; return Mathf.RadToDeg(Mathf.Atan2(d.X, -d.Z)); } // as AimPlusMath.FaceOrigin
@@ -191,6 +225,11 @@ public sealed class ClutchMode : BotMode
             case Ph.Track:
                 StepTracker(dt);
                 if (ph != Ph.Track) break; // he was gone already
+                if (turnGrace > 0)
+                {
+                    turnGrace = trackOn > 0 || G.View.AngleTo(tracker!.Head) < 11f ? 0 : turnGrace - dt;
+                    phT = 0;
+                }
                 if (trackOn >= TrackHp) EndTrack(killed: true);
                 else if (phT >= TrackWindow) EndTrack(killed: false);
                 break;
@@ -213,6 +252,11 @@ public sealed class ClutchMode : BotMode
     {
         var feet = PlayerFeet;
         float yaw0 = G.View.ViewYaw;
+        if (Stand is { } st && ClutchSite.PickLane(st, yaw0, TrackDist, Rng) is { } lane)
+        {
+            StartLane(lane.C, lane.U, lane.Half);
+            return;
+        }
         // in front of you, across your view; closer or a little to the side when the room is in the way
         Vector3 c = default, u = default;
         bool found = false;
@@ -228,8 +272,13 @@ public sealed class ClutchMode : BotMode
             if (found) break;
         }
         if (!found) { c = feet + Flat(yaw0) * 4f; u = Flat(yaw0 + 90f); }
-        laneC = c; laneU = u;
-        laneS = R(-TrackHalf * 0.5f, TrackHalf * 0.5f);
+        StartLane(c, u, TrackHalf);
+    }
+
+    void StartLane(Vector3 c, Vector3 u, float half)
+    {
+        laneC = c; laneU = u; laneHalf = half;
+        laneS = R(-half * 0.5f, half * 0.5f);
         float speed = Difficulty.StrafeBotSpeed(Tier);
         targetVs = (Rng.Next(2) == 0 ? -1 : 1) * speed;
         vS = targetVs; // he arrives already strafing (no standing pop-in)
@@ -239,6 +288,7 @@ public sealed class ClutchMode : BotMode
         tracker.FacingYaw = FaceMe(tracker.Feet);
         curId = ++nextId;
         trackOn = 0; tickAcc = 0;
+        turnGrace = Stand != null && G.View.AngleTo(tracker.Head) > 14f ? 1.2f : 0f; // in the room he always starts nearer than that
         pips = new[] { 1, 0, 0 };
         Go(Ph.Track);
     }
@@ -257,7 +307,7 @@ public sealed class ClutchMode : BotMode
         }
         vS = Mathf.MoveToward(vS, targetVs, Difficulty.StrafeDecel * dt);
         laneS += vS * dt;
-        if (Mathf.Abs(laneS) > TrackHalf) { laneS = Mathf.Sign(laneS) * TrackHalf; vS = 0; targetVs = -targetVs; }
+        if (Mathf.Abs(laneS) > laneHalf) { laneS = Mathf.Sign(laneS) * laneHalf; vS = 0; targetVs = -targetVs; }
         t.Velocity = laneU * vS;
         t.Feet = laneC + laneU * laneS;
         t.FacingYaw = FaceMe(t.Feet);
@@ -320,6 +370,11 @@ public sealed class ClutchMode : BotMode
         var (dMin, dMax) = FlickDist;
         Vector3 spot = default;
         bool found = false;
+        if (Stand is { } st && ClutchSite.PickSpot(st, baseYaw, lo, hi, dMin, dMax + MapFar, lastSpot, Rng) is { } sp)
+        {
+            spot = sp.Feet;
+            found = true;
+        }
         for (int i = 0; i < 48 && !found; i++)
         {
             int s = i < 24 ? side : -side;
@@ -331,6 +386,7 @@ public sealed class ClutchMode : BotMode
             }
         }
         if (!found) spot = feet + Flat(baseYaw + side * (lo + hi) / 2) * 4f; // the room always has 4 m of floor around you
+        lastSpot = spot;
         foe = G.SpawnBot(spot);
         foe.FacingYaw = FaceMe(spot);
         curId = ++nextId;
@@ -479,11 +535,12 @@ public sealed class ClutchMode : BotMode
             c.DrawRect(new Rect2(x0, by, w * Mathf.Clamp(1 - trackOn / TrackHp, 0, 1), 5 * k), G.Enemy);
             c.DrawRect(new Rect2(x0, by + 7 * k, w * Mathf.Clamp(1 - phT / TrackWindow, 0, 1), 2 * k), new Color(UiTheme.Text, 0.4f));
         }
-        // a flick target off screen: a chevron on his side
-        if (ph is Ph.Wide or Ph.Opp && Alive(foe) && fr != null)
+        // a flick target (or, on a map, the strafer) off screen: a chevron on his side
+        Vector3? off = ph is Ph.Wide or Ph.Opp && Alive(foe) && fr != null ? fr.Head : ph == Ph.Track && Alive(tracker) ? tracker!.Head : null;
+        if (off is { } offHead)
         {
-            var e = AimPlusMath.CrossMinus(G.View, fr.Head);
-            if (e.Length() > 28f)
+            var e = AimPlusMath.CrossMinus(G.View, offHead);
+            if (e.Length() > (ph == Ph.Track ? 46f : 28f)) // the strafer only while he is out of view
             {
                 float s = e.X < 0 ? 1f : -1f, ax = cx + s * 260 * k, h = 18 * k;
                 Span<Vector2> t = stackalloc Vector2[3];

@@ -60,6 +60,12 @@ public static class SurfaceLib
         return t;
     }
 
+    /// <summary>The texture files a theme's surfaces use at this quality (read ahead at startup: <see cref="UI.Warm3D"/>).</summary>
+    public static IEnumerable<string> Files(Theme th, int quality) =>
+        new[] { th.Floor, th.Wall, th.Trim, th.Cover, th.CoverFrame, th.Elevated, th.Base, th.Cap, th.GroundSurf, th.Backdrop, th.Roof }
+            .Select(s => s.Tex).Where(t => t != "").Distinct()
+            .SelectMany(t => (quality == 0 ? new[] { "diff_2k" } : new[] { "diff_2k", "nor_gl_2k", "arm_2k" }).Select(f => $"res://assets/textures/{t}/{t}_{f}.jpg"));
+
     /// <summary>Fallback for the macro-variation texture if it has not been imported yet (no variation).</summary>
     static Texture2D NeutralGrey() => ImageTexture.CreateFromImage(Image.CreateEmpty(4, 4, false, Image.Format.Rgb8).Also(i => i.Fill(new Color(0.5f, 0.5f, 0.5f))));
 

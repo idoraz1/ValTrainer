@@ -1135,11 +1135,15 @@ public partial class MapPickerOverlay : Control
     readonly string current;
     readonly Action<string> pick;
     readonly Action close;
+    readonly bool rooms;
     Rect2 panel;
     float headH;
 
-    public MapPickerOverlay(float k, Rect2 anchor, string current, Action<string> pick, Action close)
+    /// <param name="rooms">The place picker of a drill that is played in the training room or on a map (its preview, P): the
+    /// room comes first and the texts are about this drill, not about the map drills.</param>
+    public MapPickerOverlay(float k, Rect2 anchor, string current, Action<string> pick, Action close, bool rooms = false)
     {
+        this.rooms = rooms;
         this.k = k;
         this.anchor = anchor;
         this.current = current;
@@ -1152,6 +1156,7 @@ public partial class MapPickerOverlay : Control
     {
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         var opts = MapSelector.Options();
+        if (rooms) opts.Insert(0, (Modes.DrillPlaces.Room, L.N("ROOM")));
         var vp = GetViewportRect().Size;
         float tw = 150 * k, th = 82 * k, gap = 8 * k, pad = 18 * k;
         headH = 50 * k;
@@ -1173,6 +1178,10 @@ public partial class MapPickerOverlay : Control
                 Position = new Vector2(x + pad + (i % cols) * (tw + gap), y + pad + headH + (i / cols) * (th + gap)),
                 Size = new Vector2(tw, th),
             };
+            string map = name[..1] + name[1..].ToLowerInvariant();
+            if (rooms)
+                t.TooltipText = key == Modes.DrillPlaces.Room ? L.T("Play this drill in the training room") : key == Modes.DrillPlaces.Random
+                    ? L.T("Play this drill on a random map each run") : L.F($"Play this drill on {map}");
             string kk = key;
             t.Pressed += () => pick(kk);
             AddChild(t);
@@ -1196,13 +1205,15 @@ public partial class MapPickerOverlay : Control
         float pad = 18 * k, cy = panel.Position.Y + pad + 14 * k;
         int fs = UiTheme.Fs(19, k), ns = UiTheme.Fs(13, k);
         DrawRect(new Rect2(panel.Position.X + pad, cy - 3 * k, 6 * k, 6 * k), UiTheme.Accent);
-        Gfx.Text(this, UiTheme.DisplayWide, "MAP", panel.Position.X + pad + 16 * k, Gfx.Mid(cy, fs), fs, UiTheme.Text);
+        string title = rooms ? L.N("WHERE") : L.N("MAP");
+        string note = rooms ? L.N("for this drill · RANDOM picks a new map every run") : L.N("map, utility and agent drills · RANDOM picks a new one every run");
+        Gfx.Text(this, UiTheme.DisplayWide, title, panel.Position.X + pad + 16 * k, Gfx.Mid(cy, fs), fs, UiTheme.Text);
         // translations run longer: the right-aligned note is kept clear of the title (English draws as designed)
-        float noteX = panel.Position.X + pad + 16 * k + Gfx.TextW(UiTheme.DisplayWide, "MAP", fs) + 20 * k;
+        float noteX = panel.Position.X + pad + 16 * k + Gfx.TextW(UiTheme.DisplayWide, title, fs) + 20 * k;
         if (L.IsEnglish)
-            Gfx.TextR(this, UiTheme.Body, "map, utility and agent drills · RANDOM picks a new one every run", panel.End.X - pad, Gfx.Mid(cy, ns), ns, UiTheme.Dim);
+            Gfx.TextR(this, UiTheme.Body, note, panel.End.X - pad, Gfx.Mid(cy, ns), ns, UiTheme.Dim);
         else
-            Gfx.TextFit(this, UiTheme.Body, "map, utility and agent drills · RANDOM picks a new one every run", noteX, Gfx.Mid(cy, ns), ns, UiTheme.Dim,
+            Gfx.TextFit(this, UiTheme.Body, note, noteX, Gfx.Mid(cy, ns), ns, UiTheme.Dim,
                 panel.End.X - pad - noteX, HorizontalAlignment.Right);
         DrawRect(new Rect2(panel.Position.X + pad, panel.Position.Y + pad + headH - 14 * k, panel.Size.X - pad * 2, 1), new Color(UiTheme.Text, 0.09f));
     }
@@ -1268,6 +1279,7 @@ public static class MapSwatch
 
     public static void Draw(CanvasItem ci, Rect2 r, string key, float k)
     {
+        if (key == Modes.DrillPlaces.Room) { ThemeCard.DrawPreview(ci, r, World.RoomThemes.Current.Look, Main.I?.EnemyColor ?? new Color(1f, 0.2f, 0.2f)); return; }
         if (key == "random")
         {
             var maps = MapSpots.All;

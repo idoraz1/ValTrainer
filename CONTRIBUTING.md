@@ -93,7 +93,7 @@ players can never trigger them by accident.
 | `--dev` | Windowed 1600×900, no mouse capture, doesn't pause when the window loses focus, uncapped FPS with an FPS log. **Never writes settings, stats or telemetry.** |
 | `--mode <key>` | Starts a drill directly. Keys: `gridshot`, `flick`, `spider`, `tracking`, `strafebots`, `peek`, `operator`, `spray_vandal`, `spray_phantom`, `spray_transfer`, `counterstrafe`, `peekduel`, `siteclear`, `flashmap`, `reaction`, `sensfinder` (see `src/Modes/ModeRegistry.cs`). |
 | `--tier 0-4` | Difficulty tier (Rookie … Pro), not saved. |
-| `--map ascent\|bind\|haven\|split` | Map for the map and utility drills, not saved. |
+| `--map random\|<map key>` | Map for the map and utility drills, and the place of drills that can be played in the room or on a map (1v3 Clutch), not saved. |
 | `--quality 0-3` | Graphics preset (Low … Ultra) for this run. |
 | `--window WxH` | Dev window size, e.g. `1280x720` or `1720x720`, for layout tests. |
 | `--screen settings\|stats\|profile` | Opens that screen at start (`profile` is the coach). |
@@ -102,7 +102,7 @@ players can never trigger them by accident.
 | `--duration N` | Shortens timed drills to N seconds. |
 | `--autofire` | Holds the trigger 2.6 s, releases 1.2 s, repeats (spray tests). |
 | `--pause-at N` | Opens the pause menu N seconds into the run. |
-| `--pause-type <sens>`, `--pause-type-dpi <dpi>` | With `--pause-at`: clicks the pause menu's sensitivity (1 s) / DPI (2.2 s) box, types the value and presses Enter through real input events, then logs the resulting sens, DPI and polling rate. |
+| `--pause-type <sens>`, `--pause-type-dpi <dpi>`, `--pause-type-polling <hz>` | With `--pause-at`: clicks the pause menu's sensitivity (1 s) / DPI (2.2 s) / polling rate (3.4 s) box, types the value and presses Enter through real input events, then logs the resulting sens, DPI and polling rate. |
 | `--telemetry-out <dir>` | Saves the run's telemetry (`.vtt`) to that folder. |
 | `--data-dir <dir>` | Uses this folder instead of `%APPDATA%\ValTrainer`. Add `--write-data` to let the dev run save there. |
 | `--valorant-dir <dir>` | Reads VALORANT's settings from this `Saved\Config` folder instead of the real one. |
@@ -132,6 +132,9 @@ players can never trigger them by accident.
 | `--autothrow`, `--autosmoke`, `--autoability`, `--autosetup`, `--autotac`, `--tacghost` | Auto-play the agent and tactical drills so they can run unattended with `--simaim` (initiator throws, controller smokes, duelist abilities, sentinel setups, post-plant/retake). `--tacghost`: bots can't see you. |
 | `--movescript "<keys>"` / `--movescript auto`, `--movelog`, `--movecheck`, `--jumpaudit all\|<map>\|<mode>` | Movement testing: scripted key presses (letters, Godot key names, or the player's binds by action: `forward back left right walk crouch jump spike use ability_c ability_q ability_e ability_x`, whatever they're bound to), landing log, 27 physics checks, and an audit of spots a jump can reach that it shouldn't. |
 | `--screen agents`, `--agent <key>`, `--agent-search <text>`, `--agent-role <role>`, `--agent-go routine\|<drill>`, `--map-picker` | Agents screen and map picker. |
+| `--preview <drill>`, `--preview-answer start\|free\|back\|themes\|places\|theme:<id>\|place:room\|random\|<map>` | Opens a drill's preview over the menu and presses that button (or opens / answers that picker) after 3 s. |
+| `--preview-time all\|<drill,…>`, `--warm3d` | Opens each preview twice and prints how long it took until the live demo was on screen (needs a window). Dev runs skip the 3D warm-up of the loading screen; `--warm3d` does it. |
+| `--clutch-sites` | Works with `--headless`: 1v3 Clutch's positions on every map, and whether whole rounds can be played from them. |
 | `--throw-test` | Throws test exceptions to check that they reach the log. |
 | `--vmtest …` | Viewmodel and effects test harness, see `src/Game/Weapon/VmTest.cs`. |
 | `--envperf`, `--envcam`, `--envscale`, `--envtweak`, `--skyyaw` | Environment and performance tuning, see `src/World/EnvDev.cs`. |

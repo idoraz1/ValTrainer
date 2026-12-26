@@ -18,9 +18,13 @@ namespace ValTrainer.UI;
 /// <para>Drills that offer a gun choice (<see cref="TrainingMode.WeaponChoice"/>) have an interactive WEAPON row: clicking it or
 /// B opens the <see cref="GunPicker"/>; a pick restarts the demo with that gun, is remembered for the drill and is what START /
 /// FREE PLAY play. K opens the <see cref="SkinPicker"/> on the shown gun; the demo re-skins live.</para>
+/// <para>Drills in the training room have a ROOM THEME row (T, the <see cref="ThemePicker"/> from Settings), and drills that can
+/// be played in the room or on a map (<see cref="TrainingMode.CanChoosePlace"/>) an interactive WHERE row (P); the demo
+/// restarts in the new place.</para>
 /// <para>Dev: <c>--preview &lt;drill key&gt;</c> opens it over the menu (screenshots; <c>--preview-answer start|free|back</c> presses
 /// that button after 3 s; <c>--preview-answer gun:Phantom</c> opens the gun picker after 3 s and picks that gun 2.5 s later;
-/// <c>--preview-answer skins</c> opens the skin picker on the shown gun, as K does);
+/// <c>--preview-answer skins</c> opens the skin picker on the shown gun, as K does; <c>themes</c> / <c>places</c> the theme
+/// and place pickers, <c>theme:clean</c> / <c>place:haven</c> pick one);
 /// <c>--preview-check</c> runs every drill's demo headless for a few seconds and checks the simulated player plays it and
 /// nothing is saved (<c>--preview-gun Phantom</c>: with that gun wherever the drill offers it; <c>all</c>: each drill once per
 /// gun class it offers).</para>
@@ -32,7 +36,7 @@ public partial class DrillPreview : Control
 
     readonly float k;
     readonly Func<TrainingMode> make;
-    readonly TrainingMode info;
+    TrainingMode info; // made again when the place changes
     readonly string? title, sub;
     readonly Action<WeaponKind?> onStart;
     readonly Action onClose;
@@ -42,7 +46,11 @@ public partial class DrillPreview : Control
     GameSession? demo;
     Control? demoBox;
     DrawBox record = null!, tierInfo = null!;
-    InfoRow? whereRow;
+    Control? whereRow;
+    PickRow? themeRow;
+    Action? refreshHint;
+    ThemePicker? themePicker;
+    MapPickerOverlay? placePicker;
     GunRow? gunRow;
     GunPicker? picker;
     DrawBox? noDemoBox;
@@ -196,14 +204,38 @@ public partial class DrillPreview : Control
             right.AddChild(mm);
         }
         // the map the demo is playing (a random map pick changes per run); RANDOM tag when the map picker is on random
-        whereRow = new InfoRow
+        // map and spot names are VALORANT's (never translated)
+        string Where() => (demo?.Mode?.Map ?? info.Map) is { } m ? L.Raw(info.CanChoosePlace ? Cap(m.Map) : $"{Cap(m.Map)} · {m.Name}")
+            : info.Is2D ? L.N("On screen") : L.N("Training room");
+        if (info.CanChoosePlace)
         {
-            K = k, H = 32, Label = "Where", Stripe = stripe++ % 2 == 0,
-            // map and spot names are VALORANT's (never translated)
-            Value = () => (demo?.Mode?.Map ?? info.Map) is { } m ? L.Raw($"{Cap(m.Map)} · {m.Name}") : info.Is2D ? L.N("On screen") : L.N("Shooting range"),
-            Tag = () => info.Map != null && Main.I.MapKey == "random" ? L.N("RANDOM") : null,
-        };
-        right.AddChild(whereRow);
+            var place = new PickRow
+            {
+                K = k, Label = "Where", Value = Where, Chip = L.N("CHANGE · P"), Stripe = stripe++ % 2 == 0, TooltipText = L.T("Play this drill in the training room or on a map (P)"),
+                Tag = () => DrillPlaces.Of(info.Key) == DrillPlaces.Random ? L.N("RANDOM") : null,
+                Icon = (d, r) => MapSwatch.Draw(d, r, info.Map == null ? DrillPlaces.Room : (demo?.Mode?.Map ?? info.Map).Key, k),
+            };
+            place.Pressed += OpenPlaces;
+            whereRow = place;
+        }
+        else if (!HasRoom) // in the room, the room theme row says it
+            whereRow = new InfoRow
+            {
+                K = k, H = 32, Label = "Where", Stripe = stripe++ % 2 == 0, Value = Where,
+                Tag = () => info.Map != null && Main.I.MapKey == "random" ? L.N("RANDOM") : null,
+            };
+        if (whereRow != null) right.AddChild(whereRow);
+        if (HasRoom || info.CanChoosePlace)
+        {
+            themeRow = new PickRow
+            {
+                K = k, Label = "Room theme", Value = () => World.RoomThemes.Current.Name, Chip = L.N("CHANGE · T"), Stripe = stripe++ % 2 == 0, Visible = HasRoom,
+                TooltipText = L.T("The look of the training room (T): the same setting as Settings → Graphics → Room theme"),
+                Icon = (d, r) => ThemeCard.DrawPreview(d, r, World.RoomThemes.Current.Look, Main.I.EnemyColor),
+            };
+            themeRow.Pressed += OpenThemes;
+            right.AddChild(themeRow);
+        }
         Row("Trains", Trains(info));
 
         right.AddChild(new SectionLabel { Text = "YOUR RECORD", K = k, CustomMinimumSize = new Vector2(0, 34 * k) });
@@ -245,15 +277,22 @@ public partial class DrillPreview : Control
         // the in-drill buy menu (GameSession, BuySession.cs) changes the gun mid-run with VALORANT's buy-menu bind
         string buy = Main.I.Valorant.Binds.Short(Valorant.GameAction.BuyMenu);
         // key names (B, the buy-menu bind) stay as they are; the comparisons are on key names, never on translated text
-        var keyParts = new List<string> { L.T("Space / Enter starts") };
-        if (onFreePlay != null) keyParts.Add(L.T("F free play"));
-        if (CanPick) keyParts.Add(buy == "B" ? L.T("B picks the gun, also mid-drill") : buy == "—" ? L.T("B picks the gun") : L.F($"B picks the gun ({buy} mid-drill)"));
-        if (CanSkin) keyParts.Add(L.T("K skins"));
-        if (info.AllowUnlimitedAmmo) keyParts.Add(L.T("U unlimited ammo"));
-        if (info.Minimap) keyParts.Add(L.T("M minimap"));
-        keyParts.Add(L.T("Esc goes back"));
-        string keys = string.Join(", ", keyParts) + ".";
-        var hint = Text(CanDemo(info) ? L.F($"Preview: the built-in simulated player, muted. {keys}") : keys, 14, UiTheme.Faint);
+        string Hint()
+        {
+            var keyParts = new List<string> { L.T("Space / Enter starts") };
+            if (onFreePlay != null) keyParts.Add(L.T("F free play"));
+            if (CanPick) keyParts.Add(buy == "B" ? L.T("B picks the gun, also mid-drill") : buy == "—" ? L.T("B picks the gun") : L.F($"B picks the gun ({buy} mid-drill)"));
+            if (CanSkin) keyParts.Add(L.T("K skins"));
+            if (info.CanChoosePlace) keyParts.Add(L.T("P room or map"));
+            if (HasRoom) keyParts.Add(L.T("T room theme"));
+            if (info.AllowUnlimitedAmmo) keyParts.Add(L.T("U unlimited ammo"));
+            if (info.Minimap) keyParts.Add(L.T("M minimap"));
+            keyParts.Add(L.T("Esc goes back"));
+            string keys = string.Join(", ", keyParts) + ".";
+            return CanDemo(info) ? L.F($"Preview: the built-in simulated player, muted. {keys}") : keys;
+        }
+        var hint = Text(Hint(), 14, UiTheme.Faint);
+        refreshHint = () => hint.Text = Hint(); // the place decides whether T does something
         hint.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         foot.AddChild(hint);
         var back = new VButton { Label = "BACK", Kind = VButton.Look.Secondary, K = k, FontPx = 18, CustomMinimumSize = new Vector2(160 * k, 54 * k) };
@@ -279,6 +318,10 @@ public partial class DrillPreview : Control
                 Log.Info($"[preview] --preview-answer {ans}");
                 if (ans.StartsWith("gun:")) DevPickGun(ans[4..]);
                 else if (ans == "skins") OpenSkins();
+                else if (ans == "themes") OpenThemes();
+                else if (ans == "places") OpenPlaces();
+                else if (ans.StartsWith("place:")) SetPlace(ans[6..]);
+                else if (ans.StartsWith("theme:")) { Main.I.Settings.RoomTheme = ans[6..]; ThemeChanged(); }
                 else if (ans == "start") Start(); else if (ans == "free" && onFreePlay != null) Start(true); else Close();
             };
     }
@@ -337,6 +380,57 @@ public partial class DrillPreview : Control
         if (changed) StartDemo(); // the demo plays the new gun
     }
 
+    // ---------------- place and room theme ----------------
+
+    /// <summary>The drill as set up now plays in the training room (its look is the player's room theme).</summary>
+    bool HasRoom => !info.Is2D && info.Map == null;
+
+    /// <summary>T: the room theme picker from Settings; the demo is rebuilt with the new look when it closes or a theme is picked.</summary>
+    void OpenThemes()
+    {
+        if (!HasRoom || themeRow == null || done || (themePicker != null && IsInstanceValid(themePicker))) return;
+        themePicker = ThemePicker.Open(this, k, ThemeChanged);
+        shownTheme ??= World.RoomThemes.Current;
+    }
+    World.RoomTheme? shownTheme;
+
+    void ThemeChanged()
+    {
+        themeRow?.QueueRedraw();
+        whereRow?.QueueRedraw();
+        var now = World.RoomThemes.Current;
+        if (done || now == shownTheme) return; // picking and closing both report: rebuild once
+        shownTheme = now;
+        StartDemo();
+    }
+
+    /// <summary>P: the training room, a random map or one map for this drill.</summary>
+    void OpenPlaces()
+    {
+        if (!info.CanChoosePlace || done || PlacesOpen || whereRow == null) return;
+        placePicker = new MapPickerOverlay(k, whereRow.GetGlobalRect(), DrillPlaces.Of(info.Key), p => { ClosePlaces(); SetPlace(p); }, ClosePlaces, rooms: true) { ZIndex = 10 };
+        AddChild(placePicker);
+    }
+
+    bool PlacesOpen => placePicker != null && IsInstanceValid(placePicker) && placePicker.IsInsideTree();
+
+    void ClosePlaces()
+    {
+        if (placePicker != null && IsInstanceValid(placePicker)) placePicker.QueueFree();
+        placePicker = null;
+    }
+
+    void SetPlace(string place)
+    {
+        if (!info.CanChoosePlace || done || DrillPlaces.Of(info.Key) == place) return;
+        DrillPlaces.Set(info.Key, place);
+        info = make();
+        if (themeRow != null) themeRow.Visible = HasRoom;
+        refreshHint?.Invoke();
+        whereRow?.QueueRedraw();
+        StartDemo();
+    }
+
     string Caption()
     {
         string cat = L.Upper(info.DisplayCategory);
@@ -385,6 +479,8 @@ public partial class DrillPreview : Control
             RenderTargetUpdateMode = SubViewport.UpdateMode.Always, Size = new Vector2I((int)w, (int)h),
         };
         container.AddChild(vp);
+        loadingBox = new DrawBox { Size = new Vector2(w, h), OnDraw = DrawLoading };
+        box.AddChild(loadingBox);
         StartDemo();
         // label + frame over the demo
         box.AddChild(new DrawBox
@@ -405,10 +501,51 @@ public partial class DrillPreview : Control
         });
     }
 
+    DrawBox? loadingBox;
+    Task? preparing;
+    int demoIn = -1;
+
+    void DrawLoading(DrawBox d)
+    {
+        var r = new Rect2(Vector2.Zero, d.Size);
+        Gfx.VGradient(d, r, Color.Color8(22, 34, 46), Color.Color8(12, 20, 28));
+        int fs = UiTheme.Fs(20, k);
+        Gfx.TextFit(d, UiTheme.DisplayWide, L.N("LOADING PREVIEW"), 12 * k, Gfx.Mid(r.GetCenter().Y, fs), fs, UiTheme.Dim, r.Size.X - 24 * k, HorizontalAlignment.Center);
+    }
+
+    /// <summary>Shows "loading preview" and starts the demo once that is on screen (building the drill takes a moment) and
+    /// the drill's slow work is done on its worker thread (<see cref="TrainingMode.Prepare"/>).</summary>
     void StartDemo()
     {
         if (vp == null) return;
         StopDemo(false);
+        if (loadingBox != null) loadingBox.Visible = true;
+        preparing = info.Prepare is { } prepare ? Task.Run(prepare) : null;
+        demoIn = 2;
+    }
+
+    void StartDemoTick()
+    {
+        if (demoIn > 0) { demoIn--; return; }
+        if (demoIn < 0) // running: the note goes once the demo has drawn its first frame
+        {
+            if (loadingBox is { Visible: true } && demo != null && demoFrames++ >= 1) loadingBox.Visible = false;
+            return;
+        }
+        if (preparing is { IsCompleted: false } || done) return;
+        if (preparing?.Exception is { } failed) Log.Error($"[preview] preparing {info.Key} failed: {failed.InnerException?.Message}");
+        preparing = null;
+        demoIn = -1;
+        demoFrames = 0;
+        BuildDemoSession();
+    }
+    int demoFrames;
+    /// <summary>The live demo is on screen (dev timing and checks).</summary>
+    public bool DemoShown => loadingBox is { Visible: false };
+
+    void BuildDemoSession()
+    {
+        if (vp == null) return;
         try
         {
             demo = new GameSession(make) { Demo = true, DurationOverride = info.Timed ? Mathf.Min(info.Duration, DemoSeconds) : null, WeaponPick = PickArg };
@@ -572,7 +709,16 @@ public partial class DrillPreview : Control
         if (e is not InputEventKey { Pressed: true, Echo: false } key) return;
         if (picker != null && IsInstanceValid(picker)) return; // the gun picker has the keys
         if (skinPicker != null && IsInstanceValid(skinPicker)) return; // so has the skin picker
-        if (key.Keycode == Key.K && CanSkin) { GetViewport().SetInputAsHandled(); UiTheme.ClickSound(); OpenSkins(); }
+        if (themePicker != null && IsInstanceValid(themePicker) && !themePicker.IsQueuedForDeletion()) return;
+        if (PlacesOpen) // a click picks; Esc or P closes it, the drill's own keys wait
+        {
+            GetViewport().SetInputAsHandled();
+            if (key.Keycode is Key.Escape or Key.P) { UiTheme.ClickSound(); ClosePlaces(); }
+            return;
+        }
+        if (key.Keycode == Key.T && HasRoom && themeRow != null) { GetViewport().SetInputAsHandled(); UiTheme.ClickSound(); OpenThemes(); }
+        else if (key.Keycode == Key.P && info.CanChoosePlace) { GetViewport().SetInputAsHandled(); UiTheme.ClickSound(); OpenPlaces(); }
+        else if (key.Keycode == Key.K && CanSkin) { GetViewport().SetInputAsHandled(); UiTheme.ClickSound(); OpenSkins(); }
         else if (key.Keycode == Key.B && CanPick) { GetViewport().SetInputAsHandled(); UiTheme.ClickSound(); OpenPicker(); }
         else if (key.Keycode == Key.Escape) { GetViewport().SetInputAsHandled(); Close(); }
         else if (key.Keycode is Key.Space or Key.Enter or Key.KpEnter) { GetViewport().SetInputAsHandled(); UiTheme.ClickSound(); Start(); }
@@ -602,6 +748,7 @@ public partial class DrillPreview : Control
 
     public override void _Process(double delta)
     {
+        StartDemoTick();
         // a looping demo of a random-map drill moves to another map: keep "Where" in step
         var m = demo != null && IsInstanceValid(demo) ? demo.Mode?.Map : null;
         if (m != null && m != shownMap) { shownMap = m; whereRow?.QueueRedraw(); }
@@ -610,6 +757,133 @@ public partial class DrillPreview : Control
     int iconRev = -1;
 }
 
+
+/// <summary>A row of the drill preview that you click to change: "Where   ▣ Haven  [CHANGE · P]" (as <see cref="GunRow"/>).</summary>
+public partial class PickRow : BaseButton
+{
+    /// <summary>English keys: the row translates them when it draws.</summary>
+    public string Label = "", Chip = "";
+    public Func<string> Value = () => "";
+    public Func<string?>? Tag;
+    /// <summary>A small picture left of the value.</summary>
+    public Action<CanvasItem, Rect2>? Icon;
+    public float K = 1f, H = 40f;
+    public bool Stripe;
+    float hover;
+
+    public PickRow()
+    {
+        FocusMode = FocusModeEnum.None;
+        MouseDefaultCursorShape = CursorShape.PointingHand;
+    }
+
+    public override void _Ready()
+    {
+        CustomMinimumSize = new Vector2(0, H * K);
+        SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        MouseEntered += UiTheme.HoverSound;
+        Pressed += UiTheme.ClickSound;
+    }
+
+    public override void _Process(double delta)
+    {
+        float t = IsHovered() ? 1f : 0f;
+        if (hover != t) { hover = Mathf.MoveToward(hover, t, (float)delta * 8f); QueueRedraw(); }
+    }
+
+    public override void _Draw()
+    {
+        float k = K, cy = Size.Y / 2, pad = 10 * k;
+        DrawRect(new Rect2(Vector2.Zero, Size), new Color(1, 1, 1, (Stripe ? 0.025f : 0f) + 0.045f * hover));
+        DrawRect(new Rect2(0, 0, 2 * k, Size.Y), new Color(UiTheme.Accent, 0.35f + 0.65f * hover));
+        int ls = UiTheme.Fs(15, k), vs = UiTheme.Fs(17, k), cs = UiTheme.Fs(11.5f, k), ts = UiTheme.Fs(10.5f, k);
+        Gfx.Text(this, UiTheme.Body, Label, pad, Gfx.Mid(cy, ls), ls, UiTheme.Dim);
+        float left = pad + Gfx.TextW(UiTheme.Body, Label, ls) + 12 * k;
+        float cw = Gfx.TextW(UiTheme.HudWide, Chip, cs) + 18 * k;
+        var cr = new Rect2(Size.X - pad - cw, cy - 12 * k, cw, 24 * k);
+        DrawRect(cr, new Color(UiTheme.Accent, 0.12f + 0.5f * hover));
+        DrawRect(cr, new Color(UiTheme.Accent, 0.8f), false, 1f);
+        Gfx.Text(this, UiTheme.HudWide, Chip, cr.Position.X + 9 * k, Gfx.Mid(cy, cs), cs, UiTheme.Text);
+        string v = Value();
+        float maxW = Mathf.Max(20 * k, cr.Position.X - 12 * k - left), vw = Mathf.Min(Gfx.TextW(UiTheme.Body, v, vs), maxW);
+        float x = cr.Position.X - 12 * k - vw;
+        Gfx.TextFit(this, UiTheme.Body, v, x, Gfx.Mid(cy, vs), vs, UiTheme.Text, vw + 1);
+        float iw = 44 * k;
+        if (Icon != null && x - 10 * k - iw > left)
+        {
+            var ir = new Rect2(x - 10 * k - iw, cy - 12 * k, iw, 24 * k);
+            Icon(this, ir);
+            DrawRect(ir, new Color(UiTheme.Text, 0.25f), false, 1f);
+            x = ir.Position.X;
+        }
+        if (Tag?.Invoke() is { } tag)
+        {
+            float tw = Gfx.TextW(UiTheme.HudWide, tag, ts) + 12 * k;
+            var tr = new Rect2(x - 8 * k - tw, cy - 9 * k, tw, 18 * k);
+            if (tr.Position.X > left)
+            {
+                DrawRect(tr, new Color(UiTheme.Warn, 0.12f));
+                DrawRect(tr, new Color(UiTheme.Warn, 0.7f), false, 1f);
+                Gfx.Text(this, UiTheme.HudWide, tag, tr.Position.X + 6 * k, Gfx.Mid(cy, ts), ts, UiTheme.Warn);
+            }
+        }
+    }
+}
+
+/// <summary>
+/// Dev <c>--preview-time &lt;key,key…|all&gt;</c>: opens each drill's preview like a click on its card (twice each: the first
+/// time, then again) and prints how long it took: the click itself (nothing moves on screen meanwhile) split into its parts,
+/// then until the demo is on screen, and the slowest frame. Needs a window; <c>--warm3d</c> prepares like a normal start. <c>--preview-time-gap N</c>: frames between two.
+/// </summary>
+public partial class PreviewTime : Node
+{
+    readonly Queue<(string Key, int Round)> todo = new();
+    DrillPreview? open;
+    string key = "";
+    int round, frames, idle = 60;
+    double click, worst, total, shown;
+    long last;
+
+    public override void _Ready()
+    {
+        string arg = CmdLine.DevAfter("--preview-time") ?? "all";
+        var keys = arg == "all" ? ModeRegistry.All.Select(f => f()).Where(m => m.HasPreview && m.PreviewDemo && m.Category != "Agents").Select(m => m.Key).Distinct().ToArray()
+            : arg.Split(',', StringSplitOptions.RemoveEmptyEntries);
+        foreach (var kk in keys) { todo.Enqueue((kk, 1)); todo.Enqueue((kk, 2)); }
+        GD.Print($"[preview-time] {keys.Length} drills, quality {Main.I.Settings.Quality}");
+    }
+
+    public override void _Process(double delta)
+    {
+        long now = System.Diagnostics.Stopwatch.GetTimestamp();
+        if (open == null)
+        {
+            if (--idle > 0) return;
+            if (!todo.TryDequeue(out var next)) { GD.Print("[preview-time] done"); GetTree().Quit(); return; }
+            (key, round) = next;
+            var host = GetTree().Root.GetChildren().Concat(Main.I.GetChildren()).OfType<Control>().First();
+            GameSession.LoadParts = new();
+            DrillPreview.Open(host, UiTheme.S(host.Size), ModeRegistry.Find(key)!, _ => { });
+            click = System.Diagnostics.Stopwatch.GetElapsedTime(now).TotalMilliseconds;
+            open = host.GetChildren().OfType<DrillPreview>().FirstOrDefault();
+            frames = 0; worst = total = 0; shown = -1;
+            last = System.Diagnostics.Stopwatch.GetTimestamp();
+            return;
+        }
+        double ms = System.Diagnostics.Stopwatch.GetElapsedTime(last, now).TotalMilliseconds;
+        last = now;
+        worst = Math.Max(worst, ms); total += ms;
+        if (shown < 0 && open.DemoShown) shown = click + total;
+        if (shown < 0 && frames < 2000) frames = 0;
+        if (++frames < 30) return;
+        var parts = string.Join(", ", GameSession.LoadParts!.Where(p => p.Ms >= 1).Select(p => FormattableString.Invariant($"{p.Part} {p.Ms:0}")));
+        GD.Print(FormattableString.Invariant($"[preview-time] {key,-16} #{round}: click {click,5:0} ms ({parts}) · demo on screen after {shown,5:0} ms, slowest frame {worst,4:0} ms"));
+        GameSession.LoadParts = null;
+        open.QueueFree();
+        open = null;
+        idle = int.TryParse(CmdLine.DevAfter("--preview-time-gap"), out int g) ? g : 20;
+    }
+}
 
 /// <summary>
 /// Dev self-test <c>--preview-check</c> (works with --headless --fixed-fps 60): plays every menu drill's preview demo for a
@@ -685,7 +959,7 @@ public partial class PreviewCheck : Node
             : active == asked ? $" [{active}, its own gun]" : $" [{active}: no {asked} here]";
         float first = t.Shots.Count > 0 ? t.Shots[0].T : -1;
         GD.Print($"[preview-check] {(ran && gunOk ? "ok  " : "FAIL")} {key}{gunText}: {t.Frames.Count} frames, {t.Shots.Count} shots" +
-                 (first >= 0 ? $", first at {first:0.0} s" : " (no shots yet)") + $", {s.Mode.Kills} kills" + Details(t));
+                 (first >= 0 ? $", first at {first:0.0} s" : " (no shots yet)") + $", {s.Mode.Kills} kills" + (s.Mode.Map is { } on ? $", on {on.Key}" : "") + Details(t));
         Next();
     }
 

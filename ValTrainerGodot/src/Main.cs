@@ -104,11 +104,11 @@ public partial class Main : Node
     LoadingScreen? loading;
     /// <summary>Startup step times (ms) for the log line "startup: …"; the loading bar's steps are sized from them.</summary>
     readonly System.Diagnostics.Stopwatch startupClock = System.Diagnostics.Stopwatch.StartNew();
-    long msDisplay, msSetup;
+    long msDisplay, msSetup, msWarm;
     /// <summary>How far the loading bar is after each startup step: the share of a typical startup (loading screen to the
     /// first screen's first frame) done by then, from the "startup:" log lines (2026-12: display ~190 ms, setup ~47 ms,
-    /// first screen ~265 ms, its first frame ~180 ms).</summary>
-    const float LoadAfterDisplay = 0.28f, LoadAfterSetup = 0.35f;
+    /// 3D ~700 ms, first screen ~265 ms, its first frame ~180 ms).</summary>
+    const float LoadAfterDisplay = 0.14f, LoadAfterSetup = 0.18f, LoadAfter3D = 0.7f;
     /// <summary>Startup has decided whether this run may write data (until then: no saving, no update polling).</summary>
     bool started;
 
@@ -129,6 +129,7 @@ public partial class Main : Node
     {
         // Old builds stored Easy/Normal/Hard; map once onto the 5 rank tiers.
         if (Settings.Tier < 0 || Settings.Tier > 4) Settings.Tier = Settings.Difficulty switch { 0 => 0, 2 => 3, _ => 2 };
+        Warm3D.Preload(); // enemy, gun and room files, on worker threads meanwhile
         Reimport();
         Sfx.Volume = Settings.Volume;
         AddChild(new Sfx { Name = "Sfx" });
@@ -229,6 +230,12 @@ public partial class Main : Node
             GetTree().Quit(WeaponCheck.Run());
             return;
         }
+        if (Dev && args.Contains("--clutch-sites"))
+        {
+            // Dev self-test (works with --headless): 1v3 Clutch's positions on every map; exit code = maps that fail.
+            GetTree().Quit(Modes.ClutchSite.Check());
+            return;
+        }
         if (Dev && args.Contains("--dm-spawncheck"))
         {
             // Dev self-test (works with --headless): Deathmatch spawn safety and bot paths on every map; exit code = failures.
@@ -246,6 +253,11 @@ public partial class Main : Node
         {
             // Dev self-test (works with --headless --fixed-fps 60): every drill's preview demo plays and saves nothing.
             Callable.From(() => AddChild(new ValTrainer.UI.PreviewCheck())).CallDeferred();
+        }
+        if (Dev && CmdLine.DevAfter("--preview-time") != null)
+        {
+            // Dev: how long the drill previews take to load, part by part (needs a window: --headless draws nothing).
+            Callable.From(() => AddChild(new ValTrainer.UI.PreviewTime())).CallDeferred();
         }
         if (Dev && args.Contains("--throw-test")) throwTest = 61; // dev: prove callback/task exceptions reach the log
         WhatsNew.Prepare(Settings);  // "What's new" panel after an update (dev: --whats-new [fromVersion])
@@ -275,13 +287,22 @@ public partial class Main : Node
             if (CmdLine.Has("--apply-display")) ApplyDisplay();
         }
         msSetup = startupClock.ElapsedMilliseconds;
-        if (loading != null) { loading.Progress = LoadAfterSetup; AfterFrame(StartupScreen); return; }
+        if (loading != null) { loading.Progress = LoadAfterSetup; AfterFrame(Startup3D); return; }
         StartupScreen();
+    }
+
+    /// <summary>Startup, between parts 2 and 3: makes what the first drill preview needs (<see cref="Warm3D"/>), unless an
+    /// update is about to be installed.</summary>
+    void Startup3D()
+    {
+        if (Updater.ShouldApplyAtStartup()) { StartupScreen(); return; }
+        Warm3D.Run(this, p => { if (loading != null) loading.Progress = Mathf.Lerp(LoadAfterSetup, LoadAfter3D, p); }, AfterFrame, StartupScreen);
     }
 
     /// <summary>Startup, part 3: the first screen (menu, a dev drill or "Updating ValTrainer…").</summary>
     void StartupScreen()
     {
+        msWarm = startupClock.ElapsedMilliseconds;
         var args = OS.GetCmdlineUserArgs().Concat(OS.GetCmdlineArgs()).ToArray();
         ApplyFps();
         int i = Array.IndexOf(args, "--mode");
@@ -304,7 +325,7 @@ public partial class Main : Node
             done.Progress = 1f;
             AfterFrame(done.QueueFree);
         }
-        AfterFrame(() => Log.Info($"startup: display {msDisplay} ms, setup {msSetup - msDisplay} ms, first screen {msScreen - msSetup} ms, " +
+        AfterFrame(() => Log.Info($"startup: display {msDisplay} ms, setup {msSetup - msDisplay} ms, 3D {msWarm - msSetup} ms, first screen {msScreen - msWarm} ms, " +
                                   $"its first frame {startupClock.ElapsedMilliseconds - msScreen} ms (total {startupClock.ElapsedMilliseconds} ms since the loading screen)"));
         if (updating) return;
         // Dev-only: "--screen settings|keybinds|about|stats" opens that screen directly (MenuScreen handles "profile").
