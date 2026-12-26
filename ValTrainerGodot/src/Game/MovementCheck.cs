@@ -277,28 +277,41 @@ public static class MovementCheck
         r.JumpAndLand(0.5f);
         Check("jump disabled", r.Jumps == 0 && r.M.Grounded && r.MaxFeet == 0, $"jumps {r.Jumps}");
 
-        AscentJumps();
+        MapJumps();
         GroundRegression();
     }
 
-    /// <summary>Ascent's 1 m steps are one plain jump each: the edge of A Site, and the boxes on site up to Heaven.</summary>
-    static void AscentJumps()
+    /// <summary>The 1 m steps of the maps are one plain jump each: on Ascent the edge of A Site and the boxes on site up to
+    /// Heaven, on Bind the Hookah window, in from the site and out to it.</summary>
+    static void MapJumps()
     {
-        var r = new Rig(MapSpots.All.First(m => m.Key == "ascent").Solid.ToList(), new Vector3(-8, 1, 7));
+        string map = "ascent";
+        var r = new Rig(MapSpots.All.First(m => m.Key == map).Solid.ToList(), new Vector3(-8, 1, 7));
         Hop("the A Site edge", Key.A, 2);
         r.Feet = new Vector3(-22.5f, 2, -5.5f); r.M.Place(ref r.Feet, r.World);
         Hop("the first box to Heaven", Key.W, 3);
         Hop("the second box to Heaven", Key.W, 4);
         Hop("Heaven from the second box", Key.A, 5);
 
-        void Hop(string name, Key key, float top)
+        map = "bind";
+        r = new Rig(MapSpots.All.First(m => m.Key == map).Solid.ToList(), new Vector3(0, 3.5f, 2));
+        Hop("the window sill from Hookah", Key.W, 4.5f);
+        r.Hold(Key.W); r.Step(180); r.Release(Key.W);
+        Check("bind: from the sill down onto the site", r.M.Grounded && r.Feet.Y < 3f && r.Feet.Z < -0.5f, $"at ({F(r.Feet.X, "0.0")}, {F(r.Feet.Y, "0.00")}, {F(r.Feet.Z, "0.0")})");
+        r.Feet = new Vector3(3, 1.5f, -4); r.M.Place(ref r.Feet, r.World);
+        Hop("the box under the window", Key.S, 3.5f);
+        Hop("the window sill from the box", Key.A, 4.5f, Key.S);
+
+        void Hop(string name, Key key, float top, Key? also = null)
         {
+            if (also is { } first) { r.Hold(first); r.Step(60); }
             float from = r.Feet.Y;
             r.Hold(key); r.Step(90); // run up against it
             bool low = r.Feet.Y < top - 0.5f;
             r.JumpAndLand(each: g => { if (g.Feet.Y >= top && g.M.VelY <= 0) g.Release(key); });
-            r.Release(key); r.Step(60);
-            Check($"Ascent: plain jump onto {name}", low && r.Feet.Y >= top - 1e-3f, $"{F(from, "0.00")} → {F(r.Feet.Y, "0.00")} m (needs {F(top, "0.00")}), at ({F(r.Feet.X, "0.0")}, {F(r.Feet.Z, "0.0")})");
+            r.Release(key); if (also is { } k2) r.Release(k2);
+            r.Step(60);
+            Check($"{map}: plain jump onto {name}", low && r.Feet.Y >= top - 1e-3f, $"{F(from, "0.00")} → {F(r.Feet.Y, "0.00")} m (needs {F(top, "0.00")}), at ({F(r.Feet.X, "0.0")}, {F(r.Feet.Z, "0.0")})");
         }
     }
 

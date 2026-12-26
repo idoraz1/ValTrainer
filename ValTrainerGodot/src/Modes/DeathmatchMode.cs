@@ -97,8 +97,8 @@ public sealed partial class DeathmatchMode : MapMode
     protected override void Setup()
     {
         var sw = System.Diagnostics.Stopwatch.StartNew();
-        string key = $"{MapSpot.Key}:{G.Solid.Count}";
-        nav = BotNav.For(key, G.Solid, MapSpot.StartFeet);
+        string key = $"{MapSpot.Key}:{G.Solid.Count}{(MapSpot.DeathmatchSeed != null ? ":dm" : "")}";
+        nav = BotNav.For(key, G.Solid, MapSpot.DeathmatchSeed ?? MapSpot.StartFeet);
         spawns = DeathmatchSpawns.For(key, MapSpot, G.Solid, nav);
         if (G is GameSession gs && (gs.DurationOverride != null || gs.OffLength) && killTargetArg == null) killTarget = KillsFor(gs.RunLength); // routine step or drill length
         int n = BotCount(nav.Area, Tier);
@@ -117,7 +117,7 @@ public sealed partial class DeathmatchMode : MapMode
                      $"first to {killTarget}, setup {sw.Elapsed.TotalMilliseconds:0} ms; you start at {Fmt(first.Feet)} yaw {first.Yaw:0}");
     }
 
-    /// <summary>~250 m² of floor per bot: 4–6 on the big maps. Arenas under 500 m² (Bind's Hookah→B, ≈370 m²) get 2:
+    /// <summary>~250 m² of floor per bot: 4–6 on the big maps. Arenas under 500 m² get 2:
     /// with 3 bots there a bot could reach half of all spawns within 3 s (docs/research/deathmatch-1.18.md, S6). Riot made
     /// the same density call in patch 4.03 (14 → 12 players). Rookie / Regular get at most 5.</summary>
     internal static int BotCount(float area, int tier)

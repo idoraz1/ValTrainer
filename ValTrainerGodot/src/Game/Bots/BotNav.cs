@@ -19,6 +19,8 @@ public sealed class BotNav
 {
     public const float Cell = 0.5f;
     const float Clearance = 0.36f;
+    /// <summary>Boxes farther than this from a column's centre can't touch a body standing there (more than both radii).</summary>
+    const float Touch = Clearance + 0.2f;
 
     public readonly float X0, Z0;
     public readonly int Nx, Nz;
@@ -74,13 +76,20 @@ public sealed class BotNav
         var col = new List<int>();
         var heights = new List<float>(8);
         const float fr = Collision.PlayerRadius - 0.05f;
+        List<Box> row = new(), near = new(); // the boxes a body in this row / column can touch
         for (int iz = 0; iz < Nz; iz++)
+        {
+            float z = Z0 + (iz + 0.5f) * Cell;
+            row.Clear();
+            foreach (var b in world) if (z + Touch >= b.Min.Z && z - Touch <= b.Max.Z) row.Add(b);
             for (int ix = 0; ix < Nx; ix++)
             {
-                float x = X0 + (ix + 0.5f) * Cell, z = Z0 + (iz + 0.5f) * Cell;
+                float x = X0 + (ix + 0.5f) * Cell;
+                near.Clear();
+                foreach (var b in row) if (x + Touch >= b.Min.X && x - Touch <= b.Max.X) near.Add(b);
                 heights.Clear();
                 heights.Add(0f);
-                foreach (var b in world)
+                foreach (var b in near)
                 {
                     if (x + fr < b.Min.X || x - fr > b.Max.X || z + fr < b.Min.Z || z - fr > b.Max.Z) continue;
                     float y = b.Max.Y;
@@ -91,12 +100,13 @@ public sealed class BotNav
                 foreach (var y in heights)
                 {
                     var p = new Vector3(x, y, z);
-                    if (Mathf.Abs(Collision.Ground(p, world) - y) > 0.01f) continue;
-                    if (Collision.Overlaps(p, world, Clearance)) continue;
+                    if (Mathf.Abs(Collision.Ground(p, near) - y) > 0.01f) continue;
+                    if (Collision.Overlaps(p, near, Clearance)) continue;
                     pos.Add(p);
                     col.Add(ix + iz * Nx);
                 }
             }
+        }
 
         // 2. column index (nodes are already in column order)
         int nCols = Nx * Nz;

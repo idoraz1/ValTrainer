@@ -2,7 +2,8 @@
 
 Reads (never writes) <project>/maps/<key>/<key>.glb and <key>.boxes.json. Writes, all generated, don't edit by hand:
   ValTrainerGodot/assets/maps/<key>/<key>.glb       the visible map without pictures: one mesh per material and 20 m square
-  ValTrainerGodot/assets/maps/<key>/*.jpg|png        its pictures, with Godot import settings
+  ValTrainerGodot/assets/maps/shared/*.jpg|png       pictures, with Godot import settings; maps use the same ones, so each is kept once
+  ValTrainerGodot/assets/maps/<key>/*.jpg|png        the pictures only this map has: its baked light and its signs
   ValTrainerGodot/src/Maps/Baked/<Key>.cs            collision boxes, material table, light settings
 Coordinates: the map's own metres moved by ORIGIN, so the drill's choke is the origin and the lowest floor is at 0 or above."""
 import json, os, re, struct, sys
@@ -10,14 +11,15 @@ import numpy as np
 
 SRC, KEY = sys.argv[1], sys.argv[2]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "ValTrainerGodot"))
-OUT = os.path.join(ROOT, "assets", "maps", KEY)
+OUT = os.path.join(ROOT, "assets", "maps", KEY); SHARED = os.path.join(ROOT, "assets", "maps", "shared")
 CELL = 20.0
-# The Wine corner lies 1 m under A Main and the game's ground plane is 0, so the main floor is at 1.
-ORIGIN = {"ascent": (55.0, 3.0, -111.0)}[KEY]
+# The game's ground plane is 0, so the lowest floor is at 0 or above. Ascent: the Wine corner lies 1 m under A Main.
+# Bind: B Long goes down to 1.5 m under the site.
+ORIGIN = {"ascent": (55.0, 3.0, -111.0), "bind": (36.0, 1.5, -42.0)}[KEY]
 # Colour changes for ValTrainer: enemies have a red outline, so the red brick behind Heaven and Hell is made light.
 RECOLOUR = {"ascent": {"brick": (1.35, 2.1, 2.4)}}.get(KEY, {})
 COARSE = 0.1            # uneven ground made of many thin steps is joined to steps of this height
-os.makedirs(OUT, exist_ok=True)
+os.makedirs(OUT, exist_ok=True); os.makedirs(SHARED, exist_ok=True)
 org = np.array(ORIGIN)
 
 # ------------------------------------------------------------------ the visible map
@@ -92,7 +94,7 @@ type="CompressedTexture2D"
 
 [deps]
 
-source_file="res://assets/maps/{key}/{file}"
+source_file="res://assets/maps/{file}"
 
 [params]
 
@@ -116,16 +118,22 @@ detect_3d/compress_to=0
 """
 files, size = {}, 0
 # Relief pictures are most of the download: full size only for what you stand on or walk along.
-LARGE = ("setts", "slabs", "herring", "brick", "limestone", "blocks", "plaster", "planks", "boards", "oak", "stone")
+LARGE = ("setts", "slabs", "herring", "brick", "limestone", "blocks", "plaster", "planks", "boards", "oak", "stone", "sand", "mudbrick", "terratiles")
+names_here = {}
 def picture(tex, role):
     global size
     im = g["images"][g["textures"][tex]["source"]]; v = views[im["bufferView"]]; raw = blob[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]]
     file = im["name"] + (".png" if im["mimeType"].endswith("png") else ".jpg")
+    if im["name"] in names_here: return names_here[im["name"]]
+    same = os.path.join(SHARED, file)
+    own = role == "light" or im["name"].startswith("signs") or os.path.exists(same) and open(same, "rb").read() != raw
+    if own and role != "light" and not im["name"].startswith("signs"): print("  not the shared picture of that name:", file)
+    file = names_here[im["name"]] = (KEY if own else "shared") + "/" + file
     if file not in files:
-        files[file] = role; size += len(raw); open(os.path.join(OUT, file), "wb").write(raw)
-        old = os.path.join(OUT, file + ".import")
+        files[file] = role; size += len(raw); open(os.path.join(ROOT, "assets", "maps", file), "wb").write(raw)
+        old = os.path.join(ROOT, "assets", "maps", file + ".import")
         most = 0 if role == "light" else 512 if role == "shade" or role == "normal" and not im["name"].startswith(LARGE) else 1024
-        text = IMPORT.format(key=KEY, file=file, hq="true" if role == "light" else "false", normal=1 if role == "normal" else 2, limit=2 if role == "light" else -1, fix="false" if role == "light" else "true", size=most)
+        text = IMPORT.format(file=file, hq="true" if role == "light" else "false", normal=1 if role == "normal" else 2, limit=2 if role == "light" else -1, fix="false" if role == "light" else "true", size=most)
         if os.path.exists(old): text = re.sub(r"process/size_limit=\d+", f"process/size_limit={most}", open(old, encoding="utf-8").read())      # keeps what Godot filled in (uid, paths)
         open(old, "w", encoding="utf-8", newline="\n").write(text)
     return file
@@ -160,6 +168,21 @@ while grid:
     for x in range(x0, x1 + 1):
         for z in range(z0, z1 + 1): del grid[x, z]
     joined.append((np.array([x0 * q, fine[0][0][1], z0 * q]), np.array([(x1 + 1) * q, h, (z1 + 1) * q]), "Floor", "Solid", "garden"))
+# walls come in slices: slices of the same kind that line up exactly become one box again (the shape stays the same)
+def join(L):
+    while True:
+        before = len(L)
+        for ax in range(3):
+            o = [i for i in range(3) if i != ax]; rows_ = {}
+            for x in L: rows_.setdefault((x[2], x[3], *(round(float(x[e][i]), 3) for i in o for e in (0, 1))), []).append(x)
+            L = []
+            for g_ in rows_.values():
+                g_.sort(key=lambda x: x[0][ax]); cur = None
+                for x in g_:
+                    if cur is not None and x[0][ax] <= cur[1][ax] + 1e-3: cur[1][ax] = max(cur[1][ax], x[1][ax])
+                    else: cur = (x[0].copy(), x[1].copy(), *x[2:]); L.append(cur)
+        if len(L) == before: return L
+rest = join(rest)
 print(f"collision: {len(boxes)} boxes -> {len(rest) + len(joined)} ({len(fine)} thin steps joined to {len(joined)})")
 c3 = lambda v: ", ".join(num(c) for c in v - org)
 out = []
@@ -177,8 +200,6 @@ namespace ValTrainer.Maps;
 
 public static partial class BakedMaps
 {{
-    static BoxDef B(float x0, float y0, float z0, float x1, float y1, float z1, Surf s, WallMat? mat = null) => new(new Vector3(x0, y0, z0), new Vector3(x1, y1, z1), s) {{ Mat = mat }};
-
     public static readonly BakedMap {KEY.capitalize()} = new()
     {{
         Key = "{KEY}", Light = "{light}", LightRange = {num(lm["range"])},

@@ -58,6 +58,9 @@ public sealed class MapSpot
     /// <summary>Maps with open edges over a void (Abyss): the walkable floor is raised far above the ground plane, and
     /// landing below this feet height means you fell off the map, which kills (see GameSession.FellIntoVoid). Null = no void.</summary>
     public float? VoidBelow { get; init; }
+    /// <summary>Where Deathmatch is played on maps whose attacker side joins the site only by a jump (Bind's Hookah window): bots
+    /// only walk, so they stay on the side this point is on. Null = the side of <see cref="StartFeet"/>.</summary>
+    public Vector3? DeathmatchSeed { get; init; }
     /// <summary>The map's own model with baked light; null = the look is built from <see cref="Boxes"/>.</summary>
     public World.BakedMap? Baked { get; init; }
 

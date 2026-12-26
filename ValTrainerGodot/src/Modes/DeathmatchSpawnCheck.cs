@@ -33,7 +33,8 @@ public static class DeathmatchSpawnCheck
         pass = fail = 0;
         int trials = int.TryParse(CmdLine.After("--dm-spawncheck-trials"), out var t) && t > 0 ? t : 200;
         var sw = Stopwatch.StartNew();
-        foreach (var map in MapSpots.All)
+        string? only = CmdLine.After("--dm-spawncheck"); // a map's key; anything else = every map
+        foreach (var map in MapSpots.All.Any(m => m.Key == only) ? MapSpots.All.Where(m => m.Key == only) : MapSpots.All)
         {
             try { CheckMap(map, trials); }
             catch (Exception e) { Fail(map.Key, "exception", e.ToString()); }
@@ -45,9 +46,9 @@ public static class DeathmatchSpawnCheck
     static void CheckMap(MapSpot map, int trials)
     {
         var solid = map.Solid;
-        string key = $"{map.Key}:{solid.Count}";
+        string key = $"{map.Key}:{solid.Count}{(map.DeathmatchSeed != null ? ":dm" : "")}";
         var sw = Stopwatch.StartNew();
-        var nav = BotNav.For(key, solid, map.StartFeet);
+        var nav = BotNav.For(key, solid, map.DeathmatchSeed ?? map.StartFeet);
         var spawns = DeathmatchSpawns.For(key, map, solid, nav);
         double buildMs = sw.Elapsed.TotalMilliseconds;
         bool small = nav.Area < 500f;

@@ -3,7 +3,7 @@ using ValTrainer.Maps;
 
 namespace ValTrainer.World;
 
-/// <summary>One material of a <see cref="BakedMap"/>: its pictures (files next to the model; null = none), linear tint and glow.
+/// <summary>One material of a <see cref="BakedMap"/>: its pictures (files in assets/maps, most in "shared"; null = none), linear tint and glow.
 /// A cutoff above 0 means leaves: the picture's alpha cuts them out.</summary>
 public sealed record BakedMaterial(string Name, string? Colour, string? Normal, string? Shade, Vector3 Tint, float Rough, float Metal, Vector3 Glow, float Cutoff);
 
@@ -29,8 +29,8 @@ public sealed class BakedMap
     /// light are scaled together, so their balance stays as baked.</summary>
     const float Scale = 0.6f;
 
-    string Dir => $"res://assets/maps/{Key}/";
-    string Model => $"{Dir}{Key}.glb";
+    const string Dir = "res://assets/maps/";
+    string Model => $"{Dir}{Key}/{Key}.glb";
 
     /// <summary>Every file the map needs at this quality, to read them ahead.</summary>
     public IEnumerable<string> Files(int quality) =>
