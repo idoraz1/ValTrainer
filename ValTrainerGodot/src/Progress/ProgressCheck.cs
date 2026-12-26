@@ -514,6 +514,14 @@ public static class ProgressCheck
         Check("real run rule: a 6-s run of a 60-s drill is not real; full length, untimed (completed) are; adaptive and kept-out are not",
             !XpRules.RealRun(true, false, true, 60f, 6f) && XpRules.RealRun(true, false, true, 60f, 60f) && XpRules.RealRun(true, false, false, 60f, 6f)
             && !XpRules.RealRun(true, true, true, 60f, 60f) && !XpRules.RealRun(false, false, true, 60f, 60f));
+        // drill lengths (pause menu): snapped to the list, and only the full length is a real run (3x is longer than the
+        // drill, so the "at least the full length" rule alone would make it a personal best: GameSession.OffLength keeps it out)
+        var set = new AppSettings();
+        float Snap(float v) { set.DrillLength = v; return set.DrillLengthShare; }
+        Check("drill lengths: 1/4 to 3x, odd values snap, a hand-edited 100 or 0 stays in range",
+            Snap(1f) == 1f && Snap(0.34f) == 1f / 3f && Snap(1.5f) == 1.5f && Snap(2.1f) == 2f && Snap(100f) == 3f && Snap(0f) == 0.25f
+            && new AppSettings().DrillLengthShare == 1f);
+        LockInQuestion();
         var now = T0.AddDays(3);
         var (e, s) = Fresh(challenges: true);
         e.F.Daily = new ChallengeSet { Key = ProgressTime.DayKey(now), Items = new() { new ChallengeItem { Kind = "match_avg", Drill = "gridshot", Baseline = 1500, Target = 1, Tier = 1, Xp = 100 } } };
@@ -530,6 +538,28 @@ public static class ProgressCheck
         var full = Play(e, s, Rec("gridshot", now.AddMinutes(7), 1100, 1));
         Check("its score is not the best to beat: the next full run at +10 % is a real PB with its star", Part(full, "PB") == XpRules.PbXp && e.F.Counters.PbStars >= 1,
             string.Join(",", full.Parts.Select(p => $"{p.Label}={p.Xp}")));
+    }
+
+    /// <summary>"How did your first match after Lock-In go?": when the card is due. Showing it settles nothing; only an
+    /// answer or SKIP does (it used to be marked as asked when drawn, so a restart or a new menu lost it).</summary>
+    static void LockInQuestion()
+    {
+        var end = new DateTime(2026, 12, 18, 20, 0, 0);
+        Warmup.WarmupRecord L(DateTime at, string preset = "lockin", int energy = 6) =>
+            new() { When = at.AddMinutes(-15), TotalSeconds = 900, PlaySeconds = 700, Preset = preset, Energy = energy, Completed = true };
+        bool Due(Warmup.WarmupRecord[] all, double minutes, bool restarted) =>
+            Warmup.LockInMatchLog.DueIn(all, end.AddMinutes(minutes), restarted ? end.AddMinutes(1) : end.AddHours(-1)) != null;
+        var rec = L(end);
+        var one = new[] { rec };
+        Check("Lock-In question: after 20 min, or at once after a restart, until 6 h",
+            !Due(one, 19, false) && Due(one, 21, false) && Due(one, 5, true) && Due(one, 359, false) && !Due(one, 361, true));
+        Check("Lock-In question: still due after it was shown (no answer yet), at every restart", Due(one, 40, false) && Due(one, 60, true));
+        Check("Lock-In question: a playlist since doesn't hide it; old warm-ups without a check-in never ask",
+            Due(new[] { rec, L(end.AddMinutes(30), "pl:abc", 0) }, 40, false) && !Due(new[] { L(end, energy: 0) }, 40, false));
+        rec.MatchAsked = true; // SKIP
+        Check("Lock-In question: skipped = never again", !Due(one, 40, false) && !Due(one, 60, true));
+        rec.MatchAsked = false; rec.Match = "W";
+        Check("Lock-In question: answered = never again", !Due(one, 40, false));
     }
 
     // ---------------- streak ----------------

@@ -8,7 +8,16 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ## [Unreleased]
 
+### Added
+- Crouch Peek, a new movement drill (suggested on Discord): an enemy holds the corner at your head height. Swing out and crouch the moment you show, so his shot goes over you, then stop and kill him before he aims down. Every peek tells you if you crouched in time, too late, too early or not at all, how fast you got the kill, and how many headshots you ducked (shots that would have hit you standing). From Rookie to Pro he shoots sooner and brings his aim down faster.
+- A Clean room theme (suggested on Discord), free from the start: flat walls, floor and sky with no lines, logos or scenery, so only the targets stand out. Settings → Graphics → Room theme.
+- Longer drills (suggested on Discord): the drill length in the pause menu now also goes to 1.5×, 2× and 3×. Long runs are practice, so they are not saved to your bests.
+- More mouse DPI values in Settings (suggested on Discord): the arrows now go up to 8000, and you can type any value you use.
+
 ### Changed
+- Reloading is safe now (suggested on Discord): in Strafe Bots, Peek Practice, Operator, Long-Range Taps, Sheriff One-Taps and Counter-Strafe, the next enemy waits until you have finished your reload.
+- The "How did your first match after Lock-In go?" card also appears on the Lock-In end screen when you come back from your match, and it stays until you answer or skip it.
+- Long tips during a drill now fit on the screen: the headline on top, what to do under it, and more time to read them.
 - Clearer supporter wording in Settings → About and the Support panel: a supporter code unlocks cosmetics only (every skin and room theme, new ones too). Nothing changes in what it unlocks: every drill, difficulty and coach feature has always been free for everyone, and every cosmetic can still be earned by playing.
 
 ## [1.28.0] - 2026-12-18

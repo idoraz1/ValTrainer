@@ -177,7 +177,7 @@ public sealed class SheriffMode : BotMode
         if (!Alive(bot))
         {
             headVisible = false;
-            respawnIn -= dt;
+            respawnIn = AfterReload(respawnIn) - dt;
             if (respawnIn <= 0) Spawn();
             return;
         }

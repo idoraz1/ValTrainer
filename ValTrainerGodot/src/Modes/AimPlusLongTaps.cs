@@ -106,7 +106,7 @@ public sealed class LongTapsMode : BotMode
         if (readyAt < lastBulletAt && Recovery * Mathf.Sqrt(gunHeat) <= AimPlusTiers.LongResetSlack) readyAt = Now;
         if (!Alive(bot))
         {
-            respawnIn -= dt;
+            respawnIn = AfterReload(respawnIn) - dt;
             if (respawnIn <= 0) Spawn();
             return;
         }

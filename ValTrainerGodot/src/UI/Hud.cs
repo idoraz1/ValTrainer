@@ -254,7 +254,7 @@ public partial class Hud : Control
         }
         if (s.UnlimitedAmmo)
             TC(UiTheme.HudWide, L.Upper(L.T("Unlimited ammo · practice")), cx, top + bh + 40 * k, UiTheme.Fs(12, k), UiTheme.Dim);
-        else if (s.ShortRun)
+        else if (s.OffLength)
             TC(UiTheme.HudWide, L.Upper(L.F($"{LengthName(s.LengthShare)} length · practice")), cx, top + bh + 40 * k, UiTheme.Fs(12, k), UiTheme.Dim);
 
         // timer
@@ -475,17 +475,27 @@ public partial class Hud : Control
         TC(UiTheme.Body, p, size.X / 2, Gfx.Mid(cy, fs), fs, UiTheme.Text, raw: true);
     }
 
+    /// <summary>The drill's round message in the upper third. One too wide for the screen ("HEADLINE — what to do") shows the
+    /// headline large and the tip on a smaller line under it.</summary>
     void DrawBanner(Vector2 size, float k)
     {
-        const float life = 1.4f;
-        float age = life - s.BannerTime;
+        float age = s.BannerLife - s.BannerTime;
         float alpha = Mathf.Clamp(s.BannerTime / 0.35f, 0, 1) * Mathf.Clamp(age / 0.06f, 0, 1);
         float sc = age < 0.2f ? 1.35f - 0.35f * Gfx.EaseOut(age / 0.2f) : 1f;
         float stripe = Mathf.Clamp(age / 0.18f, 0, 1);
         var col = s.BannerColor;
-        int fs = UiTheme.Fs(56, k);
-        float cy = size.Y * 0.30f, cx = size.X / 2;
-        float w = Gfx.TextW(UiTheme.Display, s.BannerText, fs) + 220 * k, h = 78 * k;
+        int fs = UiTheme.Fs(56, k), tipFs = UiTheme.Fs(28, k);
+        float cy = size.Y * 0.30f, cx = size.X / 2, maxW = size.X * 0.9f;
+        string text = L.T(s.BannerText), tip = "";
+        if (Gfx.RawW(UiTheme.Display, text, fs) > maxW)
+        {
+            int cut = text.IndexOf(" — ", StringComparison.Ordinal);
+            if (cut > 0) (text, tip) = (text[..cut], text[(cut + 3)..]);
+            (text, fs) = FitLine(UiTheme.Display, text, fs, maxW);
+            (tip, tipFs) = FitLine(UiTheme.Body, tip, tipFs, maxW);
+        }
+        bool two = tip.Length > 0;
+        float w = Mathf.Max(Gfx.RawW(UiTheme.Display, text, fs), two ? Gfx.RawW(UiTheme.Body, tip, tipFs) : 0) + 220 * k, h = (two ? 122 : 78) * k;
         float half = w / 2 * Gfx.EaseOut(stripe);
         var dark = new Color(0.03f, 0.05f, 0.08f, 0.62f * alpha);
         var clear = new Color(0.03f, 0.05f, 0.08f, 0);
@@ -498,7 +508,8 @@ public partial class Hud : Control
         Gfx.HGradient(this, new Rect2(cx - half, cy + h / 2 - 2 * k, half, 2 * k), lineClear, line);
         Gfx.HGradient(this, new Rect2(cx, cy + h / 2 - 2 * k, half, 2 * k), line, lineClear);
         Gfx.Diamond(this, new Vector2(cx, cy - h / 2), 6 * k, 6 * k, line);
-        ScaledTextC(UiTheme.Display, s.BannerText, new Vector2(cx, Gfx.Mid(cy, fs)), fs, new Color(col, alpha), sc);
+        ScaledTextC(UiTheme.Display, text, new Vector2(cx, Gfx.Mid(two ? cy - 20 * k : cy, fs)), fs, new Color(col, alpha), sc, raw: true);
+        if (two) TC(UiTheme.Body, tip, cx, Gfx.Mid(cy + 34 * k, tipFs), tipFs, new Color(UiTheme.Text, alpha), raw: true);
     }
 
     /// <summary>The crosshair switcher's name plate, small and under the crosshair (so the crosshair itself stays clear):
@@ -594,7 +605,11 @@ public partial class Hud : Control
 
     // ---- outlined text (readable over bright scenes, like VALORANT's shadowed HUD text) ----
 
-    static Color Shadow(Color c) => new(0.02f, 0.03f, 0.05f, 0.5f * c.A);
+    static Color Shadow(Color c, float a = 0.5f) => new(0.02f, 0.03f, 0.05f, a * c.A);
+
+    /// <summary>The Clean room is pale from floor to sky, so the small coloured labels get a stronger outline there.</summary>
+    bool PaleRoom => paleRoom ??= s.Mode?.Map == null && World.RoomThemes.Current.Look.Plain;
+    bool? paleRoom;
 
     // Like the Gfx text helpers these translate what they draw (L.T), so plain literals need no wrapping and the width is
     // measured on the translated text. raw: the text is already translated (cached upper case, L.F, binds swapped in)
@@ -617,7 +632,7 @@ public partial class Hud : Control
     {
         if (!raw) t = L.T(t);
         var pos = new Vector2(x, baseline);
-        DrawStringOutline(f, pos, t, HorizontalAlignment.Left, -1, fs, Math.Max(2, fs / 9), Shadow(c));
+        DrawStringOutline(f, pos, t, HorizontalAlignment.Left, -1, fs, PaleRoom ? Math.Max(4, fs / 7) : Math.Max(2, fs / 9), Shadow(c, PaleRoom ? 0.85f : 0.5f));
         DrawString(f, pos, t, HorizontalAlignment.Left, -1, fs, c);
     }
 
@@ -852,7 +867,7 @@ public partial class Hud : Control
         var lenRect = new Rect2(bx + ab + 8 * k, lenY, bw - 2 * ab - 16 * k, ab);
         if (lenRow)
         {
-            // ◀ FULL · 60 S ▶: applies at once (the clock and the end of this run follow it); full again on the last step
+            // ◀ FULL · 60 S ▶: applies at once (the clock and the end of this run follow it); ▶ longer, ◀ shorter, wraps
             void StepLength(int d)
             {
                 var opts = AppSettings.DrillLengths;
@@ -860,7 +875,6 @@ public partial class Hud : Control
                 app.Settings.DrillLength = opts[((i + d) % opts.Length + opts.Length) % opts.Length];
                 app.Settings.Save();
             }
-            // ◀ makes it longer, ▶ shorter (the list runs full → ¼)
             OverlayButton("", VButton.Look.Arrow, new Rect2(bx, lenY, ab, ab), k, () => StepLength(-1)).Dir = -1;
             OverlayButton("", VButton.Look.Arrow, new Rect2(bx + bw - ab, lenY, ab, ab), k, () => StepLength(1)).Dir = 1;
             OverlayButton("", VButton.Look.Ghost, lenRect, k, () => StepLength(1)).Modulate = new Color(1, 1, 1, 0);
@@ -940,16 +954,17 @@ public partial class Hud : Control
                 string clock = secsLen >= 60 && secsLen % 60 == 0 ? $"{secsLen / 60}:00" : secsLen >= 60 ? $"{secsLen / 60}:{secsLen % 60:00}" : $"{secsLen} S";
                 string lenText = L.Upper(LengthName(share)) + " · " + L.Raw(clock);
                 Gfx.TextFit(d, UiTheme.Display, lenText, lenRect.GetCenter().X - Mathf.Min(Gfx.RawW(UiTheme.Display, lenText, ls2), lenRect.Size.X - 8 * k) / 2,
-                    Gfx.Mid(lenRect.GetCenter().Y, ls2), ls2, share < 1f ? UiTheme.Warn : UiTheme.Text, lenRect.Size.X - 8 * k);
-                if (share < 1f) Gfx.TextC(d, UiTheme.HudWide, L.T("SHORT RUNS ARE PRACTICE: NOT SAVED TO YOUR BESTS"), cx, lenY + ab + 16 * k, UiTheme.Fs(10, k), UiTheme.Faint);
+                    Gfx.Mid(lenRect.GetCenter().Y, ls2), ls2, share != 1f ? UiTheme.Warn : UiTheme.Text, lenRect.Size.X - 8 * k);
+                if (share != 1f) Gfx.TextC(d, UiTheme.HudWide, L.T(share < 1f ? "SHORT RUNS ARE PRACTICE: NOT SAVED TO YOUR BESTS" : "LONG RUNS ARE PRACTICE: NOT SAVED TO YOUR BESTS"), cx, lenY + ab + 16 * k, UiTheme.Fs(10, k), UiTheme.Faint);
             }
 
             Gfx.TextC(d, UiTheme.HudWide, pauseKeys, cx, pr.End.Y - 26 * k, ls, UiTheme.Faint);
         };
     }
 
-    /// <summary>Drill length as shown: "Full", "1/2", "1/3", "1/4".</summary>
-    static string LengthName(float share) => share >= 0.999f ? L.T("Full") : share > 0.49f ? "1/2" : share > 0.3f ? "1/3" : "1/4";
+    /// <summary>Drill length as shown: "1/4", "1/3", "1/2", "Full", "1.5×", "2×", "3×".</summary>
+    static string LengthName(float share) => share > 1.001f ? share.ToString("0.#", Inv) + "×"
+        : share >= 0.999f ? L.T("Full") : share > 0.49f ? "1/2" : share > 0.3f ? "1/3" : "1/4";
 
     // ---------------- results ----------------
 
@@ -969,7 +984,7 @@ public partial class Hud : Control
             : s.PrevBest;
         int badge = rec?.Badge ?? m.Badge();
         int score = rec?.Score ?? m.Score;
-        bool first = prev < 0, pb = !first && score > prev && !s.UnlimitedAmmo && !s.ShortRun; // unlimited ammo / short runs: practice, never a best
+        bool first = prev < 0, pb = !first && score > prev && !s.UnlimitedAmmo && !s.OffLength; // unlimited ammo / other lengths: practice, never a best
         var tier = Difficulty.Get(tierId);
         string scoreText = score.ToString("#,0", Inv);
         // display text below is translated here (gun names stay English) and drawn through the Gfx helpers, whose
@@ -981,7 +996,7 @@ public partial class Hud : Control
         string chip = pb ? L.T("NEW PERSONAL BEST") + (showGun ? $" · {gunUp}" : "")
             : showGun && gun != m.Weapon ? L.F($"FIRST RUN WITH THE {gunUp} AT {tierUp}") : L.F($"FIRST RUN AT {tierUp}");
         if (s.UnlimitedAmmo) chip = L.T("UNLIMITED AMMO · PRACTICE, NOT SAVED TO YOUR BESTS");
-        else if (s.ShortRun) chip = L.F($"{L.Upper(LengthName(s.LengthShare))} LENGTH · PRACTICE, NOT SAVED TO YOUR BESTS");
+        else if (s.OffLength) chip = L.F($"{L.Upper(LengthName(s.LengthShare))} LENGTH · PRACTICE, NOT SAVED TO YOUR BESTS");
         string bestOf = showGun ? L.F($"{tier.DisplayName} best with the {gunName}") : L.F($"{tier.DisplayName} best");
         string prevText = pb ? L.F($"previous best {prev.ToString("#,0", Inv)}") : $"{bestOf}: {prev.ToString("#,0", Inv)}  ({(score - prev).ToString("+#,0;-#,0;0", Inv)})";
         // badges are calibrated on the drill's own gun (and the Phantom where it's the Vandal): other guns are unrated

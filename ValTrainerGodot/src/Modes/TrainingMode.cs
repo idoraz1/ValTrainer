@@ -28,6 +28,9 @@ public abstract class TrainingMode
     public virtual string? MadeBy => null;
 
     public virtual float Duration => 60f;
+    /// <summary>The score as if the run had the drill's own length: badges with score thresholds use it, so a run the player
+    /// set shorter or longer (<see cref="Game.GameSession.OffLength"/>) is rated fairly.</summary>
+    protected float FullLengthScore => G is Game.GameSession { OffLength: true } gs && gs.RunLength > 0 ? Score * Duration / gs.RunLength : Score;
     public virtual bool Timed => true;
     public virtual bool Done => false;
     /// <summary>The drill's own gun (its default): what it plays when nothing is picked. None = no gun (2D, tracking).</summary>

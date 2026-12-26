@@ -21,7 +21,7 @@ param(
   # Drills for the smoke test (keys from src\Modes). Reaction Test and Sens Finder need real input and are left out.
   [string[]]$Modes = @("peek_mix", "flick", "gridshot", "spider", "tracking", "strafebots", "peek", "operator", "spray_vandal",
                        "spray_phantom", "spray_transfer", "counterstrafe", "peekduel", "siteclear", "flashmap", "deathmatch",
-                       "microshot", "microshot_dense", "switch", "popup", "clutch1v3", "longtaps", "sheriff", "strafeduel", "jumppeek", "jigglepeek", "strafejump", "postplant", "retake",
+                       "microshot", "microshot_dense", "switch", "popup", "clutch1v3", "longtaps", "sheriff", "strafeduel", "jumppeek", "jigglepeek", "crouchpeek", "strafejump", "postplant", "retake",
                        "anchor", "sound", "flashpeek:phoenix", "recon:sova", "smokeexec:omen", "mobility:jett", "chamber:headhunter", "postplant:viper",
                        "flashpeek:hush", "mobility:hush"),
   # Smoke runs with a picked gun ("mode@Gun", dev --gun): each class of gun (shotgun, sidearm, sniper, SMG, machine gun)
@@ -266,6 +266,39 @@ foreach ($x in $sjRuns) {
          elseif ($x.Want -eq "die" -and $died -lt 0.6 * $n) { "expected >= 60% deaths, got $died of $n" } `
          elseif ($x.Want -eq "landbrake" -and ($clean -gt 0 -or $brakes -lt 1)) { "expected braked landings and no clean crossing, got $brakes braked, $clean clean of $n" } else { "" }
   Report "strafe jump: $($x.Name) ($n crossings: $surv survived, $died died, $clean clean, $brakes braked)" ($why -eq "") $why $r
+}
+
+# ---- 3h. Crouch Peek: the autopilot swings out on the rifler holding head height. Crouching as it shows must win far more
+#          peeks than standing (at Veteran), standing must never count as clean, and walking out crouched must be graded
+#          too early. The simulated aim is set to fit the tier. ----
+$cpAim = "good:rt=0.20,confirm=0.045,mtb=0.036"
+$cp = @{}
+foreach ($style in @("good", "stand", "early")) {
+  $r = Invoke-Godot "crouchpeek-$style" (@("--headless", "--fixed-fps", "120", "--quit-after", "10400", "--path", $Project, "--") + $sandbox +
+                     @("--mode", "crouchpeek", "--tier", "2", "--movescript", "auto", "--cpstyle", $style, "--cpseed", "1", "--simaim", $cpAim, "--duration", "80"))
+  $line = ($r.Text -split "`r?`n" | Where-Object { $_ -match '\[crouchpeek\] RESULT' } | Select-Object -Last 1)
+  $ex = Get-Exceptions $r.Text
+  $v = @{}; foreach ($m in [regex]::Matches("$line", '(\w+)=(-?\d+)')) { $v[$m.Groups[1].Value] = [int]$m.Groups[2].Value }
+  $cp[$style] = if ($v["peeks"]) { $v["kills"] / $v["peeks"] } else { 0 }
+  $why = if ($r.TimedOut) { "timed out after $TimeoutSec s" } elseif ($ex.Count -gt 0) { "exception: $($ex[0].Trim())" } `
+         elseif (-not $line) { "no RESULT line" } elseif ($v["peeks"] -lt 8) { "only $($v["peeks"]) peeks" } `
+         elseif ($style -eq "good" -and ($v["stood"] + $v["late"] + $v["early"] -gt 0.2 * $v["peeks"] -or $v["ducked"] -lt 3)) { "crouches in time graded as faults, or fewer than 3 headshots ducked" } `
+         elseif ($style -eq "stand" -and ($v["clean"] -gt 0 -or $v["stood"] -ne $v["peeks"])) { "standing peeks must all be graded as stood" } `
+         elseif ($style -eq "stand" -and $cp["good"] -lt $cp["stand"] + 0.15) { "crouching won $([int](100 * $cp["good"]))% of peeks, standing $([int](100 * $cp["stand"]))%: expected at least 15 points more" } `
+         elseif ($style -eq "early" -and ($v["clean"] -gt 0 -or $v["early"] -lt 0.8 * $v["peeks"])) { "creeping out crouched must be graded too early" } else { "" }
+  Report "crouch peek: $style ($($v["peeks"]) peeks: $($v["kills"]) kills, $($v["clean"]) clean, $($v["ducked"]) ducked, faults $($v["stood"])/$($v["late"])/$($v["early"]))" ($why -eq "") $why $r
+}
+
+# ---- 3i. No enemy may appear while you reload (suggested on Discord). The Sheriff's 6 rounds force several reloads. ----
+foreach ($m in @("peek", "longtaps", "counterstrafe")) {
+  $extra = if ($m -eq "counterstrafe") { @("--movescript", "right:0-1.2,left:1.2-2.4,loop=2.4") } else { @() }
+  $r = Invoke-Godot "reload-$m" (@("--headless", "--fixed-fps", "120", "--quit-after", "6200", "--path", $Project, "--") + $sandbox +
+                     @("--mode", $m, "--gun", "Sheriff", "--simaim", "good", "--duration", "45", "--reload-check") + $extra)
+  $line = ($r.Text -split "`r?`n" | Where-Object { $_ -match '\[reload-check\]' } | Select-Object -Last 1)
+  $n = if ("$line" -match '(\d+) enemies, (\d+) reloads, (\d+) spawned') { @([int]$Matches[1], [int]$Matches[2], [int]$Matches[3]) } else { @(0, 0, -1) }
+  $why = if ($r.TimedOut) { "timed out after $TimeoutSec s" } elseif ($n[2] -lt 0) { "no result line" } `
+         elseif ($n[1] -lt 1) { "the simulated player never reloaded: proves nothing" } elseif ($n[2] -gt 0) { "$($n[2]) enemies appeared during a reload" } else { "" }
+  Report "no enemies while reloading: $m ($($n[0]) enemies, $($n[1]) reloads)" ($why -eq "") $why $r
 }
 
 # ---- 4. Smoke test: each drill runs 5 s with the simulated player, then its telemetry must load in the coach ----

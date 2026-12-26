@@ -12,6 +12,12 @@ public abstract class BotMode : TrainingMode
     public override string Category => "Valorant";
     public override bool InfiniteAmmo => false;   // real magazines + reloads
     public override bool InfiniteReserve => true;  // …that never run dry during a drill
+
+    /// <summary>Seconds between the end of your reload and the next enemy, in drills that send them one after another.</summary>
+    protected const float ReloadBeat = 0.3f;
+    /// <summary>The time left until the next enemy comes, held while you reload (Discord suggestion: "no enemies while
+    /// reloading"): he comes <see cref="ReloadBeat"/> s after the gun is ready again, or later if he wasn't due yet.</summary>
+    protected float AfterReload(float spawnIn) => G is GameSession { Gun.Reloading: true } ? Mathf.Max(spawnIn, ReloadBeat) : spawnIn;
     /// <summary>Skin finisher rule (skins3-contracts §3, VALORANT's): drills that emit <c>round_won</c> are round drills (the
     /// finisher plays on the kill of the last living enemy that wins the round), Deathmatch never plays one, and the
     /// one-bot-at-a-time drills are rep drills (none). The KillTracker promotes a rep drill to a round drill at its first
@@ -19,7 +25,7 @@ public abstract class BotMode : TrainingMode
     public override Game.Skins.KillDrill KillDrill => this switch
     {
         DeathmatchMode => Game.Skins.KillDrill.Deathmatch,
-        MapMode or OpAngleMode or StrafeDuelMode or SprayTransferMode or PeekDuelMode => Game.Skins.KillDrill.Round,
+        MapMode or OpAngleMode or CrouchPeekMode or StrafeDuelMode or SprayTransferMode or PeekDuelMode => Game.Skins.KillDrill.Round,
         _ => Game.Skins.KillDrill.Rep,
     };
 
@@ -115,7 +121,7 @@ public sealed class StrafeBotsMode : BotMode
     {
         if (bot == null || bot.Dead)
         {
-            respawnIn -= dt;
+            respawnIn = AfterReload(respawnIn) - dt;
             if (respawnIn <= 0) Spawn();
             return;
         }
@@ -219,6 +225,7 @@ public sealed class PeekMode : BotMode
         switch (st)
         {
             case St.Between:
+                waitFor = stateT + AfterReload(waitFor - stateT); // not while you reload
                 if (stateT >= waitFor) StartPeek();
                 break;
             case St.Out:
@@ -344,7 +351,7 @@ public sealed class OperatorMode : BotMode
 
     public override void Update(float dt)
     {
-        spawnIn -= dt;
+        spawnIn = AfterReload(spawnIn) - dt;
         if (spawnIn <= 0 && bots.Count < Difficulty.OperatorBots(Tier))
         {
             float side = Rng.Next(2) == 0 ? -1 : 1;

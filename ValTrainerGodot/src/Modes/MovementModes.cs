@@ -56,7 +56,7 @@ public sealed class CounterStrafeMode : MovementMode
         var m = G.Mover;
         if (bot == null)
         {
-            cooldown -= dt;
+            cooldown = AfterReload(cooldown) - dt;
             movingFor = m.Speed > m.RunMax * 0.8f ? movingFor + dt : Mathf.Max(0, movingFor - dt * 2);
             if (cooldown <= 0 && movingFor >= needMoving)
             {

@@ -73,7 +73,7 @@ public partial class GameSession : Node3D, IGame
     Hud hud = null!;
     CrosshairView crosshair = null!;
     public string BannerText = "";
-    public float BannerTime;
+    public float BannerTime, BannerLife = 1.4f;
     public Color BannerColor;
     /// <summary>The small crosshair-name plate under the crosshair after a switch (Hud.DrawXhairToast); not the big banner,
     /// which drills use for round events and which would cover the crosshair being judged.</summary>
@@ -109,7 +109,7 @@ public partial class GameSession : Node3D, IGame
         // spray drills: hold each spray past the tier's minimum, so it counts and shows the hit banner
         + (Mode is SprayControlMode spray && weaponDef is { Rps: > 0 } wd
             ? string.Create(System.Globalization.CultureInfo.InvariantCulture, $",burst={(spray.Required + 2) / wd.MaxRps:0.00}") : "");
-    static readonly HashSet<string> DemoHoldDrills = new() { "peek", "peek_mix", "peekduel", "operator", "jumppeek", "jigglepeek" };
+    static readonly HashSet<string> DemoHoldDrills = new() { "peek", "peek_mix", "peekduel", "operator", "jumppeek", "jigglepeek", "crouchpeek" };
 
     /// <summary>Counter-Strafe preview: strafe A / D, and when the bot shows, tap the opposite key (the counter-strafe the
     /// drill teaches) so the simulated player shoots standing still.</summary>
@@ -518,8 +518,8 @@ public partial class GameSession : Node3D, IGame
     /// <summary>The player's drill length (pause menu) for this run: 1 in routines (warm-up steps set their own length),
     /// demos and untimed drills.</summary>
     public float LengthShare => Demo || OnFinished != null || !Mode.Timed ? 1f : Main.I.Settings.DrillLengthShare;
-    /// <summary>This timed run is set shorter than the drill's own length by the player (practice: no bests).</summary>
-    public bool ShortRun => DurationOverride == null && LengthShare < 1f;
+    /// <summary>The player set this timed run shorter or longer than the drill's own length (practice: no bests).</summary>
+    public bool OffLength => DurationOverride == null && LengthShare != 1f;
     ValTrainer.Analysis.SimAim? Sim => Demo ? sim ??= new ValTrainer.Analysis.SimAim(DemoProfile, Mode.Key, Mode.SimKind, weaponDef) { UseAlt = true }
         : Main.I.Dev && SimProfile != null ? sim ??= new ValTrainer.Analysis.SimAim(SimProfile, Mode.Key, Mode.SimKind, weaponDef) { UseAlt = true } : null;
     bool simAltWas, spinWas;
@@ -582,6 +582,7 @@ public partial class GameSession : Node3D, IGame
         if (Gun != null && !Mode.Is2D) UpdateAds(dt); // aim / scope, raise and zoom (AdsSession.cs)
 
         Mode.Update(dt);
+        if (ReloadCheck && Gun != null && Gun.Reloading != reloadWas) { reloadWas = Gun.Reloading; if (reloadWas) reloadsSeen++; }
 
         if (Gun != null && !Mode.Is2D)
         {
@@ -856,6 +857,7 @@ public partial class GameSession : Node3D, IGame
         if (Demo) { Restart(); return; } // the preview loops: no results, no stats, no telemetry
         if (FreePlay) { freePlayLoop = true; Restart(); return; } // free play keeps going: no results, nothing saved
         State = St.Results;
+        if (ReloadCheck) GD.Print($"[reload-check] {Mode.Key}: {reloadSpawns} enemies, {reloadsSeen} reloads, {spawnsInReload} spawned during a reload");
         ResetTransientInput();
         SetWorldRunning(false);
         SkinResults(); // a finisher on the last kill plays out behind the results
@@ -878,8 +880,8 @@ public partial class GameSession : Node3D, IGame
         }
         catch (Exception ex) { GD.PushWarning($"Coach failed: {ex.Message}"); }
         bool adaptive = Mode.SupportsAdaptive && Adaptive != null;
-        // a real run (stats.json, PBs, stars, score challenges): kept, fixed tier, the drill's own full length or completed // RealRun: unlimited ammo is practice (no bests)
-        bool real = Progression.XpRules.RealRun(KeepInStats && !UnlimitedAmmo, adaptive, Mode.Timed, Mode.Duration, RunDuration);
+        // a real run (stats.json, PBs, stars, score challenges): kept, fixed tier, the drill's own full length or completed // RealRun: unlimited ammo and other lengths are practice (no bests)
+        bool real = Progression.XpRules.RealRun(KeepInStats && !UnlimitedAmmo && !OffLength, adaptive, Mode.Timed, Mode.Duration, RunDuration);
         if (adaptive)
         {
             // Lock-In calibration drills: the level held at the target hit rate (Threshold; the final level if too few trials).
@@ -954,8 +956,14 @@ public partial class GameSession : Node3D, IGame
     /// <summary>The bots this run spawned (may include freed ones: check IsInstanceValid). The minimap reads it.</summary>
     public IReadOnlyList<BotCharacter> SpawnedBots => spawnedBots;
 
+    /// <summary>Dev "--reload-check": counts enemies that spawned while the player was reloading (selftest.ps1).</summary>
+    static readonly bool ReloadCheck = CmdLine.Dev && CmdLine.Has("--reload-check");
+    int reloadSpawns, spawnsInReload, reloadsSeen;
+    bool reloadWas;
+
     public BotCharacter SpawnBot(Vector3 feet, bool crouched = false)
     {
+        if (ReloadCheck) { reloadSpawns++; if (Gun is { Reloading: true }) spawnsInReload++; }
         var b = BotCharacter.Create(Enemy, Main.I.Settings.Outlines);
         b.Crouched = crouched;
         b.SpawnTime = Now;
@@ -1047,7 +1055,7 @@ public partial class GameSession : Node3D, IGame
     {
         BannerText = text;
         BannerColor = color;
-        BannerTime = 1.4f;
+        BannerTime = BannerLife = text.Length > 56 ? 2.4f : 1.4f; // a tip needs time to read
     }
 
     /// <summary>The crosshair switcher in a drill (binds, pause-menu arrows): the next (+1) / previous (-1) crosshair of

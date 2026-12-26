@@ -94,7 +94,7 @@ public sealed class GridshotMode : TrainingMode
         return bestD;
     }
 
-    public override int Badge() => Difficulty.BadgeHigher(Score, Difficulty.GridshotBadges[Tier]);
+    public override int Badge() => Difficulty.BadgeHigher(FullLengthScore, Difficulty.GridshotBadges[Tier]);
 }
 
 /// <summary>One head-sized target at tier-dependent distance/angle; expires at higher tiers.</summary>
@@ -252,7 +252,7 @@ public sealed class SpidershotMode : TrainingMode
         return t;
     }
 
-    public override int Badge() => Difficulty.BadgeHigher(Score, Difficulty.SpiderBadges[Tier]);
+    public override int Badge() => Difficulty.BadgeHigher(FullLengthScore, Difficulty.SpiderBadges[Tier]);
 }
 
 /// <summary>Hold Mouse 1 on a target that A-D strafes like a player (no instant direction flips).</summary>
@@ -311,7 +311,7 @@ public sealed class TrackingMode : TrainingMode
     public override IEnumerable<(string Label, string Value)> ResultLines()
     {
         yield return (L.N("On target while firing"), $"{Accuracy * 100:0.0}%");
-        yield return (L.N("Time on target"), L.F($"{onTarget:0.0} s of {Duration:0} s"));
+        yield return (L.N("Time on target"), L.F($"{onTarget:0.0} s of {G.RunLength:0} s"));
     }
 
     public override int Badge()
