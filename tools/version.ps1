@@ -10,6 +10,8 @@
   -Bump / -Set also release the changelog (Keep a Changelog 1.1.0, CHANGELOG.md in the repo root):
   "## [Unreleased]" becomes "## [x.y.z] - YYYY-MM-DD", a fresh empty "## [Unreleased]" goes above it, and the
   compare links at the bottom ([Unreleased]: .../compare/vOLD...HEAD) are updated when present.
+  A prerelease (-Set 1.1.0-beta.1) leaves the changelog alone, so the final version's section has everything; its
+  -Notes are the [Unreleased] section.
 
 .EXAMPLE
   tools\version.ps1                      # prints 1.0.0
@@ -85,6 +87,10 @@ function Update-Changelog([string]$v, [string]$day) {
   }
   $text = Read-Text $Changelog
   $nl = if ($text.Contains("`r`n")) { "`r`n" } else { "`n" }
+  if ($v -match '^[^+]*-') {
+    Write-Host "CHANGELOG.md: $v is a prerelease; its notes stay under [Unreleased] until the final version"
+    return
+  }
   $ev = [regex]::Escape($v)
   if ([regex]::IsMatch($text, "(?m)^##\s+\[v?$ev\]")) {
     Write-Host "CHANGELOG.md already has a [$v] section; left unchanged"
@@ -127,6 +133,7 @@ function Get-Notes([string]$v) {
   $v = $v.Trim()
   if ($v -match '^[vV]\d') { $v = $v.Substring(1) }
   $h = [regex]::Match($text, "(?mi)^##\s+\[v?$([regex]::Escape($v))\][^\r\n]*\r?\n?")
+  if (-not $h.Success -and $v -match '^[^+]*-') { $h = [regex]::Match($text, '(?mi)^##\s+\[Unreleased\][^\r\n]*\r?\n?') }
   if (-not $h.Success) { throw "CHANGELOG.md has no section for $v" }
   $rest = $text.Substring($h.Index + $h.Length)
   $next = [regex]::Match($rest, '(?m)^(##\s|\[[^\]]+\]:\s)')

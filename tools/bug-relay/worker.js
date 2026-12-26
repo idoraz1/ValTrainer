@@ -25,6 +25,10 @@
 //   SUPPORTER_API                plain var, optional, the supporter server's ?discord endpoint (default below)
 //   SUPPORTER_ROLE_ID            plain var, optional, the role to give (default: the server's role named "Supporter")
 //   The bot needs Manage Roles, and its own role must sit above the Supporter role.
+//
+// Beta testers /beta-tester (everyone): a form -> a post in the private applications channel with Accept / Decline:
+//   BETA_ROLE_ID, BETA_CHANNEL_ID, BETA_APPLY_CHANNEL_ID   plain vars, optional (defaults below)
+//   Who keeps the role is checked weekly by .github/workflows/discord-beta-activity.yml (beta-activity.mjs).
 
 const MAX_BODY = 32 * 1024;          // bytes
 const HOUR_MS = 3600 * 1000;
@@ -337,6 +341,8 @@ async function handleInteraction(request, env, ctx) {
   let i;
   try { i = JSON.parse(new TextDecoder().decode(buf)); } catch { return bad('invalid JSON'); }
   if (i.type === 1) return json(200, { type: 1 });   // PING (Discord checks the endpoint with it)
+  const cid = String((i.data && i.data.custom_id) || '');
+  if ((i.type === 3 || i.type === 5) && cid.startsWith('beta:')) return betaInteraction(i, env, ctx, cid);
   if (i.type !== 2) return bad('unsupported interaction');
   // Only the moderator sees these answers (ephemeral).
   const say = (content) => json(200, { type: 4, data: { content, flags: 64, allowed_mentions: { parse: [] } } });
@@ -349,6 +355,11 @@ async function handleInteraction(request, env, ctx) {
     const work = giveSupporter(i, env, buf, sigHeaders);
     if (ctx && ctx.waitUntil) ctx.waitUntil(work); else await work;
     return json(200, { type: 5, data: { flags: 64 } });   // "thinking...", only they see it
+  }
+  if (name === 'beta-tester') {
+    if (!i.guild_id || !i.member) return say('Use this in the ValTrainer server.');
+    if ((i.member.roles || []).includes(betaIds(env).role)) return say(`You're already a beta tester. New versions are posted in <#${betaIds(env).channel}>.`);
+    return json(200, { type: 9, data: BETA_FORM });
   }
   if (name !== 'close' && name !== 'reopen') return say('Unknown command.');
   let perms = 0n;
@@ -478,8 +489,175 @@ async function giveSupporter(i, env, buf, sigHeaders) {
   }
 }
 
+// ---------- /beta-tester: apply, accept, keep the role ----------
+// The application post in the private channel is also the tester's record, so no database is needed. The state sits in
+// the embed's footer ("id 42 | accepted 1766700000 | report 1767000000") and the names in its author line
+// ("username / Display name"). beta-activity.mjs reads and updates the same record every week: keep both in step.
+// The Beta Tester role, #beta-testers and #beta-applications (ids aren't secret; the workflows use the same ones).
+const BETA_DEFAULTS = { role: '1586387568545767534', channel: '1586387828328112279', apply: '1586387932904956004' };
+const MANAGE_ROLES = 1n << 28n;
+const BETA_REAPPLY_DAYS = 14;        // after a "no"
+const DAY_S = 86400;
+const nowS = () => Math.floor(Date.now() / 1000);
+const numericId = (v, fallback) => (/^\d{5,25}$/.test(String(v || '')) ? String(v) : fallback);
+const betaIds = (env) => ({ role: numericId(env.BETA_ROLE_ID, BETA_DEFAULTS.role),
+  channel: numericId(env.BETA_CHANNEL_ID, BETA_DEFAULTS.channel), apply: numericId(env.BETA_APPLY_CHANNEL_ID, BETA_DEFAULTS.apply) });
+
+const betaField = (id, label, description, style, min, max, required) => ({ type: 18, label, description,
+  component: { type: 4, custom_id: id, style, max_length: max, required, ...(min ? { min_length: min } : {}) } });
+const BETA_FORM = {
+  custom_id: 'beta:form', title: 'Become a beta tester',
+  components: [
+    { type: 10, content: 'You get new versions early and tell us what works and what breaks. To keep the role, send about '
+      + '**1 report a month**.' },
+    betaField('plays', 'Your rank, and how often you play', 'VALORANT and ValTrainer, roughly.', 1, 2, 100, true),
+    betaField('test', 'What would you like to test?', 'Drills, maps, the coach, performance... whatever you use most.', 2, 10, 600, true),
+    betaField('pc', 'Your PC', 'Graphics card, screen resolution and Hz.', 1, 0, 150, false),
+  ],
+};
+
+const betaState = (msg) => {
+  const e = (msg && msg.embeds && msg.embeds[0]) || {};
+  const out = { names: String((e.author && e.author.name) || '').split(' / ') };
+  for (const part of String((e.footer && e.footer.text) || '').split(' | ')) {
+    const m = /^([a-z]+) (\d+)$/.exec(part.trim());
+    if (m) out[m[1]] = m[1] === 'id' ? m[2] : Number(m[2]);
+  }
+  return out;
+};
+const betaFooter = (st) => ({ text: ['id', 'applied', 'declined', 'accepted', 'report', 'reminded', 'ended']
+  .filter((k) => st[k]).map((k) => `${k} ${st[k]}`).join(' | ') });
+
+const botCall = (env, method, path, body, reason) => fetch(DISCORD_API + path, {
+  method,
+  headers: { authorization: `Bot ${env.DISCORD_BOT_TOKEN}`, 'content-type': 'application/json',
+    'user-agent': 'DiscordBot (https://github.com/idoraz1/ValTrainer, 1)',
+    ...(reason ? { 'x-audit-log-reason': encodeURIComponent(reason) } : {}) },
+  body: body === undefined ? undefined : JSON.stringify(body),
+});
+async function betaRecords(env) {
+  const all = [];
+  for (let page = 0, before = ''; page < 5; page++) {   // the newest 500 posts
+    const r = await botCall(env, 'GET', `/channels/${betaIds(env).apply}/messages?limit=100${before}`);
+    if (!r.ok) throw new Error(`reading the applications: HTTP ${r.status}`);
+    const got = await r.json();
+    all.push(...got);
+    if (got.length < 100) break;
+    before = `&before=${got[got.length - 1].id}`;
+  }
+  return all.map((msg) => ({ msg, st: betaState(msg) })).filter((x) => x.st.id);
+}
+
+async function betaInteraction(i, env, ctx, cid) {
+  const say = (content) => json(200, { type: 4, data: { content, flags: 64, allowed_mentions: { parse: [] } } });
+  if (!i.guild_id || !i.member) return say('Use this in the ValTrainer server.');
+  if (!env.DISCORD_BOT_TOKEN) return say("Applications aren't set up yet: the bot's token isn't set.");
+  const run = async (work, answer) => {
+    if (ctx && ctx.waitUntil) ctx.waitUntil(work); else await work;
+    return json(200, answer);
+  };
+  if (i.type === 5 && cid === 'beta:form') return run(betaApply(i, env), { type: 5, data: { flags: 64 } });
+  const m = /^beta:(ok|no):(\d+)$/.exec(cid);
+  if (i.type !== 3 || !m) return say('Unknown button.');
+  let perms = 0n;
+  try { perms = BigInt(i.member.permissions || '0'); } catch { /* not a number: no permissions */ }
+  if (!(perms & (MANAGE_ROLES | ADMINISTRATOR))) return say('Only admins (Manage Roles) can answer applications.');
+  return run(betaAnswer(i, env, m[1] === 'ok', m[2]), { type: 6 });   // the post is updated below
+}
+
+// The form was sent: one open application per person, then a post with Accept / Decline.
+async function betaApply(i, env) {
+  const hook = `${DISCORD_API}/webhooks/${i.application_id}/${i.token}/messages/@original`;
+  const answer = (content) => fetch(hook, { method: 'PATCH', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ content, allowed_mentions: { parse: [] } }) }).catch(() => {});
+  try {
+    const u = i.member.user, got = {};
+    for (const c of i.data.components || []) if (c.component && c.component.custom_id) got[c.component.custom_id] = String(c.component.value || '');
+    const mine = (await betaRecords(env)).filter((x) => x.st.id === u.id);
+    if (mine.some((x) => x.st.applied && !x.st.accepted && !x.st.declined)) return answer("You've already applied. You'll hear from us soon!");
+    const no = Math.max(0, ...mine.map((x) => x.st.declined || 0)) + BETA_REAPPLY_DAYS * DAY_S;
+    if (no > nowS()) return answer(`You can apply again <t:${no}:R>.`);
+    const fields = [['Rank / how often', got.plays], ['Wants to test', got.test], ['PC', got.pc]]
+      .map(([name, v]) => ({ name, value: trunc(clean(v || ''), 1024) })).filter((f) => f.value);
+    const names = [u.username, u.global_name].filter(Boolean).map((n) => stripControl(n).replace(/ \/ /g, ' ')).join(' / ');
+    const r = await botCall(env, 'POST', `/channels/${betaIds(env).apply}/messages`, {
+      content: `\uD83E\uDDEA <@${u.id}> wants to be a beta tester.`, allowed_mentions: { parse: [] },
+      embeds: [{ author: { name: trunc(names, 256) }, color: EMBED_COLOR, fields, footer: betaFooter({ id: u.id, applied: nowS() }) }],
+      components: [{ type: 1, components: [{ type: 2, style: 3, label: 'Accept', custom_id: `beta:ok:${u.id}` },
+        { type: 2, style: 2, label: 'Decline', custom_id: `beta:no:${u.id}` }] }],
+    });
+    if (!r.ok) throw new Error(`posting the application: HTTP ${r.status}`);
+    return answer("\u2705 Thanks, your application is in! You'll get a message here on Discord when it's answered.");
+  } catch (e) {
+    console.log(`beta application failed: ${e && e.message}`);
+    return answer('Something went wrong and your application was not sent. Please try again later.');
+  }
+}
+
+// A direct message; false when the person doesn't accept them.
+async function betaDm(env, user, content) {
+  const c = await botCall(env, 'POST', '/users/@me/channels', { recipient_id: user });
+  if (!c.ok) return false;
+  return (await botCall(env, 'POST', `/channels/${(await c.json()).id}/messages`, { content })).ok;
+}
+
+async function betaAnswer(i, env, accept, user) {
+  const hook = `${DISCORD_API}/webhooks/${i.application_id}/${i.token}`;
+  const send = (method, path, body) => fetch(hook + path, { method, headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ allowed_mentions: { parse: [] }, ...body }) });
+  const privately = (content) => send('POST', '', { content, flags: 64 }).catch(() => {});
+  try {
+    const ids = betaIds(env), st = betaState(i.message), embed = i.message.embeds[0], at = nowS();
+    if (st.id !== user || st.accepted || st.declined) return privately('This application was already answered.');
+    if (accept) {
+      const r = await botCall(env, 'PUT', `/guilds/${i.guild_id}/members/${user}/roles/${ids.role}`, undefined, 'Beta tester application accepted');
+      if (!r.ok) {
+        console.log(`beta role failed: HTTP ${r.status}`);
+        return privately(r.status === 404 ? 'They left the server, so the role was not given.'
+          : `Couldn't give the role (HTTP ${r.status}). The bot needs Manage Roles, and its role must be above Beta Tester.`);
+      }
+    }
+    const ed = await send('PATCH', '/messages/@original', {
+      content: `${accept ? '\u2705 **Accepted**' : '\uD83D\uDEAB **Declined**'}: <@${user}> \u00B7 by <@${i.member.user.id}> \u00B7 <t:${at}:D>`,
+      embeds: [{ ...embed, footer: betaFooter({ ...st, [accept ? 'accepted' : 'declined']: at }) }], components: [] });
+    if (!ed.ok) await privately(`Done, but this post couldn't be updated (HTTP ${ed.status}).`);
+    if (!accept) {
+      const told = await betaDm(env, user, 'Thanks for applying to test ValTrainer betas! We can\'t add you this time. '
+        + `You can apply again in ${BETA_REAPPLY_DAYS} days with /beta-tester.`);
+      if (!told) await privately("Declined. They don't accept direct messages, so they weren't told.");
+      return undefined;
+    }
+    const w = await botCall(env, 'POST', `/channels/${ids.channel}/messages`, { allowed_mentions: { users: [user] },
+      content: `\uD83E\uDDEA Welcome <@${user}>, you're a beta tester now!\n`
+        + '\u2022 New test versions are posted here, each with its own feedback thread.\n'
+        + '\u2022 Tell us what works and what breaks. About **1 report a month** keeps the role.\n'
+        + '\u2022 What counts: a post in #bug-reports or #suggestions, a report from the app with your Discord name in it, '
+        + 'or a comment in a feedback thread. "Tested it, all fine" counts too.' });
+    if (!w.ok) await privately(`They have the role, but the welcome message failed (HTTP ${w.status}). Can the bot write in <#${ids.channel}>?`);
+  } catch (e) {
+    console.log(`beta answer failed: ${e && e.message}`);
+    await privately('Something went wrong. Check whether they have the role, then try again.');
+  }
+  return undefined;
+}
+
+// A report sent from the app with a Discord name in it: note the time in that tester's record.
+const plainName = (s) => stripControl(String(s || '')).replace(/[\u200B@]/g, '').replace(/#\d{1,4}$/, '').trim().toLowerCase();
+async function betaCredit(env, contact) {
+  const name = plainName(contact);
+  if (!name || !env.DISCORD_BOT_TOKEN) return;
+  try {
+    for (const { msg, st } of await betaRecords(env)) {
+      if (!st.accepted || st.ended || !st.names.some((n) => plainName(n) === name)) continue;
+      const r = await botCall(env, 'PATCH', `/channels/${betaIds(env).apply}/messages/${msg.id}`,
+        { embeds: [{ ...msg.embeds[0], footer: betaFooter({ ...st, report: nowS() }) }], allowed_mentions: { parse: [] } });
+      if (!r.ok) console.log(`beta credit failed: HTTP ${r.status}`);
+    }
+  } catch (e) { console.log(`beta credit failed: ${e && e.message}`); }
+}
+
 // ---------- request handling ----------
-async function handleReport(request, env, kind = 'report') {
+async function handleReport(request, env, kind = 'report', ctx = undefined) {
   const client = request.headers.get('x-valtrainer-client') || '';
   if (!client.startsWith('ValTrainer/') || client.length > 64) return bad('missing or invalid client header');
   const type = (request.headers.get('content-type') || '').toLowerCase();
@@ -515,6 +693,8 @@ async function handleReport(request, env, kind = 'report') {
   const { payload, log } = idea ? { payload: buildIdeaPayload(report, env), log: '' } : buildPayload(report, env);
   const id = await postToDiscord(webhook, payload, log);
   if (id === null) return json(502, { ok: false, error: 'discord failed' });
+  const credit = betaCredit(env, idea ? report.idea.contact : report.rep.contact);   // never fails the report
+  if (ctx && ctx.waitUntil) ctx.waitUntil(credit); else await credit;
   return json(200, { ok: true, id });
 }
 
@@ -530,7 +710,7 @@ export default {
     if (m !== 'POST') return json(405, { ok: false, error: 'method not allowed' }, { allow: 'POST, OPTIONS' });
     try {
       if (pathname === '/interactions') return await handleInteraction(request, env, ctx);
-      return await handleReport(request, env, pathname === '/suggest' ? 'suggest' : 'report');
+      return await handleReport(request, env, pathname === '/suggest' ? 'suggest' : 'report', ctx);
     } catch (e) {
       console.log(`unexpected error: ${e && e.message}`);
       return json(500, { ok: false, error: 'internal error' });

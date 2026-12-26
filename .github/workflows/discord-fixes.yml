@@ -76,7 +76,8 @@ jobs:
           VERSION="${VERSION#v}"
           TAG="v$VERSION"
           URL="https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
-          PREV=$(git describe --tags --abbrev=0 "$TAG^" 2>/dev/null || true)
+          # Since the previous full release: betas in between (v1.30.0-beta.1) don't count, or their fixes would be missed.
+          PREV=$(git describe --tags --abbrev=0 --exclude '*-*' "$TAG^" 2>/dev/null || true)
           RANGE=$([ -n "$PREV" ] && echo "$PREV..$TAG" || echo "$TAG")
           # "fix:<id>" for bug reports (Fixes-Discord), "add:<id>" for suggestions (Adds-Discord).
           MSGS=$(git log "$RANGE" --format=%B)

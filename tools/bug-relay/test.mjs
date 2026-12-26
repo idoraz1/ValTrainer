@@ -397,6 +397,165 @@ calls = [];
 ir = await isend(await ireq(sup('me@x.com')), ie({ SUPPORTER_ROLE_ID: '777' }));
 check('supporter: SUPPORTER_ROLE_ID used when set', calls.some((c) => c.init.method === 'PUT' && c.url.endsWith('/roles/777')) && !calls.some((c) => c.url.endsWith('/roles')));
 
+// ---- beta testers: /beta-tester -> form -> Accept / Decline -> weekly check (beta-activity.mjs) ----
+const { run: betaRun, client: betaClient, decide, parseState } = await import('./beta-activity.mjs');
+const DAY = 86400, T0 = 1766700000;                                             // 2025-12-25
+const idAt = (t, n = 0) => String((BigInt(t * 1000 - 1420070400000) << 22n) + BigInt(n));   // a Discord id made at t
+const realNow = Date.now;
+let clock = T0;
+Date.now = () => clock * 1000;
+const B = { role: '9000001', channel: '9000002', apply: '9000003' };
+const be = (extra = {}) => ie({ BETA_ROLE_ID: B.role, BETA_CHANNEL_ID: B.channel, BETA_APPLY_CHANNEL_ID: B.apply, ...extra });
+const ADMIN = String(1n << 3n);
+// A small Discord: channels with messages, members with roles, forum posts, direct messages.
+let D;
+const reset = () => { D = { msgs: { [B.apply]: [], [B.channel]: [] }, members: { 42: [], 43: [], 44: [] }, dms: [], dmOpen: true,
+  active: [], archived: { 9000010: [], 9000011: [], [B.channel]: [] }, roleStatus: 204, seq: 0, readFails: false }; calls = []; };
+globalThis.fetch = async (url, init = {}) => {
+  url = String(url); calls.push({ url, init });
+  const m = init.method || 'GET', b = typeof init.body === 'string' ? JSON.parse(init.body) : null, path = url.replace('https://discord.com/api/v10', '');
+  let x;
+  if (url.startsWith('https://discord.test/')) return Response.json({ id: '111', channel_id: '222' });
+  if (D.readFails && m === 'GET') return new Response('{}', { status: 500 });
+  if ((x = /^\/channels\/(\w+)\/messages(\?.*)?$/.exec(path)) && m === 'GET') return Response.json([...(D.msgs[x[1]] || [])].reverse().slice(0, 100));
+  if ((x = /^\/channels\/(\w+)\/messages$/.exec(path)) && m === 'POST') {
+    if (x[1].startsWith('DM')) { if (!D.dmOpen) return new Response('{}', { status: 403 }); D.dms.push({ to: x[1].slice(2), ...b }); return Response.json({ id: '1' }); }
+    const msg = { id: idAt(clock, ++D.seq), author: { id: 'BOT' }, ...b }; D.msgs[x[1]].push(msg); return Response.json(msg);
+  }
+  if ((x = /^\/channels\/(\w+)\/messages\/(\d+)$/.exec(path)) && m === 'PATCH') { Object.assign(D.msgs[x[1]].find((q) => q.id === x[2]), b); return Response.json({}); }
+  if (path === '/users/@me/channels') return Response.json({ id: 'DM' + b.recipient_id });
+  if ((x = /^\/guilds\/G1\/members\/(\d+)\/roles\/(\d+)$/.exec(path))) {
+    if (D.roleStatus !== 204) return new Response('{}', { status: D.roleStatus });
+    D.members[x[1]] = m === 'PUT' ? [...new Set([...D.members[x[1]], x[2]])] : D.members[x[1]].filter((r) => r !== x[2]);
+    return new Response(null, { status: 204 });
+  }
+  if ((x = /^\/guilds\/G1\/members\/(\d+)$/.exec(path))) return D.members[x[1]] ? Response.json({ roles: D.members[x[1]] }) : new Response('{}', { status: 404 });
+  if (path === '/guilds/G1/threads/active') return Response.json({ threads: D.active });
+  if ((x = /^\/channels\/(\w+)\/threads\/archived/.exec(path))) return Response.json({ threads: D.archived[x[1]], has_more: false });
+  if (path.endsWith('/messages/@original') && m === 'PATCH' && D.clicked) { Object.assign(D.clicked, b); return Response.json({}); }
+  return new Response('{}', { status: 200 });
+};
+const who = (id, perms = NOBODY, roles = []) => ({ permissions: perms, roles, user: { id, username: `user${id}`, global_name: `Player ${id}` } });
+const base = { application_id: 'APP', token: 'ITOKEN', guild_id: 'G1', channel_id: 'C1' };
+const applyForm = (id, over = {}) => ({ type: 5, ...base, member: who(id), data: { custom_id: 'beta:form', components: [{ type: 10, id: 1 },
+  ...Object.entries({ plays: 'Gold 2, daily', test: 'The new maps and the coach', pc: 'RTX 3070, 1440p 165 Hz', ...over })
+    .map(([k, v]) => ({ type: 18, component: { type: 4, custom_id: k, value: v } }))] } });
+const click = (msg, how, member) => { D.clicked = msg; return { type: 3, ...base, message: structuredClone(msg), member,
+  data: { component_type: 2, custom_id: msg.components[0].components[how === 'ok' ? 0 : 1].custom_id } }; };
+const told = () => JSON.parse(calls.filter((c) => c.url.includes('/webhooks/APP/')).pop()?.init.body || '{}').content || '';
+const rec = (n = 0) => D.msgs[B.apply][n];
+
+reset();
+ir = await isend(await ireq({ type: 2, ...base, member: who('42'), data: { name: 'beta-tester' } }), be());
+check('beta: command opens the form', ir.j?.type === 9 && ir.j.data.custom_id === 'beta:form' && calls.length === 0, ir.txt);
+const inputs = ir.j.data.components.filter((c) => c.type === 18);
+check('beta: form fits Discord\'s limits', ir.j.data.title.length <= 45 && ir.j.data.components.length <= 5
+  && inputs.every((c) => c.label.length <= 45 && c.description.length <= 100 && c.component.max_length <= 1024));
+ir = await isend(await ireq({ type: 2, ...base, member: who('42', NOBODY, [B.role]), data: { name: 'beta-tester' } }), be());
+check('beta: already a tester -> told so', ir.j?.type === 4 && /already/.test(ir.j.data.content));
+ir = await isend(await ireq({ type: 2, ...base, guild_id: undefined, member: undefined, data: { name: 'beta-tester' } }), be());
+check('beta: in a DM -> refused', ir.j?.type === 4 && /server/.test(ir.j.data.content));
+
+ir = await isend(await ireq(applyForm('42', { test: 'maps @everyone [x](https://evil.test)' })), be());
+check('beta: application posted privately with two buttons', ir.j?.type === 5 && ir.j.data.flags === 64 && D.msgs[B.apply].length === 1
+  && rec().components[0].components.map((c) => c.custom_id).join() === 'beta:ok:42,beta:no:42', ir.txt);
+check('beta: nobody is pinged, text is defused', rec().allowed_mentions.parse.length === 0 && !JSON.stringify(rec().embeds).includes('@everyone') && !JSON.stringify(rec().embeds).includes('](http'));
+check('beta: applicant gets a thank-you', /application is in/.test(told()), told());
+await isend(await ireq(applyForm('42')), be());
+check('beta: second application while waiting -> refused', D.msgs[B.apply].length === 1 && /already applied/.test(told()), told());
+
+ir = await isend(await ireq(click(rec(), 'ok', who('43'))), be());
+check('beta: only admins can answer', ir.j?.type === 4 && /Only admins/.test(ir.j.data.content) && D.members[42].length === 0 && !parseState(rec()).accepted);
+D.roleStatus = 403;
+await isend(await ireq(click(rec(), 'ok', who('1', ADMIN))), be());
+check('beta: role refused by Discord -> says why, stays open', /Manage Roles/.test(told()) && !parseState(rec()).accepted && rec().components.length === 1, told());
+D.roleStatus = 204;
+ir = await isend(await ireq(click(rec(), 'ok', who('1', ADMIN))), be());
+check('beta: Accept gives the role and closes the application', ir.j?.type === 6 && D.members[42].includes(B.role) && rec().components.length === 0
+  && /Accepted/.test(rec().content) && parseState(rec()).accepted === T0 && parseState(rec()).id === '42', rec().content);
+check('beta: welcome in the testers channel pings only them', D.msgs[B.channel].length === 1 && D.msgs[B.channel][0].allowed_mentions.users.join() === '42');
+
+await isend(await ireq(applyForm('43')), be());
+await isend(await ireq(click(rec(1), 'no', who('1', ADMIN))), be());
+check('beta: Decline gives no role and tells them', D.members[43].length === 0 && /Declined/.test(rec(1).content) && D.dms.length === 1 && D.dms[0].to === '43');
+await isend(await ireq(applyForm('43')), be());
+check('beta: declined -> can apply again only after 14 days', D.msgs[B.apply].length === 2 && /apply again/.test(told()), told());
+clock = T0 + 15 * DAY;
+await isend(await ireq(applyForm('43')), be());
+check('beta: ...and then it works', D.msgs[B.apply].length === 3);
+await isend(await ireq(applyForm('44')), be()); D.dmOpen = false;
+await isend(await ireq(click(rec(3), 'no', who('1', ADMIN))), be());
+check('beta: Decline with closed DMs -> the admin is told', /weren't told/.test(told()), told());
+
+// reports from the app with their Discord name
+const credited = async (contact, path = '/report') => { const b = path === '/report' ? body({ report: { ...body().report, contact } })
+  : { schema: 1, app: { version: '1.29.0' }, idea: { title: 'An idea', what: 'Something new to try out', contact } };
+  await send(req(b, { path }), be({ DISCORD_SUGGEST_WEBHOOK_URL: FAKE_HOOK })); return parseState(rec()).report; };
+check('beta: a stranger\'s report credits nobody', !(await credited('someone_else')) && !(await credited('')));
+check('beta: app report with the username is credited', (await credited('@User42 ')) === clock && parseState(rec()).accepted === T0);
+clock += DAY;
+check('beta: suggestion with the display name is credited', (await credited('player 42', '/suggest')) === clock);
+D.readFails = true;
+check('beta: Discord down -> the report itself still goes through', (await send(req(body()), be())).status === 200);
+
+// the weekly check
+const cfg = { guild: 'G1', role: B.role, channel: B.channel, apply: B.apply, forums: ['9000010', '9000011'] };
+const out = [];
+const week = (now, dry = false) => { clock = now; return betaRun(betaClient('BOT-SECRET', globalThis.fetch, async () => {}), cfg, { now, dry, log: (l) => out.push(l) }); };
+check('decide: 29 days keep, 30 remind, 13 days later keep, 14 end', decide({ accepted: T0 }, 0, T0 + 29 * DAY) === 'keep' && decide({ accepted: T0 }, 0, T0 + 30 * DAY) === 'remind'
+  && decide({ accepted: T0, reminded: T0 + 30 * DAY }, 0, T0 + 43 * DAY) === 'keep' && decide({ accepted: T0, reminded: T0 + 30 * DAY }, 0, T0 + 44 * DAY) === 'end');
+check('decide: a report after the reminder keeps the role', decide({ accepted: T0, reminded: T0 + 30 * DAY }, T0 + 40 * DAY, T0 + 44 * DAY) === 'keep');
+const fresh = async (id = '42') => { reset(); clock = T0; await isend(await ireq(applyForm(id)), be()); await isend(await ireq(click(rec(), 'ok', who('1', ADMIN))), be()); D.clicked = null; };
+await fresh();
+let sum = await week(T0 + 20 * DAY);
+check('week: new tester left alone', sum.testers === 1 && !sum.reminded && !sum.ended && D.dms.length === 0);
+sum = await week(T0 + 31 * DAY, true);
+check('week: dry run changes nothing', sum.reminded === 1 && D.dms.length === 0 && !parseState(rec()).reminded);
+sum = await week(T0 + 31 * DAY);
+check('week: quiet for a month -> one reminder', sum.reminded === 1 && D.dms.length === 1 && parseState(rec()).reminded === T0 + 31 * DAY && D.members[42].includes(B.role));
+sum = await week(T0 + 38 * DAY);
+check('week: no second reminder', !sum.reminded && !sum.ended && D.dms.length === 1);
+D.active = [{ id: idAt(T0 + 40 * DAY), parent_id: '9000010', owner_id: '42' }];
+sum = await week(T0 + 45 * DAY);
+check('week: a bug report after the reminder keeps the role', sum.reported === 1 && !sum.ended && D.members[42].includes(B.role));
+D.active = [];
+sum = await week(T0 + 52 * DAY);
+check('week: still nothing 14+ days after the reminder -> role ends', sum.ended === 1 && !D.members[42].includes(B.role) && /Ended/.test(rec().content) && parseState(rec()).ended && D.dms.length === 2);
+sum = await week(T0 + 59 * DAY);
+check('week: an ended tester is not touched again', sum.testers === 0 && D.dms.length === 2);
+await isend(await ireq(applyForm('42')), be());
+check('week: ended -> can apply again at once', D.msgs[B.apply].some((q) => parseState(q).applied === clock && !parseState(q).accepted));
+
+await fresh();
+const fb = { id: idAt(T0 + 5 * DAY), parent_id: B.channel, owner_id: 'BOT', last_message_id: idAt(T0 + 25 * DAY), thread_metadata: { archive_timestamp: new Date((T0 + 27 * DAY) * 1000).toISOString() } };
+D.archived[B.channel] = [fb]; D.msgs[fb.id] = [{ id: idAt(T0 + 25 * DAY), author: { id: '42' }, content: '' }];
+sum = await week(T0 + 40 * DAY);
+check('week: a comment in a closed feedback thread counts', sum.reported === 1 && sum.reminded === 0);
+await fresh(); D.dmOpen = false;
+sum = await week(T0 + 31 * DAY);
+check('week: closed DMs -> reminded in the testers channel', sum.reminded === 1 && D.msgs[B.channel].some((q) => q.content.startsWith('<@42> Hey') && q.allowed_mentions.users[0] === '42'));
+await fresh(); D.members[42] = [];
+sum = await week(T0 + 5 * DAY);
+check('week: role taken away by hand -> record closed, no message', sum.gone === 1 && D.dms.length === 0 && /by hand/.test(rec().content));
+await fresh(); delete D.members[42];
+sum = await week(T0 + 5 * DAY);
+check('week: left the server -> record closed', sum.gone === 1 && /left the server/.test(rec().content));
+await fresh(); const before = JSON.stringify(D.msgs); D.readFails = true;
+let threw = false; try { await week(T0 + 60 * DAY); } catch { threw = true; }
+check('week: Discord unreadable -> stops, nobody loses the role', threw && D.members[42].includes(B.role) && JSON.stringify(D.msgs) === before && D.dms.length === 0);
+let tries = 0; const slow = betaClient('X', async () => (++tries < 3 ? Response.json({ retry_after: 0.01 }, { status: 429 }) : Response.json({ ok: 1 })), async () => {});
+check('week: waits and retries when Discord says slow down', (await slow('GET', '/x')).ok && tries === 3);
+check('week: the public log has only counts', out.length > 5 && out.every((l) => !/42|user|Player/.test(l.replace(/: \d+/g, ''))), out.at(-1));
+Date.now = realNow;
+
+const readText = async (rel) => (await import('node:fs')).readFileSync(new URL(rel, import.meta.url), 'utf8');
+const idsIn = (t, re) => [...t.matchAll(re)].map((m) => m[1]);
+const [wj, act, bld] = [await readText('./worker.js'), await readText('../../.github/workflows/discord-beta-activity.yml'), await readText('../../.github/workflows/discord-beta-build.yml')];
+const [dRole, dChannel, dApply] = /BETA_DEFAULTS = \{ role: '(\d{17,20})', channel: '(\d{17,20})', apply: '(\d{17,20})' \}/.exec(wj)?.slice(1) || [];
+check('beta: the same ids in the worker and both workflows', dRole && [act, bld].every((t) => idsIn(t, /BETA_ROLE_ID: '(\d+)'/g).join() === dRole
+  && idsIn(t, /BETA_CHANNEL_ID: '(\d+)'/g).join() === dChannel) && idsIn(act, /BETA_APPLY_CHANNEL_ID: '(\d+)'/g).join() === dApply);
+check('commands.json: every command is handled', JSON.parse(await readText('./commands.json')).every((c) => wj.includes(`'${c.name}'`)));
+
 check('worker.js is ASCII only (survives any copy / paste encoding)', ![...(await import('node:fs')).readFileSync(new URL('./worker.js', import.meta.url), 'utf8')].some((c) => c.charCodeAt(0) > 127));
 check('interactions: token never logged', !logs.some((l) => l.includes('BOT-SECRET') || l.includes('ITOKEN')));
 

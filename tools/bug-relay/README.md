@@ -180,6 +180,36 @@ Setup (once):
 5. Moderators need **Manage Posts** in the two forums (admins always can). Server Settings →
    Integrations → the bot → can limit the commands to roles or channels further.
 
+## Beta testers: /beta-tester
+
+Anyone in the server can type `/beta-tester`. A short form opens (rank and how often they play, what they want to test,
+their PC) and the application lands in the private **#beta-applications** with **Accept** and **Decline** buttons
+(admins / Manage Roles only):
+
+- **Accept** gives the **Beta Tester** role and welcomes them in the private **#beta-testers**.
+- **Decline** tells them in a direct message; they can apply again after 14 days.
+
+**Keeping the role: about one report a month.** Every Monday `.github/workflows/discord-beta-activity.yml` runs
+`beta-activity.mjs`: 30 days without a report brings a reminder (direct message, or a mention in #beta-testers if they don't
+accept those), and 14 days after the reminder without a report the role ends. They can apply again at once. A report is:
+
+- a post in #bug-reports or #suggestions,
+- a report or suggestion sent from the app with their Discord name in it (the Worker notes it when it arrives),
+- a message in a beta's feedback thread in #beta-testers ("tested it, all fine" counts).
+
+To change the numbers: `REMIND_DAYS` and `GRACE_DAYS` in `beta-activity.mjs`, `BETA_REAPPLY_DAYS` in `worker.js`.
+Someone you give the role to by hand has no application, so they are never reminded or removed. The accepted
+application posts are the records (their small footer line is the state): **don't delete them**, or that tester isn't
+checked any more. To see who would be reminded without doing it: Actions → "Discord - beta tester check" → Run workflow
+with "dry run" on (it only prints counts, because the logs are public).
+
+**Betas:** a release with a `-` (`1.30.0-beta.1`) is posted in #beta-testers by `discord-beta-build.yml`: it pings the role and
+opens a feedback thread. It isn't announced, not uploaded to itch.io or winget, and the app doesn't offer it to anyone.
+
+Needs: the bot's **Manage Roles** with its role above Beta Tester, both channels visible to the bot, and "Mention
+@everyone, @here, and All Roles" allowed for the bot in #beta-testers. The ids are in `worker.js` (`BETA_DEFAULTS`) and in
+both workflows; `test.mjs` checks that they match.
+
 ### 6. Test it
 
 Your Worker URL is shown on the Worker's overview page:

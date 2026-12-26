@@ -1,0 +1,42 @@
+name: Discord - beta tester check
+
+# Every Monday: who still sends about one report a month? After 30 days without one a beta tester gets a reminder, and 14
+# days after that the role ends (tools/bug-relay/beta-activity.mjs has the rules and what counts as a report). Testers
+# come from the /beta-tester applications accepted in the private applications channel; people who got the role by hand
+# are left alone. The logs of this public repository only show counts, never names or ids.
+# By hand: Actions → this workflow → Run workflow ("dry run" only counts, it changes nothing).
+# Needs the repository secret DISCORD_BOT_TOKEN and the bot's Manage Roles permission.
+on:
+  schedule:
+    - cron: "23 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: Dry run (only count, change nothing)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency: discord-beta-activity
+
+jobs:
+  check:
+    name: Check the beta testers
+    if: github.repository == 'idoraz1/ValTrainer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DRY_RUN: ${{ inputs.dry || false }}
+          GUILD_ID: '1558100125794967603'
+          BETA_ROLE_ID: '1586387568545767534'
+          BETA_CHANNEL_ID: '1586387828328112279'
+          BETA_APPLY_CHANNEL_ID: '1586387932904956004'
+          FORUM_IDS: '1558100984285102172,1558101066443137225'   # #bug-reports, #suggestions
+        run: node tools/bug-relay/beta-activity.mjs

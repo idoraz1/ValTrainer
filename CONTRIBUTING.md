@@ -267,7 +267,9 @@ version and the update check all read it. Change it only with `tools\version.ps1
 | **PATCH** (1.0.1) | Fixes and tuning | bug fixes, bot timing or difficulty tuning, performance, wording |
 
 Prereleases (`1.1.0-beta.1`, `1.1.0-rc.1`) are published as GitHub prereleases. The in-app update check ignores them, so
-only people who download them by hand get them.
+only people who download them by hand get them. They are posted to the beta testers on Discord instead of being announced
+(see [Beta testers](tools/bug-relay/README.md#beta-testers-beta-tester)). `tools\version.ps1 -Set 1.1.0-beta.1` leaves
+`CHANGELOG.md` alone: the notes stay under `## [Unreleased]` until the final version, which `-Bump minor` makes from the beta.
 
 ## The changelog rule
 

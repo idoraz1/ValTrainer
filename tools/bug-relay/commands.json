@@ -93,5 +93,13 @@
         "max_length": 254
       }
     ]
+  },
+  {
+    "name": "beta-tester",
+    "type": 1,
+    "description": "Apply to test new ValTrainer versions early (opens a short form)",
+    "contexts": [
+      0
+    ]
   }
 ]

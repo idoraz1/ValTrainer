@@ -1,0 +1,66 @@
+name: Discord - post a beta
+
+# Posts a prerelease (1.30.0-beta.1) in the private #beta-testers channel: pings the Beta Tester role, shows what's new and
+# the download, and opens a feedback thread under it (a message there counts as that tester's report, see
+# discord-beta-activity.yml). Called by release.yml for versions with a '-', and by hand (Actions → Run workflow).
+# Needs the repository secret DISCORD_BOT_TOKEN; without it the job is skipped.
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Beta version (x.y.z-beta.n, no leading v)
+        type: string
+        required: true
+    secrets:
+      DISCORD_BOT_TOKEN:
+        required: false
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Beta version (x.y.z-beta.n, no leading v)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    name: Post to beta-testers
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERSION: ${{ inputs.version }}
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      BETA_ROLE_ID: '1586387568545767534'
+      BETA_CHANNEL_ID: '1586387828328112279'
+    steps:
+      - name: Post the beta
+        run: |
+          set -euo pipefail
+          if [ -z "$DISCORD_BOT_TOKEN" ]; then echo "::notice::DISCORD_BOT_TOKEN isn't set: the beta isn't posted."; exit 0; fi
+          VERSION="${VERSION#v}"
+          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json body,url,isPrerelease > release.json
+          if [ "$(jq -r .isPrerelease release.json)" != "true" ]; then echo "::error::v$VERSION isn't a prerelease."; exit 1; fi
+          URL=$(jq -r .url release.json)
+          SETUP="https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/ValTrainer-$VERSION-Setup.exe"
+          # The release notes without the download footer (everything from the first '---' line on).
+          NOTES=$(jq -r .body release.json | awk '/^---[[:space:]]*$/ {exit} {print}' | sed -e 's/\r$//')
+          if [ ${#NOTES} -gt 3500 ]; then NOTES="${NOTES:0:3500}…"$'\n\n'"Full notes: $URL"; fi
+          jq -n --arg v "$VERSION" --arg url "$URL" --arg setup "$SETUP" --arg notes "$NOTES" --arg role "$BETA_ROLE_ID" '{
+            content: ("<@&" + $role + "> **ValTrainer " + $v + " is ready to test!**\nInstall it over your current version: your settings and stats stay. Write what works and what breaks in the thread below."),
+            allowed_mentions: { roles: [$role] },
+            embeds: [{ title: ("ValTrainer " + $v), url: $url, description: $notes, color: 16729685,
+              fields: [{ name: "Download", value: ("[Setup.exe](" + $setup + ") · [Portable .zip and notes](" + $url + ")") },
+                { name: "Going back", value: "Install the current version from [valtrainer.dev](https://valtrainer.dev) over it." }] }]
+          }' > payload.json
+          API=https://discord.com/api/v10
+          H=(-H "Authorization: Bot $DISCORD_BOT_TOKEN" -H "User-Agent: DiscordBot (https://github.com/$GITHUB_REPOSITORY, 1)" -H "Content-Type: application/json")
+          code=$(curl -sS -o out.json -w '%{http_code}' -X POST "${H[@]}" --data @payload.json "$API/channels/$BETA_CHANNEL_ID/messages")
+          if [ "$code" != "200" ]; then echo "::error::Posting the beta failed (HTTP $code): $(jq -r '.message // empty' out.json)"; exit 1; fi
+          MSG=$(jq -r .id out.json)
+          code=$(curl -sS -o out.json -w '%{http_code}' -X POST "${H[@]}" --data "$(jq -cn --arg n "$VERSION feedback" '{name: $n, auto_archive_duration: 10080}')" \
+            "$API/channels/$BETA_CHANNEL_ID/messages/$MSG/threads")
+          if [ "$code" != "201" ]; then echo "::error::Opening the feedback thread failed (HTTP $code): $(jq -r '.message // empty' out.json)"; exit 1; fi
+          echo "Posted $VERSION to the beta testers."

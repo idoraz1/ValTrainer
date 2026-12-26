@@ -1,6 +1,6 @@
 name: Discord - register mod commands
 
-# Registers the moderator slash commands /close and /reopen (tools/bug-relay/commands.json) in the ValTrainer Discord
+# Registers the slash commands (/close, /reopen, /supporter, /beta-tester: tools/bug-relay/commands.json) in the ValTrainer Discord
 # server, as the bug-tracker bot's application. Run it by hand once, and again after changing commands.json
 # (Actions → this workflow → Run workflow). Discord itself sends the commands to the Cloudflare Worker
 # (tools/bug-relay, POST /interactions: set as the app's "Interactions Endpoint URL"), which does the work.
