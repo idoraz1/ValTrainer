@@ -592,6 +592,7 @@ public partial class GameSession : Node3D, IGame
             fireHeld = hold;
         }
         Mode.TickBanner(dt);
+        WallbangLive(); // dev only (WallbangCheck.cs)
 
         if (Mode.Movement && !Player.Dead) MovePlayer(dt); // dead = waiting to respawn (no moving or shooting)
 
@@ -797,7 +798,9 @@ public partial class GameSession : Node3D, IGame
         Mode.LastShotIgnored = false;
         var eye = View.Eye;
         var origin = from ?? eye;
-        float wall = Collision.FirstHit(origin, dir, solid, out int wi);
+        bulletPath = Wallbang.Trace(origin, dir, solid, weaponDef?.Penetration ?? Penetration.Medium);
+        float wall = bulletPath.Stop;
+        int wi = bulletPath.StopBox;
         float reach = maxRange > 0f ? Mathf.Min(wall, maxRange) : wall;
         BulletWallDist = reach;
         float hitMode;
@@ -832,6 +835,12 @@ public partial class GameSession : Node3D, IGame
             else Effects.Tracer(muzzle, origin + dir * end, skinTracer); // null = factory colour
         }
         if (hitMode < reach && hitMode < 80f && Mode is not BotMode) Effects.BodyHit(origin + dir * hitMode, Enemy, false);
+        foreach (var w in bulletPath.Walls) // a hole where it went in and one where it came out, no sparks: that wall can be shot through
+        {
+            if (w.In >= end) break;
+            if (w.In > 0.05f) Effects.Pierce(origin + dir * w.In, solid[w.InBox].NormalAt(origin + dir * w.In), PierceDust(w.InBox));
+            if (w.Out < end) Effects.Pierce(origin + dir * w.Out, solid[w.OutBox].NormalAt(origin + dir * w.Out), PierceDust(w.OutBox));
+        }
         var wallNormal = Vector3.Zero;
         if (wall < hitMode && wall < 80f && wall <= reach)
         {
@@ -843,6 +852,14 @@ public partial class GameSession : Node3D, IGame
         if (record) replay?.PlayerShot(Now, Telemetry.Shots.Count - 1, origin + dir * end, wallNormal);
         return (hitMode, wall);
     }
+
+    /// <summary>Dust colour of a wall that was shot through.</summary>
+    Color PierceDust(int box) => solid[box].Mat switch
+    {
+        WallMat.Wood => new Color(0.62f, 0.46f, 0.3f),
+        WallMat.Metal => new Color(0.55f, 0.57f, 0.6f),
+        _ => new Color(0.82f, 0.79f, 0.73f),
+    };
 
     void MovePlayer(float dt)
     {
@@ -1139,7 +1156,9 @@ public partial class GameSession : Node3D, IGame
     public float? TrialSens { get; set; }
     public float CurrentSens => TrialSens ?? Main.I.Sens;
     public ValTrainer.Valorant.CrosshairSettings? TrialCrosshair { get; set; }
-    /// <summary>Distance to the first wall along the bullet currently being processed.</summary>
+    /// <summary>Distance to the wall that stops the bullet currently being processed.</summary>
     public float BulletWallDist { get; private set; } = float.PositiveInfinity;
+    BulletPath bulletPath = new();
+    public float BulletDamageMul(float dist) => bulletPath.MulAt(dist);
     public string MapKey => Main.I.MapKey;
 }

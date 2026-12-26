@@ -5,28 +5,33 @@ namespace ValTrainer.Game;
 /// <summary>Axis-aligned box in world meters (map blockouts are made of these).</summary>
 public readonly record struct Box(Vector3 Min, Vector3 Max)
 {
+    /// <summary>What it is made of, for bullets only (<see cref="Wallbang"/>). Not set = stops every bullet.</summary>
+    public WallMat Mat { get; init; }
     public Vector3 Center => (Min + Max) * 0.5f;
     public Vector3 Size => Max - Min;
 
     /// <summary>Slab ray test. Returns distance along a normalized direction, or +inf.</summary>
-    public float Ray(Vector3 o, Vector3 d)
+    public float Ray(Vector3 o, Vector3 d) => Span(o, d, out float a, out _) ? a : float.PositiveInfinity;
+
+    /// <summary>Where a ray enters and leaves the box (0 = it starts inside); false = it misses.</summary>
+    public bool Span(Vector3 o, Vector3 d, out float tmin, out float tmax)
     {
-        float tmin = 0f, tmax = float.PositiveInfinity;
+        tmin = 0f; tmax = float.PositiveInfinity;
         for (int a = 0; a < 3; a++)
         {
             float oa = o[a], da = d[a], lo = Min[a], hi = Max[a];
             if (Mathf.Abs(da) < 1e-8f)
             {
-                if (oa < lo || oa > hi) return float.PositiveInfinity;
+                if (oa < lo || oa > hi) return false;
                 continue;
             }
             float inv = 1f / da, t1 = (lo - oa) * inv, t2 = (hi - oa) * inv;
             if (t1 > t2) (t1, t2) = (t2, t1);
             tmin = Mathf.Max(tmin, t1);
             tmax = Mathf.Min(tmax, t2);
-            if (tmin > tmax) return float.PositiveInfinity;
+            if (tmin > tmax) return false;
         }
-        return tmin;
+        return true;
     }
 
     /// <summary>Outward normal of the face a point on the surface lies on.</summary>

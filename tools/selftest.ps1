@@ -166,6 +166,14 @@ $why = if ($r.Code -ne 0) { "exit code $($r.Code) ($res) " + ($fail -join "; ") 
 $detail = if ($res -match '\((.+)\)') { " ($($Matches[1]))" } else { "" }
 Report "weapon check$detail" ($why -eq "") $why $r
 
+# ---- 3a2. Shooting through walls: the material, thickness and damage rules, and thousands of shots on every map ----
+$r = Invoke-Godot "wallbang-check" (@("--headless", "--path", $Project, "--") + $sandbox + @("--wallbang-check"))
+$res = ($r.Text -split "`r?`n" | Where-Object { $_ -match '\[wallbang-check\] RESULT:' } | Select-Object -Last 1)
+$fail = @($r.Text -split "`r?`n" | Where-Object { $_ -match '\[wallbang-check\] FAIL ' })
+$why = if ($r.Code -ne 0) { "exit code $($r.Code) ($res) " + ($fail -join "; ") } elseif ($res -notmatch 'RESULT: PASS') { "no PASS result" } else { "" }
+$detail = if ($res -match '\((.+)\)') { " ($($Matches[1]))" } else { "" }
+Report "wallbang check$detail" ($why -eq "") $why $r
+
 # ---- 3b. Drill previews: every drill's live demo (menu + agent drills) plays a few seconds, nothing is saved ----
 $r = Invoke-Godot "preview-check" (@("--headless", "--fixed-fps", "60", "--path", $Project, "--") + $sandbox + @("--preview-check", "--preview-check-secs", "6"))
 $res = ($r.Text -split "`r?`n" | Where-Object { $_ -match '\[preview-check\] RESULT:' } | Select-Object -Last 1)

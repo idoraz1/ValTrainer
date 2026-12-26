@@ -230,6 +230,12 @@ public partial class Main : Node
             GetTree().Quit(WeaponCheck.Run());
             return;
         }
+        if (WallbangCheck.Requested)
+        {
+            // Dev self-test (works with --headless): the wall penetration rules, and thousands of shots on every map.
+            GetTree().Quit(WallbangCheck.Run());
+            return;
+        }
         if (Dev && args.Contains("--clutch-sites"))
         {
             // Dev self-test (works with --headless): 1v3 Clutch's positions on every map; exit code = maps that fail.

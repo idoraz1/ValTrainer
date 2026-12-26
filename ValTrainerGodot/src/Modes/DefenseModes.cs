@@ -540,7 +540,7 @@ public sealed partial class AnchorMode : MapMode
         {
             // Vulnerable: your bullets do double damage.
             var w = G.Weapon ?? Weapons.Vandal;
-            hit.Hp -= (int)Mathf.Round(w.Damage((int)zone, dist));
+            hit.Hp -= (int)Mathf.Round(w.Damage((int)zone, dist) * G.BulletDamageMul(dist));
             if (hit.Dead) { killed = true; hit.Die(d); G.OnPlayerKill(Game.Skins.KillInfo.For(G, hit, zone, dist)); RegisterKill(hit.SpawnTime, zone == HitZone.Head); }
         }
         Score += zone == HitZone.Head ? 50 : 15;

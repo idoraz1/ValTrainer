@@ -172,6 +172,15 @@ public partial class FxWorld : Node3D
         Flash(pos + normal * 0.03f, new Color(1f, 0.7f, 0.4f), R(0.1f, 0.16f), 1f);
     }
 
+    /// <summary>A wall the bullet went through: its hole and a puff of dust, without the sparks and flash of a stopped one.</summary>
+    public void Pierce(Vector3 pos, Vector3 normal, Color surface)
+    {
+        normal = normal.LengthSquared() > 1e-6f ? normal.Normalized() : Vector3.Up;
+        Hole(pos, normal);
+        Burst(dust[nDust], new Transform3D(Around(normal), pos + normal * 0.01f), surface, 1f, 0.4f, 0.5f, 0.1f); // small: it must not hide the enemy behind it
+        nDust = (nDust + 1) % dust.Count;
+    }
+
     /// <summary>Only the bullet-hole decal of an impact (skin Bullet FX draw their own sparks and flash).</summary>
     public void Hole(Vector3 pos, Vector3 normal)
     {

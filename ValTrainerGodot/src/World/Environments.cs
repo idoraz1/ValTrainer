@@ -59,8 +59,7 @@ public static class Environments
         SurfaceLib.Lite = quality == 0;
         Target.RoomBody = null; // maps keep the standard target look
         var root = new Node3D { Name = map.Key };
-        var solid = new List<Box>();
-        foreach (var b in map.Boxes) solid.Add(b.Bounds);
+        var solid = new List<Box>(map.Solid);
 
         var th = Themes.For(map);
         var wb = new WorldBuilder(th, root, solid, map.Key.Aggregate(17, (h, ch) => h * 31 + ch) & 0xffff); // stable across runs

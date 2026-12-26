@@ -11,6 +11,8 @@ public sealed record MapPalette(Color Floor, Color Wall, Color Trim, Color Cover
 
 public sealed record BoxDef(Vector3 Min, Vector3 Max, Surf Surf = Surf.Wall)
 {
+    /// <summary>What it is made of for bullets, when that isn't what its texture says (see <see cref="MapSpot.MatOf"/>).</summary>
+    public WallMat? Mat { get; init; }
     public Box Bounds => new(Min, Max);
 }
 
@@ -58,7 +60,26 @@ public sealed class MapSpot
     public float? VoidBelow { get; init; }
 
     Box[]? solid;
-    public IReadOnlyList<Box> Solid => solid ??= Boxes.Select(b => b.Bounds).ToArray();
+    /// <summary>The map's collision, each box with its bullet material.</summary>
+    public IReadOnlyList<Box> Solid
+    {
+        get
+        {
+            if (solid != null) return solid;
+            var look = World.Themes.For(this);
+            return solid = Boxes.Select(b => b.Bounds with { Mat = MatOf(b, look) }).ToArray();
+        }
+    }
+
+    /// <summary>A box's bullet material: its own <see cref="BoxDef.Mat"/>, else what its texture on this map looks like, so
+    /// wooden crates act like wood and containers like metal. Floors and platforms stop every bullet.</summary>
+    public static WallMat MatOf(BoxDef b, World.Theme look) => b.Mat ?? b.Surf switch
+    {
+        Surf.Cover => Wallbang.Of(look.Cover.Tex),
+        Surf.Trim => Wallbang.Of(look.Trim.Tex),
+        Surf.Wall => Wallbang.Of(look.Wall.Tex),
+        _ => WallMat.Solid,
+    };
 
     /// <summary>Converting Unreal's left-handed coordinates mirrors the layout; flip X back so sides match the game.</summary>
     public MapSpot Mirrored()

@@ -33,7 +33,7 @@ public abstract class BotMode : TrainingMode
     protected BotCharacter? ShootBots(IEnumerable<BotCharacter> bots, Vector3 o, Vector3 d, out HitZone zone, out bool killed, out float dist, float maxDist = float.PositiveInfinity)
     {
         zone = HitZone.None; killed = false; dist = float.PositiveInfinity;
-        maxDist = Mathf.Min(maxDist, G.BulletWallDist); // walls stop bullets
+        maxDist = Mathf.Min(maxDist, G.BulletWallDist); // the wall that stops this bullet
         BotCharacter? best = null;
         foreach (var b in bots)
         {
@@ -46,7 +46,7 @@ public abstract class BotMode : TrainingMode
         if (zone == HitZone.Head) HeadHits++;
         LastShotZone = zone;
         var w = G.Weapon ?? Weapons.Vandal;
-        best.Hp -= (int)Mathf.Round(w.Damage((int)zone, dist));
+        best.Hp -= (int)Mathf.Round(w.Damage((int)zone, dist) * G.BulletDamageMul(dist));
         best.OnHit(zone);
         Game.Fx.Effects.BodyHit(o + d * dist, G.Enemy, zone == HitZone.Head);
         G.Sound(zone == HitZone.Head ? "head" : "body", zone == HitZone.Head ? 1f : 0.8f);
@@ -87,8 +87,8 @@ public abstract class BotMode : TrainingMode
         return best;
     }
 
-    /// <summary>Distance to the first wall along the ray (bullets don't go through cover).</summary>
-    protected float Wall(Vector3 o, Vector3 d) => Collision.FirstHit(o, d, G.Solid);
+    /// <summary>Distance to the wall that stops the bullet being processed (<see cref="IGame.BulletWallDist"/>).</summary>
+    protected float Wall(Vector3 o, Vector3 d) => G.BulletWallDist;
 }
 
 /// <summary>Range-style strafing bots; they leave if you take too long (tier lifetime).</summary>

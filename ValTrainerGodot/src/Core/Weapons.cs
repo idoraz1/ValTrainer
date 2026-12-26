@@ -26,7 +26,7 @@ public enum WeaponClass { Sidearm, SMG, Shotgun, Rifle, Sniper, Heavy }
 /// (weapons-1.18.md calls ZoomBurst "Burst" and Zoom "Ads".)</summary>
 public enum AltFireKind { None, Zoom, Scope, ZoomBurst, Shotgun, AirBurst }
 
-/// <summary>Wall penetration tier (display only: ValTrainer has no wallbangs).</summary>
+/// <summary>Wall penetration tier: which walls the gun shoots through on the maps (Game/Wallbang.cs).</summary>
 public enum Penetration { Low, Medium, High }
 
 /// <summary>
@@ -84,7 +84,7 @@ public sealed record WeaponDef(
     public WeaponClass Class { get; init; } = WeaponClass.Rifle;
     /// <summary>Credits (display only). Chamber's guns: 0.</summary>
     public int Cost { get; init; }
-    /// <summary>Wall penetration (display only).</summary>
+    /// <summary>Wall penetration tier (see Game/Wallbang.cs).</summary>
     public Penetration Penetration { get; init; } = Penetration.Medium;
 
     // ---------------- scope / aim (used) ----------------

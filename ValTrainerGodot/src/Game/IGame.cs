@@ -94,8 +94,11 @@ public interface IGame : IBotWorld
     IReadOnlyList<SmokeVolume> Smokes { get; }
     void AddSmoke(SmokeVolume smoke);
     void ClearSmokes();
-    /// <summary>Distance to the first wall along the bullet being processed (walls stop bullets).</summary>
+    /// <summary>Distance to the wall that stops the bullet being processed: the first one, or a later one when the gun
+    /// shoots through it (<see cref="Wallbang"/>).</summary>
     float BulletWallDist { get; }
+    /// <summary>Share of the bullet's damage left at this distance (below 1 behind a wall it went through).</summary>
+    float BulletDamageMul(float dist);
     /// <summary>Sensitivity override for this session (sens finder trials); null = the player's sens.</summary>
     float? TrialSens { get; set; }
     /// <summary>The sensitivity currently applied to mouse look.</summary>
