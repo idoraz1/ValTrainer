@@ -530,7 +530,7 @@ public partial class Main : Node
     public override void _ExitTree()
     {
         L.WriteMissing(); // dev --i18n-missing <file>
-        if (I == this) Log.Info(BugReport.CleanExit);
+        if (I == this) { Warm3D.Closing(); Log.Info(BugReport.CleanExit); }
     }
 
     public override void _Notification(int what)

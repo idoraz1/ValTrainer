@@ -1,3 +1,4 @@
+using System.IO;
 using Godot;
 using ValTrainer.Core;
 using ValTrainer.Game;
@@ -15,6 +16,9 @@ namespace ValTrainer.UI;
 /// <para><see cref="Preload"/> reads the files on worker threads while the rest of startup runs. <see cref="Run"/> then plays
 /// two drills for a few frames in a small hidden viewport (set up like the preview's), one with enemies and one with
 /// targets, so everything they need is made and compiled. Any problem here is logged and startup goes on.</para>
+/// <para>If the graphics driver crashes in here, the app must still open next time: a small file marks the warm-up as running
+/// (<see cref="Marker"/>), and while one is left from this version on this renderer it is skipped. 3D then starts with the
+/// first preview or drill, as it did before 1.29.</para>
 /// <para>Dev runs skip it (drill tests start straight away) unless <c>--warm3d</c> is given.</para>
 /// </summary>
 public static class Warm3D
@@ -24,6 +28,27 @@ public static class Warm3D
     static readonly List<Resource> keep = new();
 
     static bool Wanted => DisplayServer.GetName() != "headless" && (!CmdLine.Has("--dev") || CmdLine.Has("--warm3d"));
+
+    static string MarkerPath => Path.Combine(Paths.DataDir, "3d-startup.txt");
+    static string Marker => $"{AppInfo.Version} {RendererGuard.Current}";
+    static bool running;
+
+    static bool CrashedBefore()
+    {
+        try { return File.Exists(MarkerPath) && File.ReadAllText(MarkerPath).Trim() == Marker; }
+        catch { return false; }
+    }
+
+    static void Mark(bool on)
+    {
+        running = on;
+        if (!Main.I.SavesData) return;
+        try { if (on) File.WriteAllText(MarkerPath, Marker); else File.Delete(MarkerPath); }
+        catch (Exception e) { Log.Error($"[warm3d] marker: {e.Message}"); }
+    }
+
+    /// <summary>The app closes normally: a warm-up cut short by that is not a crash.</summary>
+    public static void Closing() { if (running) Mark(false); }
 
     /// <summary>Starts reading the files the first drill needs, on worker threads.</summary>
     public static void Preload()
@@ -42,6 +67,13 @@ public static class Warm3D
     public static void Run(Main main, Action<float> progress, Action<Action> afterFrame, Action next)
     {
         if (!Wanted) { next(); return; }
+        if (CrashedBefore())
+        {
+            Log.Info("[warm3d] skipped: it didn't finish the last time on this renderer");
+            next();
+            return;
+        }
+        Mark(true);
         var clock = System.Diagnostics.Stopwatch.StartNew();
         SubViewport? vp = null;
         GameSession? demo = null;
@@ -100,6 +132,7 @@ public static class Warm3D
                 if (ModeRegistry.Find("clutch1v3")?.Invoke().Prepare is { } prepare) Task.Run(prepare);
             }
             catch (Exception e) { Log.Error($"[warm3d] {e.Message}"); }
+            Mark(false);
             Log.Info($"[warm3d] ready in {clock.ElapsedMilliseconds} ms");
             next();
         }
