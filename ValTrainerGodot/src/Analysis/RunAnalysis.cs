@@ -16,12 +16,12 @@ static class RunAnalysis
     static readonly HashSet<string> SpawnBotModes = new() { "strafebots", "counterstrafe", "switch", "strafeduel" };
     static readonly HashSet<string> SeenBotModes = new()
     {
-        "peek", "peekduel", "siteclear", "deathmatch", "longtaps", "sheriff", "jumppeek", "jigglepeek", "peek_mix",
+        "peek", "peekduel", "siteclear", "deathmatch", "longtaps", "sheriff", "jumppeek", "jigglepeek", "crouchpeek", "peek_mix",
         "flashpeek", "recon", "smokeexec", "mobility", "chamber", "postplant", "retake", "anchor", "sound",
     };
     static readonly HashSet<string> MovementModes = new()
     {
-        "counterstrafe", "strafeduel", "peekduel","siteclear", "flashmap", "deathmatch", "jumppeek", "jigglepeek", "strafejump",
+        "counterstrafe", "strafeduel", "peekduel","siteclear", "flashmap", "deathmatch", "jumppeek", "jigglepeek", "crouchpeek", "strafejump",
         "flashpeek", "recon", "smokeexec", "mobility", "chamber", "postplant", "retake", "anchor", "sound",
     };
 
@@ -1013,10 +1013,10 @@ static class RunAnalysis
 
     /// <summary>Sightings that count for the vertical crosshair error only: the bot appears where you can't pre-aim
     /// (Peek Practice's pillars, Flash Dodge's turn-away, …) or the drill announces the angle (Peek Duel: a bot holding
-    /// the corner you swing; Jiggle Peek: an Operator holding the angle you bait; Recon: enemies revealed through walls),
+    /// the corner you swing; Jiggle Peek / Crouch Peek: an enemy holding the angle you swing; Recon: enemies revealed through walls),
     /// where a small error says nothing about placement in a match (v1.19; a Gold 2 measured 2.2–2.7° there).</summary>
     static bool HorizExcluded(string mode) => Base(mode) is "peek" or "flashmap" or "longtaps" or "sheriff" or "peek_mix" or "sound"
-        or "peekduel" or "jigglepeek" or "recon";
+        or "peekduel" or "jigglepeek" or "crouchpeek" or "recon";
 
     /// <summary>Drills whose instructions ask for the movement habit the profile rates ("tap the opposite key to stop",
     /// "counter-strafe and hit first"): their counter-strafe / moving-shot shares measure following the instruction, not

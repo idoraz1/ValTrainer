@@ -123,7 +123,7 @@ change VALORANT either: you set the new sensitivity yourself in VALORANT's setti
 | Aim | Gridshot, Head Flicks, Spidershot, Strafe Tracking, Microshot (tiny corrections), Microshot Dense (two small heads close together), Target Switch (three strafing agents), Pop-up Reflex (heads that vanish in a split second) |
 | VALORANT | Strafe Bots, Peek Practice, Operator, Sheriff One-Taps, Long-range Taps (30–50 m Vandal taps with a recoil-reset ring) |
 | Recoil | **Vandal Spray / Phantom Spray**: spray a standing agent and keep it on the body. A spray chart after every spray shows your bullets against the target and the raw pattern, with coaching ("pull down more", "counter the drift right"). Distance and the required spray length scale with the tier. **Spray Transfer**: kill every agent in one continuous spray. |
-| Movement | Counter-Strafe, Strafe Duels (a bot that strafes and stop-shoots like a player), Peek Duels (the bot shoots back), Mixed Peeks (hold an angle against baits and real peeks), Jump Peek (spot an Operator mid-jump, graded on every landing), Jiggle Peek (bait the Op, punish during his bolt), **Strafe Jump**: cross a gap a rifler is holding at full speed, graded on how long he saw you, the speed you kept and your landing |
+| Movement | Counter-Strafe, Strafe Duels (a bot that strafes and stop-shoots like a player), Peek Duels (the bot shoots back), Mixed Peeks (hold an angle against baits and real peeks), Jump Peek (spot an Operator mid-jump, graded on every landing), Jiggle Peek (bait the Op, punish during his bolt), **Crouch Peek** (swing out, crouch under the headshot he has lined up, then stop and kill him), **Strafe Jump**: cross a gap a rifler is holding at full speed, graded on how long he saw you, the speed you kept and your landing |
 | Map | Site Clear, Deathmatch, Post-Plant (hold while defenders retake and defuse), Retake (clear and defuse before the spike blows), Site Anchor (hold a site alone against an execute) on Abyss, Ascent, Bind, Breeze, Corrode, Haven, Icebox, Lotus, Split, Summit and Sunset |
 | Utility | Flash Dodge (Phoenix, Breach, KAY/O, Skye, Yoru, Vyse, Gekko, using VALORANT's on-screen blind rule and per-agent timings and sounds), Sound Lock (pre-aim from footsteps) |
 | Agents | The **Agents** screen covers all 30 agents (Hush included): signature drills with the agent's own abilities (Flash & Peek, Recon & Clear, Smoke Execute, Mobility Entry, Site Anchor setups, Chamber Guns), drills for their role, and an agent Lock-In |
@@ -189,8 +189,8 @@ Real-time Godot Forward+ rendering:
 - Animated enemy agents with VALORANT-style outlines and red fresnel; walls hide both.
 - A first-person viewmodel for every gun (gloved hands, recoil, sway, reload, bolt cycle, inspect) that never clips into
   walls, with ValTrainer's own gun skins (cosmetic only).
-- Room themes for the aim and movement rooms (Settings → Graphics → Room theme): DARK and DEFAULT are free, six more
-  unlock as you level up. The maps keep their own look.
+- Room themes for the aim and movement rooms (Settings → Graphics → Room theme): DEFAULT, DARK and CLEAN (flat
+  walls and sky, no lines or scenery) are free, six more unlock as you level up. The maps keep their own look.
 - Muzzle flash, tracers, bullet-hole decals and per-agent flash effects.
 
 | Preset | FPS on a Quadro P2000 / GTX 1050 at 1080p |

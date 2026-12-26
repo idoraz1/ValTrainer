@@ -63,18 +63,27 @@ public sealed class GapHolderBrain
     public int ShotsFired { get; private set; }
     /// <summary>Raised after every shot: hit, zone, damage.</summary>
     public event Action<bool, HitZone, float>? Fired;
+    /// <summary>Crouch Peek: seconds before his aim follows a change of your height. He pre-aims head height, so until then
+    /// his shots go where your head was (at <see cref="HeldPoint"/>'s height before he saw you). 0 = he tracks your height
+    /// like the rest of you (<see cref="GapSkill.Lag"/>).</summary>
+    public float HeightLag;
+    /// <summary>How much of the usual aim-settle time his first shot needs (Fitts' law from the held point): 1 = all of it,
+    /// lower for someone pre-aiming the exact spot you come out of.</summary>
+    public float SettleMul = 1f;
+    /// <summary>The last bullet: where it left his gun and its direction.</summary>
+    public (Vector3 O, Vector3 D) LastRay { get; private set; }
 
-    float fireAt, lastSeenAt = -99f, alertUntil = -99f;
+    float fireAt, lastSeenAt = -99f, alertUntil = -99f, engagedAt = -99f;
     int burst;
     PlayerHitbox.Part target;
 
     readonly record struct Sample(float T, Vector3 Eye, float Yaw, bool Air);
     readonly List<Sample> hist = new(128);
 
-    public GapHolderBrain(BotCharacter body, int tier, Random rng)
+    public GapHolderBrain(BotCharacter body, int tier, Random rng, GapSkill? skill = null)
     {
         Body = body;
-        Skill = GapSkill.For(tier);
+        Skill = skill ?? GapSkill.For(tier);
         human = Difficulty.Get(tier).Bot;
         this.rng = rng;
     }
@@ -132,8 +141,8 @@ public sealed class GapHolderBrain
                 float amp = Mathf.RadToDeg(Mathf.Acos(Mathf.Clamp((HeldPoint - Eye).Normalized().Dot((p - Eye).Normalized()), -1, 1)));
                 float w = Mathf.RadToDeg(2f * Mathf.Atan(0.2f / dist));
                 float settle = amp <= w / 2 ? 0 : human.MsPerBit * Mathf.Log(amp / w + 1f) / Mathf.Log(2f) / 1000f;
-                fireAt = now + react + settle;
-                lastSeenAt = now;
+                fireAt = now + react + settle * SettleMul;
+                lastSeenAt = engagedAt = now;
                 burst = 0;
                 State = St.Engaging;
                 break;
@@ -169,6 +178,12 @@ public sealed class GapHolderBrain
         var p0 = PlayerHitbox.PartAt(target, s0.Eye, s0.Yaw);
         var vel = s.T - s0.T > 0.005f ? (p - p0) / (s.T - s0.T) : Vector3.Zero;
         var aim = p + vel * (lag * Skill.Predict);
+        if (HeightLag > 0)
+        {
+            var h = At(now - HeightLag);
+            aim.Y = h.T <= engagedAt ? HeldPoint.Y : PlayerHitbox.PartAt(target, h.Eye, h.Yaw).Y;
+            vel.Y = 0; // a drop he hasn't seen yet doesn't shake his aim either
+        }
         var dir = (aim - Eye).Normalized();
         float dist = Mathf.Max(1f, (aim - Eye).Length());
         // How fast you cross his view (deg/s): the motion across his line of sight.
@@ -180,6 +195,7 @@ public sealed class GapHolderBrain
         float sdY = s.Air ? sd * Skill.AirMul : sd;
         dir = (dir + right * Mathf.Tan(Mathf.DegToRad(Gauss(0, sd))) + up * Mathf.Tan(Mathf.DegToRad(Gauss(0, sdY)))).Normalized();
 
+        LastRay = (Eye, dir);
         float wall = Collision.FirstHit(Eye, dir, g.Solid);
         var zone = PlayerHitbox.Ray(g.View.Eye, g.Mover.EyeHeight, g.View.Yaw, Eye, dir, out float bodyDist);
         bool hit = zone != HitZone.None && bodyDist < wall;

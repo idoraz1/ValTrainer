@@ -245,6 +245,7 @@ public static class AgentRoutines
     {
         "peekduel" => L.N("Wide swing, stop, shoot first, then get back behind cover."),
         "jigglepeek" => L.N("Short shoulder peeks to bait the shot, then punish the miss."),
+        "crouchpeek" => L.N("Swing out, crouch the moment you show, stop and shoot before he aims down."),
         "jumppeek" => L.N("Jump out to see the angle and land back safe. Don't take the fight in the air."),
         "strafejump" => L.N("Full speed from cover across the gap; keep the key down through the landing."),
         "switch" => L.N("Kill, then snap straight to the next target. Don't watch the body drop."),
@@ -311,6 +312,7 @@ public static class AgentRoutines
         "strafejump" => L.N("CROSS"),
         "clutch1v3" => L.N("1V3"),
         "jigglepeek" => L.N("JIGGLE"),
+        "crouchpeek" => L.N("CROUCH"),
         "postplant" => AgentDrills.Arg(key) == "viper" ? L.N("PIT") : L.N("POST"),
         "retake" => L.N("RETAKE"),
         "sound" => L.N("SOUND"),

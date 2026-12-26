@@ -313,7 +313,9 @@ public abstract class OpAngleMode : MovementMode
     protected const float CornerX = 0f;
     const float WallH = 4.5f;
 
-    public override IEnumerable<Box> ExtraSolids => new[]
+    public override IEnumerable<Box> ExtraSolids => CornerArena;
+    /// <summary>The corner, your pocket behind it and the lane (also Crouch Peek's room).</summary>
+    internal static readonly Box[] CornerArena =
     {
         new Box(new Vector3(-12, 0, -1.6f), new Vector3(CornerX, WallH, -0.2f)),        // the corner you peek
         new Box(new Vector3(-3, 0, -0.2f), new Vector3(-2.5f, WallH, 3.5f)),             // pocket, west

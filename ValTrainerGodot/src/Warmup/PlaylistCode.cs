@@ -49,6 +49,7 @@ public static class PlaylistCode
         "postplant:viper",
         // append new drills below this line, never above
         "clutch1v3", // 67 (v1.28)
+        "crouchpeek", // 68 (v1.29)
     };
 
     static int IndexOf(string key) => Array.FindIndex(Table, t => t.Equals(key, StringComparison.OrdinalIgnoreCase));

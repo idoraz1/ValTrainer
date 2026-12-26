@@ -33,6 +33,7 @@ public static class ModeRegistry
         () => new LongTapsMode(),
         () => new JumpPeekMode(),
         () => new JigglePeekMode(),
+        () => new CrouchPeekMode(), // v1.29 (suggested on Discord)
         () => new StrafeJumpMode(), // v1.23 (suggested on Discord)
         () => new PeekMixMode(),
         () => new PostPlantMode(),
