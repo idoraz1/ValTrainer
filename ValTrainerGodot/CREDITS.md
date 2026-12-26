@@ -23,6 +23,8 @@ They are not third-party CC0 assets and contain no Riot / VALORANT models or art
 The character `.gltf` files in `assets/characters/` are derivative merges of the above: outfit plus base-character head, eyes, brows and hair. Ranger textures were downscaled to 2K.
 
 ## Textures and HDRIs: Poly Haven (<https://polyhaven.com>)
+
+The map models in `assets/maps/` are our own; their surfaces use Poly Haven textures (CC0) and pictures painted by our own scripts.
 | asset | author(s) |
 |---|---|
 | Plastered Wall 02 | Charlotte Baglioni |

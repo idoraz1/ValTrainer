@@ -12,7 +12,7 @@ namespace ValTrainer.World;
 /// <c>--roomtheme key</c> builds the training rooms with that theme even if it is locked (<see cref="RoomThemes"/>),
 /// <c>--envtweak a,b</c> toggles for profiling / inspection: noshadow, hardshadow, noglow, nofog, noaerial, noadj, noaa,
 /// msaa2, smaa, noaniso, mipbias, nosky, noreflect, ambcolor, aces, filmic, flat (untextured), fulllite, nodecor,
-/// nobots, nossao, nosdfgi, sdfgilow, novfog, shafts, nossr, nograde (maps without their film look), gradeab (with --envperf: film look off / on every 2 s), flashtest (needs --envcam).
+/// nobots, nossao, nosdfgi, sdfgilow, novfog, shafts, nossr, nograde (maps without their film look), boxes (a modelled map as its collision boxes), palebrick (Ascent's red brick walls lighter), gradeab (with --envperf: film look off / on every 2 s), flashtest (needs --envcam).
 /// </summary>
 public static class EnvDev
 {

@@ -58,6 +58,8 @@ public sealed class MapSpot
     /// <summary>Maps with open edges over a void (Abyss): the walkable floor is raised far above the ground plane, and
     /// landing below this feet height means you fell off the map, which kills (see GameSession.FellIntoVoid). Null = no void.</summary>
     public float? VoidBelow { get; init; }
+    /// <summary>The map's own model with baked light; null = the look is built from <see cref="Boxes"/>.</summary>
+    public World.BakedMap? Baked { get; init; }
 
     Box[]? solid;
     /// <summary>The map's collision, each box with its bullet material.</summary>

@@ -16,6 +16,8 @@ public sealed record Theme
     public string Hdri { get; init; } = Hdris.Kloofendal;
     /// <summary>Sky yaw (degrees). The sun follows the HDRI's sun so shadows match the sky.</summary>
     public float SkyYaw { get; init; }
+    /// <summary>Direction to the sun, for maps whose light was baked with it (<see cref="BakedMap"/>). Null = where the sky's sun is.</summary>
+    public Vector3? SunDir { get; init; }
     public Color SkyTint { get; init; } = Colors.White;
     public float SkySaturation { get; init; } = 1.1f;
     public float SkyEnergy { get; init; } = 1f;

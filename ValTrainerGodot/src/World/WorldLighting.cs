@@ -78,7 +78,7 @@ public static class WorldLighting
 
         // The sun sits where the panorama's sun is, after the sky rotation. A plain room's light comes from almost straight
         // above: the high walls would otherwise throw a long shadow edge across the floor.
-        var sunDir = th.Plain ? new Vector3(0.1f, 1f, 0.14f).Normalized() : (new Basis(Vector3.Up, yaw).Inverse() * Hdris.Sun(th.Hdri)).Normalized();
+        var sunDir = th.Plain ? new Vector3(0.1f, 1f, 0.14f).Normalized() : th.SunDir ?? (new Basis(Vector3.Up, yaw).Inverse() * Hdris.Sun(th.Hdri)).Normalized();
         var sun = new DirectionalLight3D
         {
             Name = "Sun",
@@ -193,8 +193,8 @@ public static class WorldLighting
         env.SsilIntensity = 0.8f;
         RenderingServer.EnvironmentSetSsilQuality(RenderingServer.EnvironmentSsilQuality.Medium, true, 0.5f, 2, 50f, 300f);
 
-        env.SdfgiEnabled = q >= 3;
-        if (q >= 3)
+        env.SdfgiEnabled = q >= 3 && th.SunDir == null; // a baked map has its bounce light already
+        if (env.SdfgiEnabled)
         {
             env.SdfgiUseOcclusion = true;
             env.SdfgiReadSkyLight = true;

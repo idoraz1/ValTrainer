@@ -13,6 +13,7 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ### Changed
 - The maps have a warmer look: dark corners are easier to read, and sunlit walls are a little warmer against cooler shade. It costs no measurable FPS.
+- Ascent A Site is rebuilt as a real little town: houses, balconies, crates, plants and warm light instead of plain boxes. Every Ascent drill plays on it. Runs you recorded on the old Ascent can't be replayed in Rewind any more; your scores stay.
 
 ## [1.29.0] - 2026-12-26
 

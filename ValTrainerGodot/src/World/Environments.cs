@@ -55,6 +55,14 @@ public static class Environments
 
     public static Built BuildMap(MapSpot map, int quality)
     {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var built = MakeMap(map, quality);
+        if (EnvDev.Perf) GD.Print($"[env] {map.Key} built in {clock.ElapsedMilliseconds} ms");
+        return built;
+    }
+
+    static Built MakeMap(MapSpot map, int quality)
+    {
         quality = Quality(quality);
         SurfaceLib.Lite = quality == 0;
         Target.RoomBody = null; // maps keep the standard target look
@@ -62,6 +70,14 @@ public static class Environments
         var solid = new List<Box>(map.Solid);
 
         var th = Themes.For(map);
+        if (map.Baked is { } baked && !EnvDev.Has("boxes"))
+        {
+            baked.Build(root, quality);
+            ValTrainer.Game.Fx.FlashOrb.Prewarm(root, map.StartFeet + new Vector3(0, -1.2f, -4f));
+            var play = map.Enemies.Select(e => e.Feet).Append(map.StartFeet).Concat(map.RetakeEntries).Aggregate(new Aabb(map.Choke, Vector3.Zero), (a, p) => a.Expand(p));
+            Finish(root, baked.Adapt(th), quality, play.Grow(6f), map: true);
+            return new Built(root, solid);
+        }
         var wb = new WorldBuilder(th, root, solid, map.Key.Aggregate(17, (h, ch) => h * 31 + ch) & 0xffff); // stable across runs
         foreach (var e in map.Enemies) wb.Avoid(e.Feet);
         foreach (var f in map.Flashes) { wb.Avoid(f.Pop); wb.Avoid(f.From); }
