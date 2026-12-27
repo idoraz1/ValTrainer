@@ -160,7 +160,7 @@ public partial class ReplayStage : Node3D
             case 5:
                 camRig = new Node3D { Name = "CameraRig" };
                 AddChild(camRig);
-                cam = new Camera3D { Name = "ReplayCamera", Fov = PlayerView.HipHFov, KeepAspect = Camera3D.KeepAspectEnum.Width, Near = 0.03f, Far = 400f, Current = true };
+                cam = new Camera3D { Name = "ReplayCamera", Fov = PlayerView.HipHFov, KeepAspect = Camera3D.KeepAspectEnum.Width, Near = 0.03f, Far = map?.Baked?.Far ?? 400f, Current = true };
                 camRig.AddChild(cam); // public Camera is set once Built (the UI projects overlays through it)
                 SetWeapon(WeaponAt(pendingT));
                 SetStage(L.N("Preparing effects…"), 0.94f);

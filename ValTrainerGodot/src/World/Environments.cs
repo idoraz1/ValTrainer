@@ -16,7 +16,8 @@ public static class Environments
     public const float RangeHalfWidth = 40f, RangeBack = 12f, RangeFront = -80f;
     const float RangeWallHeight = 16f;
 
-    public sealed record Built(Node3D Root, List<Box> Solid);
+    /// <summary>A finished world: its look, its collision and how far the camera has to see.</summary>
+    public sealed record Built(Node3D Root, List<Box> Solid, float Far = 400f);
 
     static int Quality(int requested) => EnvDev.Quality(requested);
 
@@ -75,8 +76,8 @@ public static class Environments
             baked.Build(root, quality);
             ValTrainer.Game.Fx.FlashOrb.Prewarm(root, map.StartFeet + new Vector3(0, -1.2f, -4f));
             var play = map.Enemies.Select(e => e.Feet).Append(map.StartFeet).Concat(map.RetakeEntries).Aggregate(new Aabb(map.Choke, Vector3.Zero), (a, p) => a.Expand(p));
-            Finish(root, baked.Adapt(th), quality, play.Grow(6f), map: true);
-            return new Built(root, solid);
+            Finish(root, baked.Adapt(th), quality, play.Grow(6f), map: true, baked.Far);
+            return new Built(root, solid, baked.Far);
         }
         var wb = new WorldBuilder(th, root, solid, map.Key.Aggregate(17, (h, ch) => h * 31 + ch) & 0xffff); // stable across runs
         foreach (var e in map.Enemies) wb.Avoid(e.Feet);
@@ -104,9 +105,9 @@ public static class Environments
         return new Built(root, solid);
     }
 
-    static void Finish(Node3D root, Theme th, int quality, Aabb bounds, bool map = false)
+    static void Finish(Node3D root, Theme th, int quality, Aabb bounds, bool map = false, float far = 400f)
     {
         WorldLighting.Build(root, th, quality, bounds, EnvDev.SkyYaw, map);
-        if (EnvDev.Perf || EnvDev.Cam != null) root.AddChild(new EnvPerfProbe { Quality = quality, Log = EnvDev.Perf, Cam = EnvDev.Cam });
+        if (EnvDev.Perf || EnvDev.Cam != null) root.AddChild(new EnvPerfProbe { Quality = quality, Log = EnvDev.Perf, Cam = EnvDev.Cam, Far = far });
     }
 }

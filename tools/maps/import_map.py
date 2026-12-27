@@ -14,10 +14,12 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "ValT
 OUT = os.path.join(ROOT, "assets", "maps", KEY); SHARED = os.path.join(ROOT, "assets", "maps", "shared")
 CELL = 20.0
 # The game's ground plane is 0, so the lowest floor is at 0 or above. Ascent: the Wine corner lies 1 m under A Main.
-# Bind: B Long goes down to 1.5 m under the site.
-ORIGIN = {"ascent": (55.0, 3.0, -111.0), "bind": (36.0, 1.5, -42.0)}[KEY]
+# Bind: B Long goes down to 1.5 m under the site. Haven: C Lobby and the Garage lie 1 m under the site.
+ORIGIN = {"ascent": (55.0, 3.0, -111.0), "bind": (36.0, 1.5, -42.0), "haven": (32.0, 1.0, -18.5)}[KEY]
 # Colour changes for ValTrainer: enemies have a red outline, so the red brick behind Heaven and Hell is made light.
 RECOLOUR = {"ascent": {"brick": (1.35, 2.1, 2.4)}}.get(KEY, {})
+# Haven's mountains stand up to 1.3 km away and the camera usually sees 400 m; on the other maps the walls hide what is farther.
+FAR = {"haven": " Far = 1350f,"}.get(KEY, "")
 COARSE = 0.1            # uneven ground made of many thin steps is joined to steps of this height
 os.makedirs(OUT, exist_ok=True); os.makedirs(SHARED, exist_ok=True)
 org = np.array(ORIGIN)
@@ -204,7 +206,7 @@ public static partial class BakedMaps
     {{
         Key = "{KEY}", Light = "{light}", LightRange = {num(lm["range"])},
         Sun = new Vector3({", ".join(num(c) for c in lk["sun"])}), SunPower = {num(lm["sun"])}, SunColor = new Vector3({", ".join(num(c) for c in lk["sunColor"])}),
-        Fog = new Vector3({", ".join(num(c) for c in lk["fog"])}), FogDensity = {num(lk["fogDensity"])},
+        Fog = new Vector3({", ".join(num(c) for c in lk["fog"])}), FogDensity = {round(float(lk["fogDensity"]), 5):g}f,{FAR}
         Materials = new BakedMaterial[]
         {{
 {chr(10).join(rows)}

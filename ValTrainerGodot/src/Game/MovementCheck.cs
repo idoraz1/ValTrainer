@@ -282,7 +282,7 @@ public static class MovementCheck
     }
 
     /// <summary>The 1 m steps of the maps are one plain jump each: on Ascent the edge of A Site and the boxes on site up to
-    /// Heaven, on Bind the Hookah window, in from the site and out to it.</summary>
+    /// Heaven, on Bind the Hookah window, in from the site and out to it, on Haven Plat and C Window from the Garage.</summary>
     static void MapJumps()
     {
         string map = "ascent";
@@ -301,6 +301,17 @@ public static class MovementCheck
         r.Feet = new Vector3(3, 1.5f, -4); r.M.Place(ref r.Feet, r.World);
         Hop("the box under the window", Key.S, 3.5f);
         Hop("the window sill from the box", Key.A, 4.5f, Key.S);
+
+        map = "haven";
+        r = new Rig(MapSpots.All.First(m => m.Key == map).Solid.ToList(), new Vector3(-19, 1, 8));
+        Hop("the step to Plat", Key.S, 2);
+        Hop("Plat from its step", Key.D, 3);
+        r.Feet = new Vector3(-6, 0, -28); r.M.Place(ref r.Feet, r.World);
+        Hop("the box under C Window", Key.A, 1);
+        Hop("the upper box under C Window", Key.A, 2);
+        Hop("the sill of C Window", Key.A, 3);
+        r.Hold(Key.A); r.Step(60); r.Release(Key.A); r.Step(60);
+        Check("haven: through C Window into its hall", r.M.Grounded && Mathf.Abs(r.Feet.Y - 2) < 0.01f && r.Feet.X < -10.3f, $"at ({F(r.Feet.X, "0.0")}, {F(r.Feet.Y, "0.00")}, {F(r.Feet.Z, "0.0")})");
 
         // Attackers get to the spike's spots on every map (on Bind only by the jump out of the window).
         foreach (var m in MapSpots.All)

@@ -24,6 +24,8 @@ public sealed class BakedMap
     public required float FogDensity { get; init; }
     public required BakedMaterial[] Materials { get; init; }
     public required BoxDef[] Boxes { get; init; }
+    /// <summary>How far the camera sees: farther than usual when the map has mountains around it.</summary>
+    public float Far { get; init; } = 400f;
 
     /// <summary>The bake is brighter than the light the rest of the app is tuned to (enemies, guns, exposure): sun and baked
     /// light are scaled together, so their balance stays as baked.</summary>
@@ -69,6 +71,8 @@ public sealed class BakedMap
                 if (looks.TryGetValue(part.Mesh.SurfaceGetMaterial(i)?.ResourceName ?? "", out var look)) part.SetSurfaceOverrideMaterial(i, look);
                 else GD.PushWarning($"[world] {Key}: no material for {part.Name}");
             part.GIMode = GeometryInstance3D.GIModeEnum.Disabled;
+            // "_99_99" = what stands over 90 m away (tools/maps/import_map.py): its shadow never falls on the map.
+            if (part.Name.ToString().EndsWith("_99_99", StringComparison.Ordinal)) part.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
         }
         root.AddChild(world);
     }

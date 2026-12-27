@@ -14,6 +14,7 @@ public partial class EnvPerfProbe : Node
     public int Quality;
     public bool Log;
     public float[]? Cam;
+    public float Far = 400f;
     double t, gpu, cpu, age;
     int frames;
     Camera3D? cam;
@@ -28,7 +29,7 @@ public partial class EnvPerfProbe : Node
         age += delta;
         if (Cam is { Length: >= 5 } && age > 0.3 && cam == null)
         {
-            cam = new Camera3D { Fov = 103f, KeepAspect = Camera3D.KeepAspectEnum.Width, Near = 0.03f, Far = 400f };
+            cam = new Camera3D { Fov = 103f, KeepAspect = Camera3D.KeepAspectEnum.Width, Near = 0.03f, Far = Far };
             GetParent().AddChild(cam);
             cam.GlobalPosition = new Vector3(Cam[0], Cam[1], Cam[2]);
             cam.GlobalRotationDegrees = new Vector3(Cam[4], -Cam[3], 0);

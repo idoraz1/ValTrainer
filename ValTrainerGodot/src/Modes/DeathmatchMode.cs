@@ -498,7 +498,7 @@ public sealed partial class DeathmatchMode : MapMode
         var body = bots[camBot].Body!;
         if (botCam == null)
         {
-            botCam = new Camera3D { Fov = 85f, KeepAspect = Camera3D.KeepAspectEnum.Width, Near = 0.05f, Far = 400f };
+            botCam = new Camera3D { Fov = 85f, KeepAspect = Camera3D.KeepAspectEnum.Width, Near = 0.05f, Far = MapSpot.Baked?.Far ?? 400f };
             G.World.AddChild(botCam);
         }
         var fwd = DeathmatchSpawns.YawDir(body.FacingYaw);

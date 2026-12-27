@@ -334,7 +334,7 @@ public partial class GameSession : Node3D, IGame
         if (Mode is BotMode) BotCharacter.Prewarm(World, Enemy, Main.I.Settings.Outlines, Mode.StartFeet + new Vector3(0, -3f, -4f));
         Mark("enemies");
 
-        cam = new Camera3D { Fov = PlayerView.HipHFov, KeepAspect = Camera3D.KeepAspectEnum.Width, Near = 0.03f, Far = 400f, Current = true };
+        cam = new Camera3D { Fov = PlayerView.HipHFov, KeepAspect = Camera3D.KeepAspectEnum.Width, Near = 0.03f, Far = built.Far, Current = true };
         AddChild(cam);
 
         Equip(Weapons.Get(Mode.ActiveWeapon));
