@@ -105,7 +105,7 @@ public static class WallbangCheck
                         {
                             var q = eye + d * t;
                             float cost = float.PositiveInfinity;
-                            foreach (var b in solid) if (q.X >= b.Min.X && q.X <= b.Max.X && q.Y >= b.Min.Y && q.Y <= b.Max.Y && q.Z >= b.Min.Z && q.Z <= b.Max.Z)
+                            foreach (var b in solid) if (b.StopsShot && q.X >= b.Min.X && q.X <= b.Max.X && q.Y >= b.Min.Y && q.Y <= b.Max.Y && q.Z >= b.Min.Z && q.Z <= b.Max.Z)
                             {
                                 if (b.Mat == WallMat.Solid) { floor++; break; }
                                 cost = Mathf.Min(cost, Wallbang.Cost(b.Mat));

@@ -46,6 +46,7 @@ public partial class GameSession
         Mover.Landed += OnMoverLanded;
         Mover.JumpEnabled = !NoJumpDrills.Contains(Mode.Key);
         Mover.KeyOverride = null;
+        if (!Demo && Mode.Map != null) Mover.Ropes = Mode.Map.Ropes; // the preview player walks past them
         ownStepT = 0.06f;
         if (Main.I.Dev && !Demo) DevMovementSetup(); // never in a drill preview (--movecheck quits the app)
     }
@@ -70,6 +71,18 @@ public partial class GameSession
     void OwnFootsteps(float dt)
     {
         var m = Mover;
+        if (m.OnRope != null)
+        {
+            // Hand over hand: audible at full speed, silent while walking, like running and walking.
+            float v = Mathf.Abs(m.VelY);
+            if (m.Walking || v < FootstepFx.AudibleSpeed) { ownStepT = 0.06f; return; }
+            ownStepT -= dt;
+            if (ownStepT > 0 || Demo) return;
+            ownStepT += FootstepFx.StepInterval(v);
+            ownRightFoot = !ownRightFoot;
+            FootstepFx.Own(StepSurface.Rope, ownRightFoot, 0.35f);
+            return;
+        }
         if (!m.Grounded) { ownStepT = FootstepFx.StepInterval(m.Speed); return; }
         if (m.Walking || m.Crouching || m.SteerLockLeft > 0 || m.Speed <= m.WalkMax + 0.05f) { ownStepT = 0.06f; return; }
         ownStepT -= dt;

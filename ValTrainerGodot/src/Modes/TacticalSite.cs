@@ -344,7 +344,7 @@ public sealed class TacticalSite
         float x0 = Mathf.Min(a.X, b.X), x1 = Mathf.Max(a.X, b.X), y0 = Mathf.Min(a.Y, b.Y), y1 = Mathf.Max(a.Y, b.Y), z0 = Mathf.Min(a.Z, b.Z), z1 = Mathf.Max(a.Z, b.Z);
         foreach (ref readonly var bx in boxes.AsSpan())
         {
-            if (bx.Max.X < x0 || bx.Min.X > x1 || bx.Max.Y < y0 || bx.Min.Y > y1 || bx.Max.Z < z0 || bx.Min.Z > z1) continue;
+            if (!bx.StopsShot || bx.Max.X < x0 || bx.Min.X > x1 || bx.Max.Y < y0 || bx.Min.Y > y1 || bx.Max.Z < z0 || bx.Min.Z > z1) continue;
             if (bx.Ray(a, dir) < len) return true;
         }
         return false;

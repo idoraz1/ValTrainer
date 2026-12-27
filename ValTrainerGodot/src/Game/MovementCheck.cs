@@ -12,7 +12,7 @@ namespace ValTrainer.Game;
 /// <list type="bullet">
 /// <item><c>--movecheck</c>: physics on a synthetic course at 120 Hz: jump apex / air time vs <see cref="MovementTuning"/>,
 /// running-jump distance, crouch-jump ledges, ceiling, ledge drops, fall damage, impulses (dash, air dash, updraft),
-/// steer lock, teleport, speed scale, jump toggle, events, airborne / landing weapon error, and a frame-by-frame
+/// steer lock, teleport, speed scale, ropes, jump toggle, events, airborne / landing weapon error, and a frame-by-frame
 /// regression of the ground model against the v1.3 code (counter-strafe stop times).</item>
 /// <item><c>--jumpaudit [all|&lt;map key&gt;|&lt;mode key&gt;]</c>: what a player can reach on a map (or a range drill's layout) by
 /// walking, step-ups and (crouch-)jumps; lists reachable wall tops and spots outside the floor (map escapes), each
@@ -62,7 +62,7 @@ public static class MovementCheck
         public readonly HashSet<InputBinding> Held = new();
         public readonly ValorantProfile Keys = new();
         public Vector3 Feet;
-        public float Yaw, T, MaxFeet, MaxEye;
+        public float Yaw, T, MaxFeet, MaxEye, FrameTime = Dt;
         public int Jumps, Lands;
 
         public Rig(List<Box> world, Vector3 feet, float yaw = 0)
@@ -81,8 +81,8 @@ public static class MovementCheck
         {
             for (int i = 0; i < frames; i++)
             {
-                M.Step(Dt, Yaw, Keys, ref Feet, World);
-                T += Dt;
+                M.Step(FrameTime, Yaw, Keys, ref Feet, World);
+                T += FrameTime;
                 MaxFeet = Mathf.Max(MaxFeet, Feet.Y);
                 MaxEye = Mathf.Max(MaxEye, Eye.Y);
             }
@@ -278,11 +278,92 @@ public static class MovementCheck
         Check("jump disabled", r.Jumps == 0 && r.M.Grounded && r.MaxFeet == 0, $"jumps {r.Jumps}");
 
         MapJumps();
+        foreach (var m in MapSpots.All) foreach (var rope in m.Ropes) RopeChecks(m, rope);
         GroundRegression();
     }
 
+    /// <summary>Every rope: on from the ground and from its ledge, up, down, off onto the ledge and the ground, letting go, speeds and accuracy,
+    /// at a high and at a low frame rate.</summary>
+    static void RopeChecks(MapSpot map, Rope rope)
+    {
+        string N(string s) => $"{map.Key} rope {rope.Name}: {s}";
+        string At(Rig r) => $"at ({F(r.Feet.X, "0.00")}, {F(r.Feet.Y, "0.00")}, {F(r.Feet.Z, "0.00")})";
+        var ledge = new Vector3(rope.Off.X - rope.Low.X, 0, rope.Off.Z - rope.Low.Z).Normalized();
+        float toLedge = Mathf.RadToDeg(Mathf.Atan2(ledge.X, -ledge.Z));
+        float floor = Collision.Ground(rope.Low, map.Solid, 0.1f);
+        var start = new Vector3(rope.Low.X, floor, rope.Low.Z) - ledge * 2f;
+        Rig New(Vector3 feet, float yaw, float dt) { var g = new Rig(map.Solid.ToList(), feet, yaw) { FrameTime = dt }; g.M.Ropes = map.Ropes; return g; }
+
+        foreach (float dt in new[] { 1f / 240f, 1f / 30f })
+        {
+            string fps = $" ({1f / dt:0} fps)";
+            var r = New(start, toLedge, dt);
+            r.Hold(Key.W);
+            r.RunUntil(g => g.M.OnRope != null, 2f);
+            bool took = r.M.OnRope != null; float t0 = r.T;
+            r.RunUntil(g => g.M.OnRope == null, 4f);
+            float climb = r.T - t0;
+            r.RunUntil(g => g.M.Grounded, 1f); r.Release(Key.W); r.RunUntil(_ => false, 0.5f);
+            Check(N("walk into it, climb, step off on the ledge") + fps, took && r.M.Grounded && Mathf.Abs(r.Feet.Y - rope.Off.Y) < 0.01f && climb < (rope.Off.Y - floor) / RopeTuning.Speed + 0.3f
+                && !r.M.AudibleLanding, $"{F(climb, "0.00")} s for {F(rope.Off.Y - floor, "0.0")} m, {At(r)}");
+
+            // Back out through the door onto the rope, down with the back key.
+            r.Yaw = toLedge + 180f; r.Feet = rope.Off; r.M.Place(ref r.Feet, r.World); r.RunUntil(_ => false, 0.2f);
+            r.Hold(Key.W); r.RunUntil(g => g.M.OnRope != null, 2f); r.Release(Key.W);
+            bool caught = r.M.OnRope != null; float caughtAt = r.Feet.Y;
+            r.Hold(Key.S); r.RunUntil(g => g.M.OnRope == null, 4f); r.Release(Key.S);
+            Check(N("from the ledge onto it and down") + fps, caught && caughtAt > rope.Off.Y - 0.6f && r.M.Grounded && Mathf.Abs(r.Feet.Y - floor) < 0.01f, $"caught at {F(caughtAt, "0.00")} m, {At(r)}");
+            r.RunUntil(_ => false, 0.3f);
+            Check(N("stays off it at the bottom") + fps, r.M.OnRope == null && r.M.Grounded, At(r));
+        }
+
+        // Speeds, holding still, the top, the look turning the keys around, accuracy.
+        var h = New(start, toLedge, Dt);
+        h.Hold(Key.W); h.RunUntil(g => g.M.OnRope != null && g.Feet.Y > floor + 1f, 3f); h.Held.Clear();
+        h.Step(12); float held = h.Feet.Y; h.Step(60);
+        Check(N("holds still without keys"), h.M.OnRope != null && h.Feet.Y == held && h.M.VelY == 0 && Mathf.Abs(h.Feet.X - rope.Low.X) + Mathf.Abs(h.Feet.Z - rope.Low.Z) < 0.01f, At(h));
+        h.Yaw += 90f; // away from the ledge, so that climbing doesn't step off
+        h.Hold(Key.W); h.Step(24);
+        float up = h.M.VelY, moving = h.M.MovementErrorDeg(Weapons.Vandal);
+        h.Hold(Key.Shift); h.Step(24); float walk = h.M.VelY; h.Release(Key.Shift, Key.W); h.Step(24);
+        float still = h.M.MovementErrorDeg(Weapons.Vandal);
+        Check(N("climbing and walking speed"), Mathf.Abs(up - RopeTuning.Speed) < 0.01f && Mathf.Abs(walk - RopeTuning.Speed * Mover.WalkMul) < 0.01f, $"{F(up, "0.00")} / {F(walk, "0.00")} m/s");
+        Check(N("Vandal error still / climbing"), Mathf.Abs(still - 1.3f) < 0.01f && Mathf.Abs(moving - 5f) < 0.01f && !h.M.Accurate, $"{F(still, "0.00")}° / {F(moving, "0.00")}°");
+        h.Hold(Key.W); h.Step(480);
+        Check(N("stops at its upper end"), h.M.OnRope != null && h.Feet.Y <= rope.Top - Collision.PlayerHeight + 0.001f && h.Feet.Y > rope.Off.Y, At(h));
+        float topY = h.Feet.Y; h.M.Pitch = -60f; h.Step(30);
+        Check(N("looking down, forward climbs down"), h.M.VelY < 0 && h.Feet.Y < topY, F(h.M.VelY, "0.00"));
+        h.M.Pitch = 0; h.Held.Clear(); h.Step(12);
+
+        // Jump lets go: straight down, and away with a key held; nothing grabs it again on the way.
+        h.Hold(Key.Space); h.Step(2); h.Release(Key.Space);
+        h.RunUntil(g => g.M.Grounded || g.M.OnRope != null, 3f);
+        Check(N("jump lets go and falls"), h.M.Grounded && Mathf.Abs(h.Feet.Y - floor) < 0.01f, At(h));
+        h = New(start, toLedge, Dt); h.Hold(Key.W); h.RunUntil(g => g.Feet.Y > floor + 2f, 3f); h.Release(Key.W);
+        h.Hold(Key.S, Key.Space); h.Step(2); h.Release(Key.Space);
+        h.RunUntil(g => g.M.Grounded, 3f);
+        Check(N("jump with a key held gets away from it"), h.M.Grounded && (h.Feet - rope.Low).Dot(ledge) < -1f, At(h));
+
+        // Strafing or backing into it doesn't take hold.
+        foreach (var (turn, key) in new[] { (90f, Key.A), (180f, Key.S) })
+        {
+            h = New(start, toLedge + turn, Dt); bool took = false;
+            h.Hold(key); h.RunUntil(g => { took |= g.M.OnRope != null; return false; }, 0.8f);
+            Check(N($"moving into it with {key} doesn't take hold"), !took && h.M.Grounded, At(h));
+        }
+
+        // Running along the wall behind it doesn't take hold.
+        var side = new Vector3(-ledge.Z, 0, ledge.X);
+        h = New(new Vector3(rope.Low.X, floor, rope.Low.Z) + ledge * 0.42f - side * 2f, Mathf.RadToDeg(Mathf.Atan2(side.X, -side.Z)), Dt);
+        bool grabbed = false;
+        h.Hold(Key.W); h.RunUntil(g => { grabbed |= g.M.OnRope != null; return false; }, 0.8f);
+        Check(N("running past it doesn't take hold"), !grabbed && (h.Feet - rope.Low).Dot(side) > 1f, At(h));
+
+        }
+
     /// <summary>The 1 m steps of the maps are one plain jump each: on Ascent the edge of A Site and the boxes on site up to
-    /// Heaven, on Bind the Hookah window, in from the site and out to it, on Haven Plat and C Window from the Garage.</summary>
+    /// Heaven, on Bind the Hookah window, in from the site and out to it, on Haven Plat and C Window from the Garage, on Icebox the
+    /// crates under the Kitchen window.</summary>
     static void MapJumps()
     {
         string map = "ascent";
@@ -312,6 +393,14 @@ public static class MovementCheck
         Hop("the sill of C Window", Key.A, 3);
         r.Hold(Key.A); r.Step(60); r.Release(Key.A); r.Step(60);
         Check("haven: through C Window into its hall", r.M.Grounded && Mathf.Abs(r.Feet.Y - 2) < 0.01f && r.Feet.X < -10.3f, $"at ({F(r.Feet.X, "0.0")}, {F(r.Feet.Y, "0.00")}, {F(r.Feet.Z, "0.0")})");
+
+        map = "icebox";
+        r = new Rig(MapSpots.All.First(m => m.Key == map).Solid.ToList(), new Vector3(27, 0.4f, 33));
+        r.Hold(Key.D); r.Step(120); r.Release(Key.D); // up the snow pile
+        Hop("the crates under the Kitchen window", Key.W, 3.5f);
+        r.Hold(Key.W); r.Step(60); r.Release(Key.W);
+        r.Hold(Key.D); r.Step(90); r.Release(Key.D); r.Step(30);
+        Check("icebox: over the crates and through the Kitchen window", r.M.Grounded && Mathf.Abs(r.Feet.Y - 3.7f) < 0.01f && r.Feet.X > 32.5f, $"at ({F(r.Feet.X, "0.0")}, {F(r.Feet.Y, "0.00")}, {F(r.Feet.Z, "0.0")})");
 
         // Attackers get to the spike's spots on every map (on Bind only by the jump out of the window).
         foreach (var m in MapSpots.All)
@@ -637,7 +726,7 @@ public static class MovementCheck
     static bool Supports(Box b, Vector3 c)
     {
         const float r = Collision.PlayerRadius - 0.05f;
-        return !(c.X + r < b.Min.X || c.X - r > b.Max.X || c.Z + r < b.Min.Z || c.Z - r > b.Max.Z);
+        return b.StopsBody && !(c.X + r < b.Min.X || c.X - r > b.Max.X || c.Z + r < b.Min.Z || c.Z - r > b.Max.Z);
     }
 
     /// <summary>A box blocks a body of height <paramref name="h"/> standing at these feet, by the game's own rule: boxes whose top
@@ -646,7 +735,7 @@ public static class MovementCheck
     {
         const float r = Collision.PlayerRadius;
         foreach (var b in world)
-            if (b.Max.Y > feet.Y + Collision.StepHeight && b.Min.Y < feet.Y + h &&
+            if (b.StopsBody && b.Max.Y > feet.Y + Collision.StepHeight && b.Min.Y < feet.Y + h &&
                 feet.X > b.Min.X - r && feet.X < b.Max.X + r && feet.Z > b.Min.Z - r && feet.Z < b.Max.Z + r)
                 return true;
         return false;
@@ -701,7 +790,7 @@ public static class MovementCheck
         for (int i = 0; i < world.Count; i++)
         {
             var b = world[i];
-            if (b.Max.Y <= feet.Y + Collision.StepHeight || b.Min.Y >= feet.Y + h - 0.01f) continue;
+            if (!b.StopsBody || b.Max.Y <= feet.Y + Collision.StepHeight || b.Min.Y >= feet.Y + h - 0.01f) continue;
             if (feet.X + r <= b.Min.X || feet.X - r >= b.Max.X || feet.Z + r <= b.Min.Z || feet.Z - r >= b.Max.Z) continue;
             return i;
         }
@@ -719,9 +808,11 @@ public static class MovementCheck
         var starts = new List<Vector3> { map.StartFeet };
         starts.AddRange(map.Enemies.Select(e => e.Feet));
         starts.AddRange(map.RetakeEntries);
+        starts.AddRange(map.Ropes.Select(p => p.Off));
         for (int bot = 0; bot < starts.Count * 6; bot++)
         {
             var r = new Rig(world.ToList(), starts[bot % starts.Count], (float)rng.NextDouble() * 360f);
+            r.M.Ropes = map.Ropes;
             float t = 0, nextChange = 0;
             for (int f = 0; f < 3600; f++)
             {

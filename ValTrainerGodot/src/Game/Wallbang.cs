@@ -74,7 +74,7 @@ public static class Wallbang
 
         var hits = new List<(float In, float Out, int Box)>();
         for (int i = 0; i < world.Count; i++)
-            if (world[i].Span(o, d, out float a, out float b) && b > a) hits.Add((a, b, i));
+            if (world[i].StopsShot && world[i].Span(o, d, out float a, out float b) && b > a) hits.Add((a, b, i));
         hits.Sort((x, y) => x.In != y.In ? x.In.CompareTo(y.In) : x.Box.CompareTo(y.Box));
 
         float reach = Reach(pen), used = 0f;

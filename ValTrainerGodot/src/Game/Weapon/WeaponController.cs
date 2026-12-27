@@ -266,6 +266,7 @@ public sealed class WeaponController
         bool still = mover.Crouching && mover.Speed < 0.5f, running = movementMode && mover.Speed > mover.WalkMax;
         float crouchMul = still ? Def.CrouchRecoilMul : 1f;
         float runMul = running ? Def.RunPitchMul : 1f, runYawMul = running ? Def.RunYawMul : 1f;
+        if (movementMode && mover.OnRope != null) runMul = runYawMul = Def.RopeRecoilMul;
         float adsPitch = Scoped ? Def.AdsPitchMul : 1f, adsYaw = Scoped ? Def.AdsYawMul : 1f;
         float viewHeat = Def.KickPerShot ? kick : heat;
         view.RecoilPitch = Def.PitchAt(viewHeat, aimedTable: Scoped) * crouchMul * runMul * adsPitch; // Stinger: own aimed (burst) climb

@@ -25,6 +25,11 @@ void vertex() {
 #endif
 
 void fragment() {
+#ifdef ROPE
+	// A player on the rope looks from inside it: the piece at the eyes is left out, with a grainy edge.
+	float grain = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
+	if (length(VERTEX) < mix(0.5, 0.9, grain)) discard;
+#endif
 	vec4 c = texture(tex_colour, UV);
 #ifdef LEAF
 	ALPHA = c.a;

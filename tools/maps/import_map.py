@@ -14,12 +14,12 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "ValT
 OUT = os.path.join(ROOT, "assets", "maps", KEY); SHARED = os.path.join(ROOT, "assets", "maps", "shared")
 CELL = 20.0
 # The game's ground plane is 0, so the lowest floor is at 0 or above. Ascent: the Wine corner lies 1 m under A Main.
-# Bind: B Long goes down to 1.5 m under the site. Haven: C Lobby and the Garage lie 1 m under the site.
-ORIGIN = {"ascent": (55.0, 3.0, -111.0), "bind": (36.0, 1.5, -42.0), "haven": (32.0, 1.0, -18.5)}[KEY]
+# Bind: B Long goes down to 1.5 m under the site. Haven: C Lobby and the Garage lie 1 m under the site. Icebox: one ground, at 1 m.
+ORIGIN = {"ascent": (55.0, 3.0, -111.0), "bind": (36.0, 1.5, -42.0), "haven": (32.0, 1.0, -18.5), "icebox": (13.0, 1.0, -43.0)}[KEY]
 # Colour changes for ValTrainer: enemies have a red outline, so the red brick behind Heaven and Hell is made light.
 RECOLOUR = {"ascent": {"brick": (1.35, 2.1, 2.4)}}.get(KEY, {})
-# Haven's mountains stand up to 1.3 km away and the camera usually sees 400 m; on the other maps the walls hide what is farther.
-FAR = {"haven": " Far = 1350f,"}.get(KEY, "")
+# Mountains stand up to 1.3 km from Haven and 1 km from Icebox, and the camera usually sees 400 m; on the other maps the walls hide what is farther.
+FAR = {"haven": " Far = 1350f,", "icebox": " Far = 1050f,"}.get(KEY, "")
 COARSE = 0.1            # uneven ground made of many thin steps is joined to steps of this height
 os.makedirs(OUT, exist_ok=True); os.makedirs(SHARED, exist_ok=True)
 org = np.array(ORIGIN)
@@ -86,7 +86,7 @@ for (name, cx, cz), L in sorted(parts.items()):
 j = json.dumps(dict(asset=dict(version="2.0", generator="ValTrainer import_map.py"), scene=0, scenes=[dict(nodes=list(range(len(nodes))))], nodes=nodes, meshes=meshes, materials=[dict(name=x) for x in names], accessors=ac, bufferViews=bv, buffers=[dict(byteLength=len(bin_))]), separators=(",", ":")).encode(); j += b" " * (-len(j) % 4)
 while len(bin_) % 4: bin_.append(0)
 open(os.path.join(OUT, KEY + ".glb"), "wb").write(struct.pack("<III", 0x46546C67, 2, 28 + len(j) + len(bin_)) + struct.pack("<II", len(j), 0x4E4F534A) + j + struct.pack("<II", len(bin_), 0x004E4942) + bytes(bin_))
-print(f"mesh: {total} triangles, {len(meshes)} pieces, {len(names)} materials, {len(bin_) / 1e6:.1f} MB")
+print(f"mesh: {total} triangles, {len(meshes)} pieces, {len(names)} materials, {len(bin_) / 1e6:.1f} MB, farthest point {max(float(np.linalg.norm(x[0], axis=1).max()) for L in parts.values() for x in L):.0f} m away")
 
 # ------------------------------------------------------------------ pictures
 IMPORT = """[remap]
@@ -120,7 +120,7 @@ detect_3d/compress_to=0
 """
 files, size = {}, 0
 # Relief pictures are most of the download: full size only for what you stand on or walk along.
-LARGE = ("setts", "slabs", "herring", "brick", "limestone", "blocks", "plaster", "planks", "boards", "oak", "stone", "sand", "mudbrick", "terratiles")
+LARGE = ("setts", "slabs", "herring", "brick", "limestone", "blocks", "plaster", "planks", "boards", "oak", "stone", "sand", "mudbrick", "terratiles", "boxsteel", "clapboard", "snow_")
 names_here = {}
 def picture(tex, role):
     global size
@@ -152,8 +152,8 @@ print(f"pictures: {len(files)}, {size / 1e6:.1f} MB")
 
 # ------------------------------------------------------------------ collision
 b = json.load(open(os.path.join(SRC, "maps", KEY, KEY + ".boxes.json"), encoding="utf-8"))
-boxes = [(np.array(x["min"], float), np.array(x["max"], float), x["type"], x["material"], x["part"]) for x in b["boxes"]]
-def small(x): return x[2] == "Floor" and x[3] == "Solid" and max(x[1][0] - x[0][0], x[1][2] - x[0][2]) <= 0.75
+boxes = [(np.array(x["min"], float), np.array(x["max"], float), x["type"], x["material"], x["part"], x.get("only", "")) for x in b["boxes"]]
+def small(x): return x[2] == "Floor" and x[3] == "Solid" and not x[5] and max(x[1][0] - x[0][0], x[1][2] - x[0][2]) <= 0.75
 fine, rest = [x for x in boxes if small(x)], [x for x in boxes if not small(x)]
 # join the thin steps: paint them on an eighth-metre grid at rounded heights, then cover equal heights with as few rectangles as possible
 q = 0.125; grid = {}
@@ -169,14 +169,14 @@ while grid:
     while all(grid.get((x, z1 + 1)) == h for x in range(x0, x1 + 1)): z1 += 1
     for x in range(x0, x1 + 1):
         for z in range(z0, z1 + 1): del grid[x, z]
-    joined.append((np.array([x0 * q, fine[0][0][1], z0 * q]), np.array([(x1 + 1) * q, h, (z1 + 1) * q]), "Floor", "Solid", "garden"))
+    joined.append((np.array([x0 * q, fine[0][0][1], z0 * q]), np.array([(x1 + 1) * q, h, (z1 + 1) * q]), "Floor", "Solid", "garden", ""))
 # walls come in slices: slices of the same kind that line up exactly become one box again (the shape stays the same)
 def join(L):
     while True:
         before = len(L)
         for ax in range(3):
             o = [i for i in range(3) if i != ax]; rows_ = {}
-            for x in L: rows_.setdefault((x[2], x[3], *(round(float(x[e][i]), 3) for i in o for e in (0, 1))), []).append(x)
+            for x in L: rows_.setdefault((x[2], x[3], x[5], *(round(float(x[e][i]), 3) for i in o for e in (0, 1))), []).append(x)
             L = []
             for g_ in rows_.values():
                 g_.sort(key=lambda x: x[0][ax]); cur = None
@@ -188,11 +188,15 @@ rest = join(rest)
 print(f"collision: {len(boxes)} boxes -> {len(rest) + len(joined)} ({len(fine)} thin steps joined to {len(joined)})")
 c3 = lambda v: ", ".join(num(c) for c in v - org)
 out = []
-for lo, hi, ty, ma, pa in rest + joined:
+for lo, hi, ty, ma, pa, only in rest + joined:
     # plain house walls keep the look's own material rule (plaster = stone); everything the map marks itself keeps its mark
     if ty in ("Floor", "Elevated") and ma == "Wood" and hi[1] - lo[1] > 1: ma = "Stone"      # a plank floor on a masonry block: from the side you see the wall
     mark = "" if ma == "Solid" else f", WallMat.{ma}"
+    if only: mark = f"{mark}, stops: BoxFor.{dict(player='Body', shot='Shot')[only]}"
     out.append(f"            B({c3(lo)}, {c3(hi)}, Surf.{ty}{mark}),")
+v3 = lambda v: "new Vector3(" + c3(np.array(v, float)) + ")"
+ropes = "".join(f'\n            new Rope("{r["name"]}", {v3(r["at"])}, {num(r["top"] - org[1])}, {v3(r["off"])}),' for r in b.get("ropes", ()))
+if ropes: ropes = f"\n        Ropes = new[]\n        {{{ropes}\n        }},"
 code = f"""// Generated by tools/maps/import_map.py from the map's own project. Don't edit by hand.
 using Godot;
 using ValTrainer.Game;
@@ -214,7 +218,7 @@ public static partial class BakedMaps
         Boxes = new[]
         {{
 {chr(10).join(out)}
-        }},
+        }},{ropes}
     }};
 }}
 """

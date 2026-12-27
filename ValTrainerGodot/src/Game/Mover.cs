@@ -67,8 +67,8 @@ public sealed partial class Mover
     public float Speed => new Vector2(Vel.X, Vel.Z).Length();
     /// <summary>Standing on something, past the landing penalty and at most <see cref="AccurateMax"/>: first shots go where you aim.</summary>
     public bool Accurate => Grounded && !LandingPenalty && Speed <= AccurateMax + 0.001f;
-    /// <summary>0 = accurate … 1 = running speed, airborne or just landed (crosshair movement-error display).</summary>
-    public float MoveError => Grounded && !LandingPenalty ? Mathf.Clamp((Speed - AccurateMax) / (RunMax - AccurateMax), 0, 1) : 1f;
+    /// <summary>0 = accurate … 1 = running speed, airborne or just landed (crosshair movement-error display). On a rope: never 0.</summary>
+    public float MoveError => OnRope != null ? 0.35f + 0.65f * Mathf.Clamp(Mathf.Abs(VelY) / RopeTuning.Speed, 0, 1) : Grounded && !LandingPenalty ? Mathf.Clamp((Speed - AccurateMax) / (RunMax - AccurateMax), 0, 1) : 1f;
 
     public readonly List<float> StopTimesMs = new();
     public readonly List<float> CounterStopTimesMs = new();
@@ -87,9 +87,8 @@ public sealed partial class Mover
 
     static bool Down(ValorantProfile keys, GameAction a) => keys.Binds.IsDown(a);
 
-    /// <summary>Computes this frame's horizontal velocity and returns the position delta (collision is the caller's job).
-    /// Prefer <see cref="Step"/>, which also jumps, falls and collides.</summary>
-    public Vector3 Update(float dt, float yawDeg, ValorantProfile keys)
+    /// <summary>The direction the movement keys ask for (length 1, or zero); <paramref name="opposed"/> = opposite keys cancel out.</summary>
+    static Vector3 Wish(float yawDeg, ValorantProfile keys, out bool opposed)
     {
         float y = Mathf.DegToRad(yawDeg);
         var fwd = new Vector3(Mathf.Sin(y), 0, -Mathf.Cos(y));
@@ -103,8 +102,16 @@ public sealed partial class Mover
         if (r) wish += right;
         if (l) wish -= right;
         bool wants = wish.LengthSquared() > 0.001f;
-        if (wants) wish = wish.Normalized();
-        opposedKeys = !wants && ((l && r) || (f && b));
+        opposed = !wants && ((l && r) || (f && b));
+        return wants ? wish.Normalized() : Vector3.Zero;
+    }
+
+    /// <summary>Computes this frame's horizontal velocity and returns the position delta (collision is the caller's job).
+    /// Prefer <see cref="Step"/>, which also jumps, falls and collides.</summary>
+    public Vector3 Update(float dt, float yawDeg, ValorantProfile keys)
+    {
+        var wish = Wish(yawDeg, keys, out opposedKeys);
+        bool wants = wish != Vector3.Zero;
 
         Crouching = Down(keys, GameAction.Crouch);
         Walking = Down(keys, GameAction.Walk);
@@ -223,6 +230,7 @@ public sealed partial class Mover
     /// landed: at least <see cref="MovementTuning.LandingErr"/>).</summary>
     public float MovementErrorDeg(Core.WeaponDef w)
     {
+        if (OnRope != null) return RopeError(w);
         if (!Grounded) return w.AirErr;
         if (LandingPenalty) return Mathf.Max(MovementTuning.LandingErr, GroundErrorDeg(w));
         return GroundErrorDeg(w);
@@ -272,5 +280,7 @@ public sealed partial class Mover
         boosting = false;
         jumpQueued = false;
         sinceLanded = 99f;
+        OnRope = null;
+        ropeReady = true;
     }
 }

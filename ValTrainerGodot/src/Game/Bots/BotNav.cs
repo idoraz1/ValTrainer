@@ -85,6 +85,7 @@ public sealed class BotNav
     BotNav(Box[] world, Vector3 seed, (Vector3 From, Vector3 To)[]? hops = null)
     {
         var sw = Stopwatch.StartNew();
+        world = world.Where(b => b.StopsBody).ToArray();
         solid = world;
         float x0 = float.MaxValue, z0 = float.MaxValue, x1 = float.MinValue, z1 = float.MinValue;
         foreach (var b in world)

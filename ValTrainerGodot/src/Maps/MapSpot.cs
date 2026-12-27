@@ -13,7 +13,9 @@ public sealed record BoxDef(Vector3 Min, Vector3 Max, Surf Surf = Surf.Wall)
 {
     /// <summary>What it is made of for bullets, when that isn't what its texture says (see <see cref="MapSpot.MatOf"/>).</summary>
     public WallMat? Mat { get; init; }
-    public Box Bounds => new(Min, Max);
+    /// <summary>Who it stops (see <see cref="BoxFor"/>); default everything.</summary>
+    public BoxFor For { get; init; }
+    public Box Bounds => new(Min, Max) { For = For };
 }
 
 /// <summary>Where a defender holds. <c>Feet</c> includes floor height (heaven spots are elevated).</summary>
@@ -24,6 +26,10 @@ public sealed record FlashSpot(string Name, Vector3 From, Vector3 Pop);
 
 /// <summary>A standard controller smoke for this site's execute: smoke centre (floor level) that cuts a main defender sightline.</summary>
 public sealed record SmokeSpot(string Name, Vector3 Center);
+
+/// <summary>A rope to climb: its lower end, the height of its upper end, and where one steps off at the top (feet). It stops neither
+/// bodies nor bullets (<see cref="RopeTuning"/>).</summary>
+public sealed record Rope(string Name, Vector3 Low, float Top, Vector3 Off);
 
 /// <summary>
 /// A simplified blockout of one famous Valorant location. Distances come from the in-game callout
@@ -67,6 +73,8 @@ public sealed class MapSpot
     public (Vector3 From, Vector3 To)[] Hops { get; init; } = Array.Empty<(Vector3, Vector3)>();
     /// <summary>The map's own model with baked light; null = the look is built from <see cref="Boxes"/>.</summary>
     public World.BakedMap? Baked { get; init; }
+    /// <summary>The ropes of this map. Only the player climbs them; bots take the ways on foot.</summary>
+    public Rope[] Ropes => Baked?.Ropes ?? Array.Empty<Rope>();
 
     Box[]? solid;
     /// <summary>The map's collision, each box with its bullet material.</summary>

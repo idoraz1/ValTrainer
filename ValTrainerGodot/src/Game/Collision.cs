@@ -2,9 +2,17 @@ using Godot;
 
 namespace ValTrainer.Game;
 
+/// <summary>Who a box stops. Rails and bars let bullets and looks through but no body; the boards of a rail stop bullets only
+/// (a body is stopped by the rail around them).</summary>
+public enum BoxFor : byte { All, Body, Shot }
+
 /// <summary>Axis-aligned box in world meters (map blockouts are made of these).</summary>
 public readonly record struct Box(Vector3 Min, Vector3 Max)
 {
+    /// <summary>Who it stops: everything (default), only bodies, or only bullets, looks and thrown things.</summary>
+    public BoxFor For { get; init; }
+    public bool StopsBody => For != BoxFor.Shot;
+    public bool StopsShot => For != BoxFor.Body;
     /// <summary>What it is made of, for bullets only (<see cref="Wallbang"/>). Not set = stops every bullet.</summary>
     public WallMat Mat { get; init; }
     public Vector3 Center => (Min + Max) * 0.5f;
@@ -90,7 +98,7 @@ public static class Collision
         bool hit = false;
         foreach (var b in world)
         {
-            if (b.Max.Y <= feet.Y + step || b.Min.Y >= feet.Y + height) continue;
+            if (b.Max.Y <= feet.Y + step || b.Min.Y >= feet.Y + height || !b.StopsBody) continue;
             float minX = b.Min.X - PlayerRadius, maxX = b.Max.X + PlayerRadius;
             float minZ = b.Min.Z - PlayerRadius, maxZ = b.Max.Z + PlayerRadius;
             if (feet.X <= minX || feet.X >= maxX || feet.Z <= minZ || feet.Z >= maxZ) continue;
@@ -123,7 +131,7 @@ public static class Collision
         const float r = PlayerRadius - 0.05f;
         foreach (var b in world)
         {
-            if (b.Max.Y > feet.Y + step) continue;
+            if (b.Max.Y > feet.Y + step || !b.StopsBody) continue;
             if (feet.X + r < b.Min.X || feet.X - r > b.Max.X || feet.Z + r < b.Min.Z || feet.Z - r > b.Max.Z) continue;
             best = Mathf.Max(best, b.Max.Y);
         }
@@ -138,20 +146,21 @@ public static class Collision
         const float r = PlayerRadius;
         foreach (var b in world)
         {
-            if (b.Min.Y < headY - 0.01f || b.Min.Y >= best) continue;
+            if (b.Min.Y < headY - 0.01f || b.Min.Y >= best || !b.StopsBody) continue;
             if (feet.X + r <= b.Min.X || feet.X - r >= b.Max.X || feet.Z + r <= b.Min.Z || feet.Z - r >= b.Max.Z) continue;
             best = b.Min.Y;
         }
         return best;
     }
 
-    /// <summary>Distance to the first box hit along a normalized ray, or +inf.</summary>
+    /// <summary>Distance to the first box a bullet or a look hits along a normalized ray, or +inf.</summary>
     public static float FirstHit(Vector3 o, Vector3 d, IReadOnlyList<Box> world, out int index)
     {
         float best = float.PositiveInfinity;
         index = -1;
         for (int i = 0; i < world.Count; i++)
         {
+            if (!world[i].StopsShot) continue;
             float t = world[i].Ray(o, d);
             if (t < best) { best = t; index = i; }
         }
@@ -173,7 +182,7 @@ public static class Collision
     public static bool Overlaps(Vector3 feet, IReadOnlyList<Box> world, float r = 0.3f)
     {
         foreach (var b in world)
-            if (b.Max.Y > feet.Y + StepHeight && b.Min.Y < feet.Y + PlayerHeight &&
+            if (b.StopsBody && b.Max.Y > feet.Y + StepHeight && b.Min.Y < feet.Y + PlayerHeight &&
                 feet.X > b.Min.X - r && feet.X < b.Max.X + r && feet.Z > b.Min.Z - r && feet.Z < b.Max.Z + r)
                 return true;
         return false;

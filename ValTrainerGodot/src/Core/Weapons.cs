@@ -141,6 +141,11 @@ public sealed record WeaponDef(
     /// at or under the deadzone none. Empty: the pre-1.24 ramp from 0 at the deadzone to <see cref="WalkErr"/> at walk speed
     /// and on to <see cref="RunErr"/> at run speed.</summary>
     public float[] WalkErrKeys { get; init; } = [];
+    /// <summary>Movement error on a rope (used, Mover): (climbing speed as a fraction of the run speed, degrees) pairs from 0, flat above
+    /// the last one, e.g. rifles {0, 1.3, 0.275, 2, 0.6, 5} (valorant.gs movement "ascender").</summary>
+    public float[] RopeErrKeys { get; init; } = [0f, 1.3f, 0.275f, 2f, 0.6f, 5f];
+    /// <summary>Recoil multiplier on a rope (used): Ares / Odin 1.4, Frenzy / Stinger 1.25 (valorant.gs); others unknown, 1.</summary>
+    public float RopeRecoilMul { get; init; } = 1f;
     /// <summary>Suppressed (Ghost, Spectre, Phantom): quieter shot and no enemy-visible tracer. Data only: the shot sound
     /// and muzzle flash (WeaponLooks) read it; the shooting is unchanged.</summary>
     public bool Silenced { get; init; }
@@ -278,7 +283,7 @@ public static class Weapons
         DamageHead: new[] { 78f, 66f }, DamageBody: new[] { 26f, 22f }, DamageLegs: new[] { 22.1f, 18.7f }, DamageRangeEnd: new[] { 30f, 999f })
     {
         Class = WeaponClass.Sidearm, Cost = 0, Penetration = Penetration.Low,
-        CrouchSpreadMul = 0.75f, RunPitchMul = 1.5f /* EST: pre-6.11 default */, WalkErrKeys = Gs.Classic.WalkErrKeys,
+        CrouchSpreadMul = 0.75f, RunPitchMul = 1.5f /* EST: pre-6.11 default */, WalkErrKeys = Gs.Classic.WalkErrKeys, RopeErrKeys = Gs.Classic.RopeErrKeys,
         AltFire = AltFireKind.Shotgun, AltPellets = 3, AltRps = 2.22f, AltAmmoPerShot = 3 /* EST */,
         AltSpread = new[] { 1.9f, 2.5f, 6.0f }, AltRecoveryDelay = 0.1f,
         AltMoveErr = new[] { 0f, 0.6f, 1.5f, 2.25f } /* crouch-walk, walk, run, air */, AltCrouchSpreadMul = 0.9f,
@@ -296,7 +301,7 @@ public static class Weapons
         DamageHead: new[] { 22f, 12f, 6f }, DamageBody: new[] { 11f, 6f, 3f }, DamageLegs: new[] { 9.35f, 5.1f, 2.55f }, DamageRangeEnd: new[] { 7f, 15f, 999f })
     {
         Class = WeaponClass.Sidearm, Cost = 300, Penetration = Penetration.Low, RunPitchMul = 1.5f /* EST */,
-        CrouchSpreadMul = Gs.Shorty.CrouchSpreadMul, WalkErrKeys = Gs.Shorty.WalkErrKeys,
+        CrouchSpreadMul = Gs.Shorty.CrouchSpreadMul, WalkErrKeys = Gs.Shorty.WalkErrKeys, RopeErrKeys = Gs.Shorty.RopeErrKeys,
         Pellets = 15, PelletMaxRange = 50f,
     };
 
@@ -312,7 +317,7 @@ public static class Weapons
     {
         Class = WeaponClass.Sidearm, Cost = 450, Penetration = Penetration.Low,
         RunPitchMul = 1.5f, RunYawMul = Gs.Frenzy.RunYawMul,
-        CrouchSpreadMul = Gs.Frenzy.CrouchSpreadMul, CrouchRecoilMul = Gs.Frenzy.CrouchRecoilMul, WalkErrKeys = Gs.Frenzy.WalkErrKeys,
+        CrouchSpreadMul = Gs.Frenzy.CrouchSpreadMul, CrouchRecoilMul = Gs.Frenzy.CrouchRecoilMul, WalkErrKeys = Gs.Frenzy.WalkErrKeys, RopeErrKeys = Gs.Frenzy.RopeErrKeys, RopeRecoilMul = Gs.Frenzy.RopeRecoilMul,
     };
 
     /// <summary>Ghost: silenced semi-auto pistol. Tables, recovery 0.3, tap efficiency 4, movement error: game files (no
@@ -326,7 +331,7 @@ public static class Weapons
         DamageHead: new[] { 105f, 87.5f }, DamageBody: new[] { 30f, 25f }, DamageLegs: new[] { 25.5f, 21.25f }, DamageRangeEnd: new[] { 30f, 999f })
     {
         Class = WeaponClass.Sidearm, Cost = 500, Penetration = Penetration.Medium,
-        CrouchSpreadMul = 0.75f, RunPitchMul = 1.5f /* EST */, Silenced = true, WalkErrKeys = Gs.Ghost.WalkErrKeys,
+        CrouchSpreadMul = 0.75f, RunPitchMul = 1.5f /* EST */, Silenced = true, WalkErrKeys = Gs.Ghost.WalkErrKeys, RopeErrKeys = Gs.Ghost.RopeErrKeys,
     };
 
     /// <summary>Bandit (patch 12.00, tuned in 13.00): semi-auto sidearm, headshot ×3.9 inside 10 m. Tables (pitch plateau
@@ -341,7 +346,7 @@ public static class Weapons
         DamageHead: new[] { 152f, 128f, 112f }, DamageBody: new[] { 39f, 39f, 34f }, DamageLegs: new[] { 33f, 33f, 28f }, DamageRangeEnd: new[] { 10f, 30f, 999f })
     {
         Class = WeaponClass.Sidearm, Cost = 600, Penetration = Penetration.Medium,
-        CrouchSpreadMul = 0.75f, RunPitchMul = 1.5f /* EST */, WalkErrKeys = Gs.Bandit.WalkErrKeys,
+        CrouchSpreadMul = 0.75f, RunPitchMul = 1.5f /* EST */, WalkErrKeys = Gs.Bandit.WalkErrKeys, RopeErrKeys = Gs.Bandit.RopeErrKeys,
     };
 
     /// <summary>Sheriff (verified against 13.09). Tables (1° then 2° kick, error 0.25° → 1.1° → 2.75°), recovery 0.5, tap
@@ -355,7 +360,7 @@ public static class Weapons
         DamageHead: new[] { 159.5f, 145f }, DamageBody: new[] { 55f, 50f }, DamageLegs: new[] { 46.75f, 42.5f }, DamageRangeEnd: new[] { 30f, 999f })
     {
         Class = WeaponClass.Sidearm, Cost = 800, Penetration = Penetration.High,
-        CrouchSpreadMul = 0.75f, RunPitchMul = 1.5f /* EST: pre-6.11 default (1.8 before 1.18) */, WalkErrKeys = Gs.Sheriff.WalkErrKeys,
+        CrouchSpreadMul = 0.75f, RunPitchMul = 1.5f /* EST: pre-6.11 default (1.8 before 1.18) */, WalkErrKeys = Gs.Sheriff.WalkErrKeys, RopeErrKeys = Gs.Sheriff.RopeErrKeys,
     };
 
     // ================= SMGs =================
@@ -373,7 +378,7 @@ public static class Weapons
     {
         Class = WeaponClass.SMG, Cost = 1100, Penetration = Penetration.Low,
         RunPitchMul = Gs.Stinger.RunPitchMul, RunYawMul = Gs.Stinger.RunYawMul,
-        CrouchSpreadMul = Gs.Stinger.CrouchSpreadMul, CrouchRecoilMul = Gs.Stinger.CrouchRecoilMul, WalkErrKeys = Gs.Stinger.WalkErrKeys,
+        CrouchSpreadMul = Gs.Stinger.CrouchSpreadMul, CrouchRecoilMul = Gs.Stinger.CrouchRecoilMul, WalkErrKeys = Gs.Stinger.WalkErrKeys, RopeErrKeys = Gs.Stinger.RopeErrKeys, RopeRecoilMul = Gs.Stinger.RopeRecoilMul,
         AltFire = AltFireKind.ZoomBurst, BurstCount = 4, BurstRps = 18f, BurstCycle = 0.472f /* 2.118 bursts/s */,
         AdsSpread = new[] { 0.35f, 0.6f, 0.9f, 1.2f, 1.7f, 2.2f, 2.74f } /* EST */,
         AdsPitch = new[] { 0f, 0.35f, 0.8f, 1.3f, 2.0f, 2.6f, 3.1f, 3.4f } /* EST */,
@@ -394,7 +399,7 @@ public static class Weapons
         Class = WeaponClass.SMG, Cost = 1600, Penetration = Penetration.Low,
         Silenced = true, RunPitchMul = Gs.Spectre.RunPitchMul, RunYawMul = 1.5f,
         CrouchSpreadMul = Gs.Spectre.CrouchSpreadMul, CrouchRecoilMul = Gs.Spectre.CrouchRecoilMul,
-        AdsErrorAdd = Gs.Spectre.AdsErrorAdd, WalkErrKeys = Gs.Spectre.WalkErrKeys,
+        AdsErrorAdd = Gs.Spectre.AdsErrorAdd, WalkErrKeys = Gs.Spectre.WalkErrKeys, RopeErrKeys = Gs.Spectre.RopeErrKeys,
     };
 
     // ================= shotguns =================
@@ -412,7 +417,7 @@ public static class Weapons
         DamageHead: new[] { 34f, 26f, 18f }, DamageBody: new[] { 17f, 13f, 9f }, DamageLegs: new[] { 14f, 11.05f, 7.65f }, DamageRangeEnd: new[] { 8f, 12f, 999f })
     {
         Class = WeaponClass.Shotgun, Cost = 850, Penetration = Penetration.Low, RunPitchMul = 1.5f /* EST */,
-        CrouchSpreadMul = Gs.Bucky.CrouchSpreadMul, WalkErrKeys = Gs.Bucky.WalkErrKeys,
+        CrouchSpreadMul = Gs.Bucky.CrouchSpreadMul, WalkErrKeys = Gs.Bucky.WalkErrKeys, RopeErrKeys = Gs.Bucky.RopeErrKeys,
         Pellets = 15, PelletMaxRange = 50f,
         AltFire = AltFireKind.AirBurst, AltPellets = 5, AltBurstDistance = 7.5f, AltSpread = new[] { 2.0f },
         ReloadPerRound = 0.5f,
@@ -432,7 +437,7 @@ public static class Weapons
         DamageHead: new[] { 34f, 20f, 14f }, DamageBody: new[] { 17f, 10f, 7f }, DamageLegs: new[] { 14.45f, 8.5f, 5.95f }, DamageRangeEnd: new[] { 10f, 15f, 999f })
     {
         Class = WeaponClass.Shotgun, Cost = 1850, Penetration = Penetration.Low, RunPitchMul = 1.5f /* EST */,
-        CrouchSpreadMul = Gs.Judge.CrouchSpreadMul, WalkErrKeys = Gs.Judge.WalkErrKeys,
+        CrouchSpreadMul = Gs.Judge.CrouchSpreadMul, WalkErrKeys = Gs.Judge.WalkErrKeys, RopeErrKeys = Gs.Judge.RopeErrKeys,
         Pellets = 12, KickPerShot = true,
     };
 
@@ -452,7 +457,7 @@ public static class Weapons
         DamageHead: new[] { 115.5f }, DamageBody: new[] { 35f }, DamageLegs: new[] { 29.75f }, DamageRangeEnd: new[] { 999f })
     {
         Class = WeaponClass.Rifle, Cost = 2050, Penetration = Penetration.Medium, RunPitchMul = 1.5f /* EST */,
-        CrouchSpreadMul = Gs.Bulldog.CrouchSpreadMul, CrouchRecoilMul = Gs.Bulldog.CrouchRecoilMul, WalkErrKeys = Gs.Bulldog.WalkErrKeys,
+        CrouchSpreadMul = Gs.Bulldog.CrouchSpreadMul, CrouchRecoilMul = Gs.Bulldog.CrouchRecoilMul, WalkErrKeys = Gs.Bulldog.WalkErrKeys, RopeErrKeys = Gs.Bulldog.RopeErrKeys,
         AltFire = AltFireKind.ZoomBurst, BurstCount = 3, BurstRps = 13.333f, BurstCycle = 0.475f /* 2.105 bursts/s */,
         AdsSpread = Gs.Bulldog.Spread /* no aimed multipliers in the files */,
         AltRecoveryTime = 0.35f, AltCrouchSpreadMul = 0.75f,
@@ -471,7 +476,7 @@ public static class Weapons
     {
         Class = WeaponClass.Rifle, Cost = 2250, Penetration = Penetration.High, RunPitchMul = 1.5f /* EST */,
         CrouchSpreadMul = Gs.Guardian.CrouchSpreadMul, CrouchRecoilMul = Gs.Guardian.CrouchRecoilMul,
-        AdsErrorAdd = Gs.Guardian.AdsErrorAdd, WalkErrKeys = Gs.Guardian.WalkErrKeys,
+        AdsErrorAdd = Gs.Guardian.AdsErrorAdd, WalkErrKeys = Gs.Guardian.WalkErrKeys, RopeErrKeys = Gs.Guardian.RopeErrKeys,
     };
 
     /// <summary>Phantom (verified against 13.09): silenced, drifts right first. Tables (6.4° climb by bullet 8, then a
@@ -489,7 +494,7 @@ public static class Weapons
         Silenced = true, FirstDriftSide = 1, RunPitchMul = Gs.Phantom.RunPitchMul,
         CrouchSpreadMul = Gs.Phantom.CrouchSpreadMul, CrouchRecoilMul = Gs.Phantom.CrouchRecoilMul,
         AdsErrorMul = Gs.Phantom.AdsErrorMul, AdsErrorAdd = Gs.Phantom.AdsErrorAdd, AdsPitchMul = Gs.Phantom.AdsPitchMul, AdsYawMul = Gs.Phantom.AdsYawMul,
-        WalkErrKeys = Gs.Phantom.WalkErrKeys,
+        WalkErrKeys = Gs.Phantom.WalkErrKeys, RopeErrKeys = Gs.Phantom.RopeErrKeys,
     };
 
     /// <summary>Vandal (verified against 13.09). Tables (7.6° climb by bullet 8, then a sawtooth around 7.5–8.4°;
@@ -506,7 +511,7 @@ public static class Weapons
         Class = WeaponClass.Rifle, Cost = 2900, Penetration = Penetration.Medium, RunPitchMul = Gs.Vandal.RunPitchMul,
         CrouchSpreadMul = Gs.Vandal.CrouchSpreadMul, CrouchRecoilMul = Gs.Vandal.CrouchRecoilMul,
         AdsErrorMul = Gs.Vandal.AdsErrorMul, AdsErrorAdd = Gs.Vandal.AdsErrorAdd, AdsPitchMul = Gs.Vandal.AdsPitchMul, AdsYawMul = Gs.Vandal.AdsYawMul,
-        WalkErrKeys = Gs.Vandal.WalkErrKeys,
+        WalkErrKeys = Gs.Vandal.WalkErrKeys, RopeErrKeys = Gs.Vandal.RopeErrKeys,
     };
 
     /// <summary>Warden (patch 13.06, buffed in 13.09): full-auto rifle with a 2× scope (modelled as a zoom like the rifles'
@@ -524,7 +529,7 @@ public static class Weapons
         Class = WeaponClass.Rifle, Cost = 2900, Penetration = Penetration.Medium, RunPitchMul = 1.5f /* EST */,
         CrouchSpreadMul = Gs.Warden.CrouchSpreadMul, CrouchRecoilMul = Gs.Warden.CrouchRecoilMul,
         AdsErrorMul = Gs.Warden.AdsErrorMul, AdsErrorAdd = Gs.Warden.AdsErrorAdd, AdsPitchMul = Gs.Warden.AdsPitchMul, AdsYawMul = Gs.Warden.AdsYawMul,
-        WalkErrKeys = Gs.Warden.WalkErrKeys,
+        WalkErrKeys = Gs.Warden.WalkErrKeys, RopeErrKeys = Gs.Warden.RopeErrKeys,
     };
 
     // ================= snipers =================
@@ -544,7 +549,7 @@ public static class Weapons
     {
         Class = WeaponClass.Sniper, Cost = 950, Penetration = Penetration.Medium,
         Scope = true, UnscopeOnShot = true /* EST */, AdsMoveMul = 0.9f, CrouchSpreadMul = Gs.Marshal.CrouchSpreadMul,
-        WalkErrKeys = Gs.Marshal.WalkErrKeys,
+        WalkErrKeys = Gs.Marshal.WalkErrKeys, RopeErrKeys = Gs.Marshal.RopeErrKeys,
         ReloadPerRound = 0.5f,
     };
 
@@ -562,7 +567,7 @@ public static class Weapons
     {
         Class = WeaponClass.Sniper, Cost = 2400, Penetration = Penetration.High,
         Scope = true, UnscopeOnShot = false, AdsMoveMul = 0.8f, CrouchSpreadMul = Gs.Outlaw.CrouchSpreadMul, RunPitchMul = 1.5f /* EST */,
-        WalkErrKeys = Gs.Outlaw.WalkErrKeys,
+        WalkErrKeys = Gs.Outlaw.WalkErrKeys, RopeErrKeys = Gs.Outlaw.RopeErrKeys,
         ScopedSpread = new[] { 0f, 2.25f }, RecoveryDelay = 0.364f /* = 1 / 2.75 */, ReloadPartial = 2.3f,
     };
 
@@ -579,7 +584,7 @@ public static class Weapons
     {
         Class = WeaponClass.Sniper, Cost = 4700, Penetration = Penetration.High,
         Scope = true, UnscopeOnShot = true, AdsMoveMul = 0.72f, Zoom2 = 5f, CrouchSpreadMul = Gs.Operator.CrouchSpreadMul, DeadzoneMul = 0.15f,
-        WalkErrKeys = Gs.Operator.WalkErrKeys,
+        WalkErrKeys = Gs.Operator.WalkErrKeys, RopeErrKeys = Gs.Operator.RopeErrKeys,
     };
 
     // ================= machine guns =================
@@ -599,7 +604,7 @@ public static class Weapons
         RunPitchMul = Gs.Ares.RunPitchMul, RunYawMul = Gs.Ares.RunYawMul,
         CrouchSpreadMul = Gs.Ares.CrouchSpreadMul, CrouchRecoilMul = Gs.Ares.CrouchRecoilMul,
         AdsErrorMul = Gs.Ares.AdsErrorMul, AdsErrorAdd = Gs.Ares.AdsErrorAdd, AdsYawMul = Gs.Ares.AdsYawMul,
-        WalkErrKeys = Gs.Ares.WalkErrKeys,
+        WalkErrKeys = Gs.Ares.WalkErrKeys, RopeErrKeys = Gs.Ares.RopeErrKeys, RopeRecoilMul = Gs.Ares.RopeRecoilMul,
     };
 
     /// <summary>Odin: hip fire starts at 12 rps and ramps to 15.6 while held (ramp time 1.0 s EST); aimed fire is 15.6 from
@@ -618,7 +623,7 @@ public static class Weapons
         RunPitchMul = Gs.Odin.RunPitchMul, RunYawMul = Gs.Odin.RunYawMul,
         CrouchSpreadMul = Gs.Odin.CrouchSpreadMul, CrouchRecoilMul = Gs.Odin.CrouchRecoilMul,
         AdsErrorMul = Gs.Odin.AdsErrorMul, AdsErrorAdd = Gs.Odin.AdsErrorAdd, AdsPitchMul = Gs.Odin.AdsPitchMul, AdsYawMul = Gs.Odin.AdsYawMul,
-        WalkErrKeys = Gs.Odin.WalkErrKeys,
+        WalkErrKeys = Gs.Odin.WalkErrKeys, RopeErrKeys = Gs.Odin.RopeErrKeys, RopeRecoilMul = Gs.Odin.RopeRecoilMul,
         SpinUpTime = 1.0f /* EST */, SpinUpStartMul = 0.769f /* 12 / 15.6 */, AdsSkipsSpinUp = true,
     };
 

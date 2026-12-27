@@ -24,6 +24,7 @@ public sealed class BakedMap
     public required float FogDensity { get; init; }
     public required BakedMaterial[] Materials { get; init; }
     public required BoxDef[] Boxes { get; init; }
+    public Rope[] Ropes { get; init; } = Array.Empty<Rope>();
     /// <summary>How far the camera sees: farther than usual when the map has mountains around it.</summary>
     public float Far { get; init; } = 400f;
 
@@ -80,7 +81,8 @@ public sealed class BakedMap
     Material Look(BakedMaterial m, bool lite)
     {
         bool leaf = m.Cutoff > 0;
-        var s = new ShaderMaterial { Shader = GD.Load<Shader>($"{SurfaceLib.ShaderDir}baked{(leaf ? "_leaf" : "")}{(lite ? "_lite" : "")}.gdshader") };
+        string kind = leaf ? "_leaf" : Ropes.Length > 0 && m.Name == "ropes" ? "_rope" : ""; // "ropes": the climbing ropes of maps that have some
+        var s = new ShaderMaterial { Shader = GD.Load<Shader>($"{SurfaceLib.ShaderDir}baked{kind}{(lite ? "_lite" : "")}.gdshader") };
         s.SetShaderParameter("tex_colour", Tex(m.Colour));
         s.SetShaderParameter("tex_light", Tex(Light));
         s.SetShaderParameter("tint", m.Tint);

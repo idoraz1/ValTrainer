@@ -150,7 +150,10 @@ def convert(w):
         out['RunPitchMul'] = ('float', fnum(run['pitch']), 'states.running.pitch')
     if 'yaw' in run:
         out['RunYawMul'] = ('float', fnum(run['yaw']), 'states.running.yaw')
-    for s in ('jumping', 'ascender', 'ladder'):
+    if 'ascender' in states:  # pitch and yaw are the same number on every gun that has them
+        assert states['ascender']['pitch'] == states['ascender']['yaw']
+        out['RopeRecoilMul'] = ('float', fnum(states['ascender']['pitch']), 'states.ascender.pitch / yaw')
+    for s in ('jumping', 'ladder'):
         if s in states:
             notes.append(f'{s} recoil ' + ', '.join(f'{k} x{v:g}' for k, v in states[s].items()))
 
@@ -159,6 +162,8 @@ def convert(w):
         keys = [k for k in moves['walking'] if k[0] > 0 or k[1] != 0]
         out['WalkErrKeys'] = ('float[]', farr([v for k in keys for v in k]), 'walking keys (speed fraction, deg) after (0, 0)')
         out['WalkErr'] = ('float', fnum(sample(moves['walking'], WALK_MUL)), f'walking curve at {WALK_MUL} of the run speed')
+    if 'ascender' in moves:
+        out['RopeErrKeys'] = ('float[]', farr([v for k in moves['ascender'] for v in k]), 'on a rope: keys (speed fraction, deg) from 0')
     if 'running' in moves:
         out['RunErr'] = ('float', fnum(moves['running'][-1][1]), 'running')
     if 'crouching' in moves:
@@ -174,8 +179,6 @@ def convert(w):
         extra.append('landing ' + ' '.join(f'{k[0]:g}s:{k[1]:g}' for k in cv['landing']))
     if cv.get('tagging'):
         extra.append('tagging ' + ' '.join(f'{k[0]:g}s:{k[1]:g}' for k in cv['tagging']))
-    if 'ascender' in moves:
-        extra.append('ascender error ' + ' '.join(f'{k[0]:g}:{k[1]:g}' for k in moves['ascender']))
     rr = cv.get('recoilRates')
     if rr:
         extra.append(f"recoil rates {rr.get('increase')} up / {rr.get('decay')} down")

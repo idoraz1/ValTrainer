@@ -3,14 +3,14 @@ using Godot;
 namespace ValTrainer.Audio;
 
 /// <summary>What a foot lands on (picked from the map box under it, <see cref="Game.Fx.FootstepFx.SurfaceAt"/>).</summary>
-public enum StepSurface { Concrete, Tile, Metal, Wood, Soft }
+public enum StepSurface { Concrete, Tile, Metal, Wood, Soft, Rope }
 
 /// <summary>
 /// ValTrainer's own running footsteps (1.21, footsteps-1.21.md): synthesized here, no samples, nothing from Riot.
 /// <para><see cref="Render"/> makes one dry mono step: a sharp sole/heel transient (band-passed noise, a few ms), the slap of
 /// the shoe (mid band), a low body thump (a falling sine plus low noise), a second lighter contact 25–45 ms later (the
 /// forefoot rolling through), a short scuff and a tiny gear rattle; metal and tile add a ring, wood a hollow knock, soft
-/// ground (snow, sand) a crunch. Every (surface, variant, foot) is a different seeded take.</para>
+/// ground (snow, sand) a crunch; a hand on a rope is a dull grab with a long scrape. Every (surface, variant, foot) is a different seeded take.</para>
 /// <para><see cref="Spatialize"/> places a dry step around the listener as a stereo buffer: level and inter-ear time
 /// difference (left/right), a head shadow on the far ear and a duller sound from behind (front/back), a low-pass that closes
 /// with distance plus a faint delayed room reflection that grows with it (near vs far), and a muffled through-the-wall
@@ -41,6 +41,8 @@ public static class FootstepSynth
             new[] { 185f, 410f }, new[] { 0.05f, 0.03f }, new[] { 0.20f, 0.08f }, 0.24f),
         StepSurface.Soft => new(2600, 1.0f, 0.0020f, 0.25f, 900, 0.020f, 0.35f, 100, 55, 0.030f, 0.55f, 0.35f, 0.05f, 0.05f, 0.5f,
             None, None, None, 0.22f),
+        StepSurface.Rope => new(1500, 0.9f, 0.0050f, 0.25f, 650, 0.022f, 0.55f, 130, 80, 0.020f, 0.25f, 0.20f, 0.35f, 0.08f, 0.12f,
+            None, None, None, 0.2f),
         _ => new(3200, 1.1f, 0.0035f, 0.9f, 1100, 0.012f, 0.55f, 120, 55, 0.030f, 0.70f, 0.40f, 0.12f, 0.07f, 0,
             None, None, None, 0.2f),
     };

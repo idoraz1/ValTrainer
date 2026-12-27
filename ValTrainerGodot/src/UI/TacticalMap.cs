@@ -71,6 +71,7 @@ public sealed class TacticalMap
         for (int i = 0; i < map.Boxes.Length; i++)
         {
             var b = map.Boxes[i];
+            if (b.For == Game.BoxFor.Shot) continue; // the plan shows where one can walk
             int ax = Math.Clamp((int)((b.Min.X - wx0) / B), 0, bx - 1), az = Math.Clamp((int)((b.Min.Z - wz0) / B), 0, bz - 1);
             int cx = Math.Clamp((int)((b.Max.X - wx0) / B), 0, bx - 1), cz = Math.Clamp((int)((b.Max.Z - wz0) / B), 0, bz - 1);
             for (int z = az; z <= cz; z++)

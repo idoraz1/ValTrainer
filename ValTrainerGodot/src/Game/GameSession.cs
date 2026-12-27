@@ -692,7 +692,7 @@ public partial class GameSession : Node3D, IGame
         if (Mover.Crouching) flags |= (byte)FrameFlags.Crouch;
         if (Blind.FullyBlind) flags |= (byte)FrameFlags.Blind;
         if (!Player.Dead) flags |= (byte)FrameFlags.Alive;
-        if (!Mover.Grounded) flags |= (byte)FrameFlags.Airborne;
+        if (!Mover.Grounded && Mover.OnRope == null) flags |= (byte)FrameFlags.Airborne;
         f.Flags = flags;
         Telemetry.Frames.Add(f);
         replay?.Frame(this, Now, viewmodel != null && viewmodel.Visible); // 3D Rewind (60 Hz, never throws)
@@ -876,6 +876,7 @@ public partial class GameSession : Node3D, IGame
     {
         // Keys → velocity (ground / air control), jump, crouch-jump, wall sliding, gravity, ceiling, landing (MovementBody.cs).
         var feet = new Vector3(View.Eye.X, feetY, View.Eye.Z);
+        Mover.Pitch = View.Pitch;
         Mover.Step(dt, View.Yaw, Main.I.Valorant, ref feet, solid);
         feetY = feet.Y;
         View.Eye = new Vector3(feet.X, feetY + Mover.EyeHeight, feet.Z);

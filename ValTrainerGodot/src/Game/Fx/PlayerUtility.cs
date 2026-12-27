@@ -110,7 +110,7 @@ public abstract class PlayerUtility
     public static bool Inside(Vector3 p, IReadOnlyList<Box> solid, float margin = 0.01f)
     {
         foreach (var b in solid)
-            if (p.X > b.Min.X + margin && p.X < b.Max.X - margin && p.Y > b.Min.Y + margin && p.Y < b.Max.Y - margin &&
+            if (b.StopsShot && p.X > b.Min.X + margin && p.X < b.Max.X - margin && p.Y > b.Min.Y + margin && p.Y < b.Max.Y - margin &&
                 p.Z > b.Min.Z + margin && p.Z < b.Max.Z - margin) return true;
         return false;
     }

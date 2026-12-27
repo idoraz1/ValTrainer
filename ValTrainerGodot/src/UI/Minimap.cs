@@ -77,7 +77,7 @@ public sealed class MinimapPlan
         // supports first: a box stacks on what is under it unless it floats overhead
         foreach (var b in solid.OrderBy(b => b.Min.Y))
         {
-            if (b.Max.X - b.Min.X < 1e-3f || b.Max.Z - b.Min.Z < 1e-3f) continue;
+            if (!b.StopsBody || b.Max.X - b.Min.X < 1e-3f || b.Max.Z - b.Min.Z < 1e-3f) continue;
             // conservative: every cell the box touches (a 0.1 m wall still blocks the flood)
             int i0 = CellI(b.Min.X), i1 = CellI(b.Max.X - 1e-4f), j0 = CellJ(b.Min.Z), j1 = CellJ(b.Max.Z - 1e-4f);
             for (int j = j0; j <= j1; j++)

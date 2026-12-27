@@ -10,12 +10,14 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 
 ### Added
 - Shooting through walls on the maps. Wooden crates let every gun through, thin stone walls stop pistols like the Classic, and metal containers only give way to the strongest guns (Sheriff, Guardian, Operator, Ares, Odin). Thick walls and floors stop everything. An enemy behind a wall takes less damage, and less the thicker the wall is. A bullet hole without sparks means your shot went through. How thick a wall may be and how much damage is lost are our own estimates, because Riot doesn't publish them. The training rooms haven't changed.
+- Ropes you can climb, first on Icebox in front of Top Site. Walk into the rope or touch it in the air to take hold, climb with forward and back, jump to let go, and keep moving toward the ledge at the top to step off. Climbing is as fast as running with an Operator and can be heard unless you hold walk. Every gun has its own accuracy on a rope, like in VALORANT.
 
 ### Changed
 - The maps have a warmer look: dark corners are easier to read, and sunlit walls are a little warmer against cooler shade. It costs no measurable FPS.
 - Ascent A Site is rebuilt as a real little town: houses, balconies, crates, plants and warm light instead of plain boxes. Every Ascent drill plays on it. Runs you recorded on the old Ascent can't be replayed in Rewind any more; your scores stay.
 - Bind's Hookah and B Site are rebuilt the same way: a desert market town with carved doors, tiles and domes. The window works like in VALORANT: jump onto the sill, drop onto the site, and climb back in over the box under it. Old Bind recordings can't be replayed in Rewind any more; your scores stay.
 - Haven's C Long and C Site are rebuilt too: a stone monastery under snowy mountains, with the Lobby and its gate, Cubby, Plat, Logs, C Link, the Garage and C Window. From the Garage you climb the boxes and go through C Window with normal jumps, and Plat takes two. Old Haven recordings can't be replayed in Rewind any more; your scores stay.
+- Icebox's B Main and B Site are rebuilt as well: a snowy harbour in a fjord, with Green, Yellow, Top Site and its bridge, Hall, Kitchen, Snowman, Orange and the Hut. Old Icebox recordings can't be replayed in Rewind any more; your scores stay.
 - Anchor on Bind: the attackers jump out of the Hookah window onto the site and plant there, with the same jump you have. Sound Lock on Bind has them come from Hookah, Hall, Elbow and Garden, and you hear them land.
 - Deathmatch on Bind is now played on the site, Hall, Elbow, Garden and B Long instead of only Hookah and B Short, so it is more than twice as big, with 4 bots instead of 2.
 - You jump higher: 1.12 m instead of 0.90 m, so the 1 m steps and boxes on the maps take one normal jump. A jump still lasts 0.71 s, as in VALORANT. Riot does not publish the height, so this one is an estimate.

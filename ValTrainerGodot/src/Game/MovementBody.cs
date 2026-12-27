@@ -84,7 +84,7 @@ public sealed partial class Mover
     /// <summary>Collision height of the body right now.</summary>
     public float BodyHeight => bodyCrouched ? MovementTuning.CrouchHeight : Collision.PlayerHeight;
     /// <summary>Seconds since the feet left the ground (0 on the ground).</summary>
-    public float AirTime => Grounded ? 0f : airT;
+    public float AirTime => Grounded || OnRope != null ? 0f : airT;
     /// <summary>The last finished airborne phase (for drills, HUD and dev logs).</summary>
     public AirInfo LastAir { get; private set; }
     /// <summary>Downward speed (m/s) at the moment of the last landing contact — drives the landing-sound gate.</summary>
@@ -134,6 +134,7 @@ public sealed partial class Mover
         bool pressed = (held && !jumpWasHeld) || jumpQueued;
         jumpWasHeld = held;
         jumpQueued = false;
+        if (OnRope is { } rope) { Climb(rope, dt, yawDeg, keys, pressed, ref feet, world); return; }
         if (pressed && Grounded && JumpEnabled)
         {
             VelY = MovementTuning.JumpSpeed;
@@ -148,6 +149,7 @@ public sealed partial class Mover
         Collision.MoveAndSlide(ref feet, ref Vel, delta, world,
             Grounded ? Collision.StepHeight : Collision.AirStep, Grounded ? Collision.PlayerHeight : BodyHeight);
         Vertical(dt, ref feet, world);
+        TakeRope(yawDeg, keys, ref feet, world);
     }
 
     /// <summary>Crouch on the ground lowers the head; crouch in the air pulls the legs up instead (feet rise by
@@ -244,6 +246,7 @@ public sealed partial class Mover
     /// </summary>
     public void Impulse(Vector3 velocity, float steerLockSeconds, Vector3 feet)
     {
+        if (OnRope != null) LeaveRope(Vector3.Zero, feet);
         Vel = new Vector3(velocity.X, 0, velocity.Z);
         if (velocity.Y > 0)
         {
@@ -264,6 +267,7 @@ public sealed partial class Mover
     public void Place(ref Vector3 feet, IReadOnlyList<Box> world)
     {
         VelY = 0;
+        OnRope = null;
         float g = Collision.Ground(feet, world);
         if (g >= feet.Y - MovementTuning.SnapDown)
         {

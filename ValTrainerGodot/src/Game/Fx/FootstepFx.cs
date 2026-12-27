@@ -134,9 +134,9 @@ public static class FootstepFx
         PlayStereo(FootstepSynth.SpatializePcm(dry, cue, Sfx.Volume * vol), pitch * (0.95f + 0.1f * Random.Shared.NextSingle()));
     }
 
-    /// <summary>Surface under a foot: the topmost map box under it. Crates are wood (metal on Icebox, whose crates, containers
-    /// and walkways are metal), raised site floors tile, thin floating walkways metal, Icebox snow and Breeze sand soft,
-    /// curbs and the rest concrete. A heuristic: the map data only knows Floor / Elevated / Trim / Cover / Wall.</summary>
+    /// <summary>Surface under a foot: the topmost map box under it. Crates are wood (metal where the map says so), raised site
+    /// floors tile, thin floating walkways metal, Breeze sand soft, curbs and the rest concrete. Icebox: snow on its slopes, planks
+    /// upstairs and on the steps of the Hut. A heuristic: the map data only knows Floor / Elevated / Trim / Cover / Wall.</summary>
     public static StepSurface SurfaceAt(MapSpot? map, Vector3 feet)
     {
         if (map == null) return StepSurface.Concrete;
@@ -144,19 +144,19 @@ public static class FootstepFx
         float bestY = float.MinValue;
         foreach (var b in map.Boxes)
         {
-            if (feet.X < b.Min.X || feet.X > b.Max.X || feet.Z < b.Min.Z || feet.Z > b.Max.Z) continue;
+            if (b.For == BoxFor.Shot || feet.X < b.Min.X || feet.X > b.Max.X || feet.Z < b.Min.Z || feet.Z > b.Max.Z) continue;
             if (b.Max.Y > feet.Y + 0.1f || b.Max.Y < feet.Y - 0.35f || b.Max.Y <= bestY) continue;
             best = b; bestY = b.Max.Y;
         }
-        bool ice = map.Key == "icebox";
-        if (best == null) return ice || map.Key == "breeze" ? StepSurface.Soft : StepSurface.Concrete;
+        if (best == null) return map.Key == "breeze" ? StepSurface.Soft : StepSurface.Concrete;
+        if (map.Key == "icebox" && best.Surf == Surf.Floor)
+            return best.Max.Y < 0.05f ? StepSurface.Concrete : best.Max.Y > 3f || best.Max.X - best.Min.X > 2.9f && best.Max.Z - best.Min.Z < 0.3f ? StepSurface.Wood : StepSurface.Soft;
         return best.Surf switch
         {
-            Surf.Cover => ice ? StepSurface.Metal : StepSurface.Wood,
-            Surf.Elevated when ice => StepSurface.Metal,
+            Surf.Cover => best.Mat == WallMat.Metal ? StepSurface.Metal : StepSurface.Wood,
             Surf.Elevated when best.Max.Y - best.Min.Y < 0.5f && best.Min.Y > 0.3f => StepSurface.Metal, // floating walkways
             Surf.Elevated => StepSurface.Tile,
-            Surf.Floor when ice || map.Key == "breeze" => StepSurface.Soft,
+            Surf.Floor when map.Key == "breeze" => StepSurface.Soft,
             _ => StepSurface.Concrete,
         };
     }

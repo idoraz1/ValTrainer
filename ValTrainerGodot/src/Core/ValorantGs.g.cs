@@ -55,10 +55,14 @@ public static class ValorantGs
         public const float RunPitchMul = 1.4f;
         /// <summary>states.running.yaw</summary>
         public const float RunYawMul = 1.4f;
+        /// <summary>states.ascender.pitch / yaw</summary>
+        public const float RopeRecoilMul = 1.4f;
         /// <summary>walking keys (speed fraction, deg) after (0, 0)</summary>
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 3f, 0.66f, 6f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 5.1429f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 1.56f, 0.275f, 2.4f, 0.66f, 6f };
         /// <summary>running</summary>
         public const float RunErr = 6.5f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -66,12 +70,10 @@ public static class ValorantGs
         /// <summary>jumping</summary>
         public const float AirErr = 10f;
         // not modelled: jumping recoil pitch x1.4, yaw x1.4
-        // not modelled: ascender recoil pitch x1.4, yaw x1.4
         // not modelled: ladder recoil pitch x1.4, yaw x1.4
         // not modelled: movement error decay 2.25:100 4.5:3
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.25s:5.5
-        // not modelled: ascender error 0:1.56 0.275:2.4 0.66:6
         // not modelled: recoil rates 2 up / 1 down
     }
 
@@ -112,10 +114,14 @@ public static class ValorantGs
         public const float RunPitchMul = 1.4f;
         /// <summary>states.running.yaw</summary>
         public const float RunYawMul = 1.4f;
+        /// <summary>states.ascender.pitch / yaw</summary>
+        public const float RopeRecoilMul = 1.4f;
         /// <summary>walking keys (speed fraction, deg) after (0, 0)</summary>
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 3f, 0.66f, 6f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 5.1429f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 1.56f, 0.275f, 2.4f, 0.66f, 6f };
         /// <summary>running</summary>
         public const float RunErr = 6.5f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -123,12 +129,10 @@ public static class ValorantGs
         /// <summary>jumping</summary>
         public const float AirErr = 10f;
         // not modelled: jumping recoil pitch x1.4, yaw x1.4
-        // not modelled: ascender recoil pitch x1.4, yaw x1.4
         // not modelled: ladder recoil pitch x1.4, yaw x1.4
         // not modelled: movement error decay 2.25:100 4.5:3
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.25s:5.5
-        // not modelled: ascender error 0:1.56 0.275:2.4 0.66:6
         // not modelled: recoil rates 2 up / 1 down
     }
 
@@ -173,6 +177,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 3f, 0.601f, 5f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 4.6871f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 1.3f, 0.275f, 2f, 0.6f, 5f };
         /// <summary>running</summary>
         public const float RunErr = 6f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -180,7 +186,6 @@ public static class ValorantGs
         // not modelled: movement error decay 0:1000 0.1:40 1.5:10
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.75s:4.5
-        // not modelled: ascender error 0:1.3 0.275:2 0.6:5
         // not modelled: recoil rates 12 up / 1 down
     }
 
@@ -223,6 +228,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 3f, 0.601f, 5f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 4.6871f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 1.3f, 0.275f, 2f, 0.6f, 5f };
         /// <summary>running</summary>
         public const float RunErr = 6f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -230,7 +237,6 @@ public static class ValorantGs
         // not modelled: movement error decay 0:1000 0.1:40 1.5:10
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.75s:4.5
-        // not modelled: ascender error 0:1.3 0.275:2 0.6:5
         // not modelled: recoil rates 12 up / 1 down
     }
 
@@ -265,6 +271,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 3f, 0.601f, 5f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 4.6871f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 1.3f, 0.275f, 2f, 0.6f, 5f };
         /// <summary>running</summary>
         public const float RunErr = 6f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -273,7 +281,6 @@ public static class ValorantGs
         public const float AirErr = 13f;
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.75s:4.5
-        // not modelled: ascender error 0:1.3 0.275:2 0.6:5
         // not modelled: recoil rates 12 up / 1 down
     }
 
@@ -318,6 +325,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 3f, 0.601f, 5f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 4.6871f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 1.3f, 0.275f, 2f, 0.6f, 5f };
         /// <summary>running</summary>
         public const float RunErr = 6f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -327,7 +336,6 @@ public static class ValorantGs
         // not modelled: movement error decay 0:1000 0.1:40 1.5:10
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.75s:4.5
-        // not modelled: ascender error 0:1.3 0.275:2 0.6:5
         // not modelled: recoil rates 12 up / 1 down
     }
 
@@ -358,6 +366,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 1f, 0.61f, 2f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 1.8209f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 0.75f, 0.275f, 1.5f, 0.61f, 3f };
         /// <summary>running</summary>
         public const float RunErr = 2f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -366,7 +376,6 @@ public static class ValorantGs
         public const float AirErr = 4f;
         // not modelled: movement error decay 0:10000 1:10
         // not modelled: landing 0s:0.7 0.225s:0
-        // not modelled: ascender error 0:0.75 0.275:1.5 0.61:3
     }
 
     /// <summary>Bucky (valorant.gs/weapons/bucky).</summary>
@@ -390,6 +399,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 1f, 0.61f, 2f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 1.8209f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 0.75f, 0.275f, 1.5f, 0.61f, 3f };
         /// <summary>running</summary>
         public const float RunErr = 2f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -398,7 +409,6 @@ public static class ValorantGs
         public const float AirErr = 4f;
         // not modelled: movement error decay 0:10000 1:10
         // not modelled: landing 0s:0.7 0.225s:0
-        // not modelled: ascender error 0:0.75 0.275:1.5 0.61:3
     }
 
     /// <summary>Frenzy (valorant.gs/weapons/frenzy).</summary>
@@ -428,10 +438,14 @@ public static class ValorantGs
         public const float CrouchRecoilMul = 0.85f;
         /// <summary>states.running.yaw</summary>
         public const float RunYawMul = 1.25f;
+        /// <summary>states.ascender.pitch / yaw</summary>
+        public const float RopeRecoilMul = 1.25f;
         /// <summary>walking keys (speed fraction, deg) after (0, 0)</summary>
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 0.8f, 0.62f, 2f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 1.7565f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 0.52f, 0.275f, 0.8f, 0.62f, 2f };
         /// <summary>running</summary>
         public const float RunErr = 2f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -439,12 +453,10 @@ public static class ValorantGs
         /// <summary>jumping</summary>
         public const float AirErr = 7f;
         // not modelled: jumping recoil pitch x1.25, yaw x1.25
-        // not modelled: ascender recoil pitch x1.25, yaw x1.25
         // not modelled: ladder recoil pitch x1.25, yaw x1.25
         // not modelled: movement error decay 0:10000 1:10
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.25s:0.8
-        // not modelled: ascender error 0:0.52 0.275:0.8 0.62:2
         // not modelled: recoil rates 12 up / 1 down
     }
 
@@ -473,6 +485,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 1.1f, 0.62f, 2.1f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 1.8971f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 0.55f, 0.275f, 0.84f, 0.62f, 2.1f };
         /// <summary>running</summary>
         public const float RunErr = 2.3f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -482,7 +496,6 @@ public static class ValorantGs
         // not modelled: movement error decay 0:10000 1:10
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.25s:1.3
-        // not modelled: ascender error 0:0.55 0.275:0.84 0.62:2.1
     }
 
     /// <summary>Bandit (valorant.gs/weapons/bandit).</summary>
@@ -510,6 +523,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 1.2f, 0.62f, 2.7f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 2.3957f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 0.6f, 0.275f, 0.92f, 0.62f, 2.3f };
         /// <summary>running</summary>
         public const float RunErr = 2.7f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -519,7 +534,6 @@ public static class ValorantGs
         // not modelled: movement error decay 0:10000 1:10
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.25s:1.6
-        // not modelled: ascender error 0:0.6 0.275:0.92 0.62:2.3
     }
 
     /// <summary>Ghost (valorant.gs/weapons/ghost).</summary>
@@ -547,6 +561,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 1.1f, 0.62f, 2.3f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 2.0565f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 0.6f, 0.275f, 0.92f, 0.62f, 2.3f };
         /// <summary>running</summary>
         public const float RunErr = 2.3f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -556,7 +572,6 @@ public static class ValorantGs
         // not modelled: movement error decay 0:10000 1:10
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.25s:1.6
-        // not modelled: ascender error 0:0.6 0.275:0.92 0.62:2.3
     }
 
     /// <summary>Sheriff (valorant.gs/weapons/sheriff).</summary>
@@ -584,6 +599,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 1.2f, 0.62f, 3f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 2.6348f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 0.78f, 0.275f, 1.2f, 0.62f, 3f };
         /// <summary>running</summary>
         public const float RunErr = 3f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -593,7 +610,6 @@ public static class ValorantGs
         // not modelled: movement error decay 0:10000 1:10
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.25s:1.8
-        // not modelled: ascender error 0:0.78 0.275:1.2 0.62:3
     }
 
     /// <summary>Shorty (valorant.gs/weapons/shorty).</summary>
@@ -615,6 +631,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 1f, 0.61f, 2f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 1.8209f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 0.75f, 0.275f, 1.5f, 0.61f, 3f };
         /// <summary>running</summary>
         public const float RunErr = 2f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -623,7 +641,6 @@ public static class ValorantGs
         public const float AirErr = 4f;
         // not modelled: movement error decay 0:10000 1:10
         // not modelled: landing 0s:0.7 0.225s:0
-        // not modelled: ascender error 0:0.75 0.275:1.5 0.61:3
     }
 
     /// <summary>Operator (valorant.gs/weapons/operator).</summary>
@@ -649,6 +666,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.15f, 10f, 0.62f, 15f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 14.2553f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 10f, 0.3f, 12f, 0.62f, 15f };
         /// <summary>running</summary>
         public const float RunErr = 15f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -656,7 +675,6 @@ public static class ValorantGs
         /// <summary>jumping</summary>
         public const float AirErr = 15f;
         // not modelled: landing 0s:0.7 0.225s:0
-        // not modelled: ascender error 0:10 0.3:12 0.62:15
     }
 
     /// <summary>Guardian (valorant.gs/weapons/guardian).</summary>
@@ -690,6 +708,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 3f, 0.601f, 5f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 4.6871f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 1.3f, 0.275f, 2f, 0.6f, 5f };
         /// <summary>running</summary>
         public const float RunErr = 6f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -698,7 +718,6 @@ public static class ValorantGs
         public const float AirErr = 13.5f;
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.75s:4.5
-        // not modelled: ascender error 0:1.3 0.275:2 0.6:5
         // not modelled: recoil rates 12 up / 1 down
     }
 
@@ -723,6 +742,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.3f, 10f, 0.62f, 15f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 13.9062f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 10f, 0.3f, 12f, 0.62f, 15f };
         /// <summary>running</summary>
         public const float RunErr = 15f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -730,7 +751,6 @@ public static class ValorantGs
         /// <summary>jumping</summary>
         public const float AirErr = 20f;
         // not modelled: landing 0s:0.7 0.225s:0
-        // not modelled: ascender error 0:10 0.3:12 0.62:15
     }
 
     /// <summary>Marshal (valorant.gs/weapons/marshal).</summary>
@@ -756,6 +776,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.3f, 10f, 0.62f, 15f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 13.9062f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 10f, 0.3f, 12f, 0.62f, 15f };
         /// <summary>running</summary>
         public const float RunErr = 15f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -763,7 +785,6 @@ public static class ValorantGs
         /// <summary>jumping</summary>
         public const float AirErr = 20f;
         // not modelled: landing 0s:0.7 0.225s:0
-        // not modelled: ascender error 0:10 0.3:12 0.62:15
     }
 
     /// <summary>Spectre (valorant.gs/weapons/spectre).</summary>
@@ -801,6 +822,8 @@ public static class ValorantGs
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 1f, 0.62f, 2.5f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 2.1957f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 0.65f, 0.275f, 1f, 0.62f, 2.5f };
         /// <summary>running</summary>
         public const float RunErr = 2.5f;
         /// <summary>crouching (crouch-walk speed)</summary>
@@ -810,7 +833,6 @@ public static class ValorantGs
         // not modelled: movement error decay 2.25:100 4.5:3
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.25s:1.8
-        // not modelled: ascender error 0:0.65 0.275:1 0.62:2.5
         // not modelled: recoil rates 12 up / 1 down
     }
 
@@ -845,21 +867,23 @@ public static class ValorantGs
         public const float RunPitchMul = 1.25f;
         /// <summary>states.running.yaw</summary>
         public const float RunYawMul = 1.25f;
+        /// <summary>states.ascender.pitch / yaw</summary>
+        public const float RopeRecoilMul = 1.25f;
         /// <summary>walking keys (speed fraction, deg) after (0, 0)</summary>
         public static readonly float[] WalkErrKeys = new[] { 0.275f, 1f, 0.62f, 2.5f };
         /// <summary>walking curve at 0.55 of the run speed</summary>
         public const float WalkErr = 2.1957f;
+        /// <summary>on a rope: keys (speed fraction, deg) from 0</summary>
+        public static readonly float[] RopeErrKeys = new[] { 0f, 0.65f, 0.275f, 1f, 0.62f, 2.5f };
         /// <summary>running</summary>
         public const float RunErr = 2.5f;
         /// <summary>crouching (crouch-walk speed)</summary>
         public const float CrouchWalkErr = 0.15f;
         // not modelled: jumping recoil pitch x1.25, yaw x1.25
-        // not modelled: ascender recoil pitch x1.25, yaw x1.25
         // not modelled: ladder recoil pitch x1.25, yaw x1.25
         // not modelled: movement error decay 2.25:100 4.5:3
         // not modelled: landing 0s:0.7 0.225s:0
         // not modelled: tagging 0s:0 0.25s:1.8
-        // not modelled: ascender error 0:0.65 0.275:1 0.62:2.5
         // not modelled: recoil rates 12 up / 1 down
     }
 }
