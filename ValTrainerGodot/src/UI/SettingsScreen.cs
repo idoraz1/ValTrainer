@@ -500,7 +500,9 @@ public partial class SettingsScreen : ScreenBase
         v.AddChild(new SectionLabel { Text = "DISPLAY", K = k });
         v.AddChild(Selector("Display mode",
             () => St.WindowModeOverride < 0 ? L.F($"Valorant ({L.T(WindowModes[Math.Clamp(App.Valorant.WindowMode, 0, 2)])})") : WindowModes[St.WindowModeOverride],
-            d => { St.WindowModeOverride = Wrap(St.WindowModeOverride + d, -1, 2); App.ApplyDisplay(); }));
+            d => { St.WindowModeOverride = Wrap(St.WindowModeOverride + d, -1, 2); App.ApplyDisplay(); },
+            // screen sharing often shows one frozen picture of an exclusive fullscreen window (reported on Discord)
+            note: () => App.WindowMode == 0 ? L.N("Screen sharing freezes or lags? Use Windowed Fullscreen") : null));
         // resolution (suggested on Discord): VALORANT's, then the common ones that fit the monitor (4:3 / 16:10 / stretched ones too)
         v.AddChild(Selector("Resolution",
             () => St.ResolutionOverride is not { } ro ? L.F($"Valorant ({ResName(new Vector2I(App.Valorant.ResX, App.Valorant.ResY))})")

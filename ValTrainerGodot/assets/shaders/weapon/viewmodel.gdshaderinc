@@ -27,6 +27,11 @@ uniform float detail_scale = 90.0;
 uniform float rim : hint_range(0.0, 1.0) = 0.0;         // subtle back-light rim for readability
 uniform vec4 emission_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 uniform float emission_energy = 0.0;
+// Low quality has no sky reflections (they cost every pixel on the screen). Metal and black plastic are mostly visible by
+// them, so there the gun looks up a tiny blurred sky itself (WorldLighting.GunSky). Off (0) everywhere else.
+uniform float sky_refl = 0.0;
+uniform float sky_turn = 0.0;            // the sky's rotation, in turns
+uniform sampler2D sky_tex : filter_linear_mipmap, repeat_enable, hint_default_black;
 uniform float vm_focal = 1.428;          // 1 / tan(viewmodel_vfov / 2)
 uniform float vm_depth = 0.01;           // fraction of the depth range the viewmodel may use
 uniform float flash = 0.0;               // muzzle-flash light boost (0..1), adds warm fill to the front
@@ -764,9 +769,10 @@ void fragment() {
 	float m = mrs.x;
 	float sp = mrs.z;
 #ifdef SKIN_LITE
-	// Low has no sky reflections: less metal and a lighter base, or metallic finishes go black
-	col = col * mix(1.0, 1.35, m) + vec3(0.015);
-	m *= 0.6;
+	// No sky at all to reflect: less metal and a lighter base, or metallic finishes go black
+	float flat_k = 1.0 - sky_refl;
+	col = col * mix(1.0, 1.35, m * flat_k) + vec3(0.015) * flat_k;
+	m *= mix(1.0, 0.6, flat_k);
 #endif
 	if (counter_on > 0.5 && gun_nrm.x * counter_side > 0.5) {
 		// Kill counter: a small dark display with two 7-segment glyphs (unlit segments faintly visible) in the glow colour
@@ -815,5 +821,15 @@ void fragment() {
 	vec3 e = emission_color.rgb * emission_energy + glow;
 	e += col * rim * pow(1.0 - ndv, 3.0) * 0.6;
 	e += col * vec3(1.0, 0.62, 0.3) * flash * 0.8 * (0.35 + 0.65 * ndv);
+	if (sky_refl > 0.5) {
+		vec3 rd = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
+		vec2 suv = vec2(atan(rd.x, -rd.z) / TAU + sky_turn, acos(clamp(rd.y, -1.0, 1.0)) / PI);
+		// how much of it a surface this rough returns at this angle (Karis' fit of the split-sum BRDF)
+		vec3 f0 = mix(vec3(0.16 * sp * sp), col, m);
+		vec4 k = r * vec4(-1.0, -0.0275, -0.572, 0.022) + vec4(1.0, 0.0425, 1.04, -0.04);
+		float a4 = min(k.x * k.x, exp2(-9.28 * ndv)) * k.x + k.y;
+		// 0.55: measured against High in the same spot (its reflections are dimmed by ambient occlusion)
+		e += 0.55 * textureLod(sky_tex, suv, 1.0 + 6.0 * r).rgb * (f0 * (k.z - 1.04 * a4) + k.w + 1.04 * a4);
+	}
 	EMISSION = e;
 }

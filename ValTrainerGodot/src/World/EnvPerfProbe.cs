@@ -16,7 +16,8 @@ public partial class EnvPerfProbe : Node
     public float[]? Cam;
     public float Far = 400f;
     double t, gpu, cpu, age;
-    int frames;
+    int frames, gunSkyMats;
+    bool gunSkyOff;
     Camera3D? cam;
     readonly List<FlashOrb> orbs = new();
     readonly List<Vector3> orbHome = new();
@@ -52,6 +53,17 @@ public partial class EnvPerfProbe : Node
         double proc = Performance.GetMonitor(Performance.Monitor.TimeProcess) * 1000, phys = Performance.GetMonitor(Performance.Monitor.TimePhysicsProcess) * 1000;
         GD.Print($"[env] q={Quality} fps={frames / t:0} gpu={gpu / frames:0.00}ms cpu={cpu / frames:0.00}ms process={proc:0.00}ms physics={phys:0.00}ms draws={draws} prims={prims} res={size.X}x{size.Y}");
         t = 0; gpu = 0; cpu = 0; frames = 0;
+        if (EnvDev.Has("gunskyab") && WorldLighting.GunSky != null)
+        {
+            // The gun's own sky reflection (Low) off and on every 2 s in one run.
+            gunSkyOff = !gunSkyOff;
+            foreach (var n in GetTree().Root.FindChildren("*", "MeshInstance3D", true, false))
+                if (n is MeshInstance3D { Mesh: not null } mi)
+                    for (int i = 0; i < mi.GetSurfaceOverrideMaterialCount(); i++)
+                        if (mi.GetSurfaceOverrideMaterial(i) is ShaderMaterial m && m.GetShaderParameter("sky_tex").Obj != null) { m.SetShaderParameter("sky_refl", gunSkyOff ? 0f : 1f); gunSkyMats++; }
+            GD.Print($"[gunskyab] next: {(gunSkyOff ? "off" : "on")} ({gunSkyMats} materials)");
+            gunSkyMats = 0;
+        }
         if (EnvDev.Has("gradeab") && GetParent().GetNodeOrNull<WorldEnvironment>("Env")?.Environment is { } env)
         {
             // Film look off and on every 2 s in one run: its cost without the noise between two runs.

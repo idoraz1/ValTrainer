@@ -76,6 +76,8 @@ public static class WorldLighting
             env.ReflectedLightSource = Godot.Environment.ReflectionSource.Disabled;
         }
 
+        GunSky = q == 0 && !th.Plain && !EnvDev.Has("nogunsky") ? new(SmallSky(th), -yaw / Mathf.Tau) : null;
+
         // The sun sits where the panorama's sun is, after the sky rotation. A plain room's light comes from almost straight
         // above: the high walls would otherwise throw a long shadow edge across the floor.
         var sunDir = th.Plain ? new Vector3(0.1f, 1f, 0.14f).Normalized() : th.SunDir ?? (new Basis(Vector3.Up, yaw).Inverse() * Hdris.Sun(th.Hdri)).Normalized();
@@ -86,8 +88,9 @@ public static class WorldLighting
             LightEnergy = th.SunEnergy,
             LightAngularDistance = 0f,       // no PCSS: plain PCF soft shadows
             ShadowEnabled = true,
-            ShadowBias = 0.03f,
-            ShadowNormalBias = 1.1f,
+            // Low and Medium: a coarser shadow picture needs more distance, or sunlit floors shadow themselves in thin stripes
+            ShadowBias = q >= 2 ? 0.03f : 0.1f,
+            ShadowNormalBias = q >= 2 ? 1.1f : 2.2f,
             ShadowBlur = 1f,
             DirectionalShadowBlendSplits = q >= 2,
             DirectionalShadowFadeStart = 0.85f,
@@ -97,6 +100,9 @@ public static class WorldLighting
 
         ApplyQuality(env, sun, q, bounds, th);
         if (EnvDev.Has("noshadow")) sun.ShadowEnabled = false;
+        sun.ShadowNormalBias = EnvDev.Num("nbias") ?? sun.ShadowNormalBias;
+        sun.ShadowBias = EnvDev.Num("sbias") ?? sun.ShadowBias;
+        sun.DirectionalShadowSplit1 = EnvDev.Num("split") ?? sun.DirectionalShadowSplit1;
         if (EnvDev.Has("noglow")) env.GlowEnabled = false;
         if (EnvDev.Has("nofog")) env.FogEnabled = false;
         if (EnvDev.Has("noadj")) env.AdjustmentEnabled = false;
@@ -130,14 +136,71 @@ public static class WorldLighting
         root.TreeEntered += () => ApplyViewport(root.GetViewport(), q);
     }
 
+    /// <summary>Low quality: the sky the gun reflects, as the world built last has it (its texture and rotation in turns).
+    /// Null = the world has real reflections, or no sky.</summary>
+    public static (Texture2D Tex, float Turn)? GunSky { get; private set; }
+
+    static readonly Dictionary<string, Texture2D> smallSkies = new();
+
+    /// <summary>The sky as sky.gdshader draws it (without the sun), shrunk to 128 x 64 with mipmaps: rougher surfaces read
+    /// smaller ones. Built once per sky, only on Low.</summary>
+    static Texture2D SmallSky(Theme th)
+    {
+        string key = SkyKey(th);
+        if (smallSkies.TryGetValue(key, out var done)) return done;
+        const int W = 128, H = 64;
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var img = GD.Load<Texture2D>($"res://assets/hdri/{th.Hdri}.hdr").GetImage();
+        if (img.IsCompressed()) img.Decompress();
+        img.Convert(Image.Format.Rgbf);
+        int w = img.GetWidth(), h = img.GetHeight(), bx = w / W, by = h / H;
+        var src = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, float>(img.GetData());
+        var o = new float[W * H * 3];
+        Vector3 tint = Lin(th.SkyTint) * th.SkyEnergy, ground = Lin(th.Ground);
+        for (int y = 0; y < H; y++)
+        {
+            float up = Mathf.Cos((y + 0.5f) / H * Mathf.Pi), g = Mathf.SmoothStep(0f, 1f, Mathf.Clamp(-up / 0.1f, 0f, 1f));
+            for (int x = 0; x < W; x++)
+            {
+                var sum = Vector3.Zero; int n = 0;
+                if (g < 1f)
+                    for (int j = 0; j < by; j += 2)
+                        for (int i = 0; i < bx; i += 2, n++)
+                        {
+                            int at = ((y * by + j) * w + x * bx + i) * 3;
+                            var c = new Vector3(src[at], src[at + 1], src[at + 2]);
+                            sum += c * Mathf.Min(1f, ClampLum / Mathf.Max(Luma(c), 1e-4f)); // the sun's hot spot
+                        }
+                var s = n > 0 ? sum / n : Vector3.Zero;
+                float l = Luma(s);
+                s = (new Vector3(l, l, l).Lerp(s, th.SkySaturation)).Max(Vector3.Zero) * tint;
+                s = s.Lerp(ground, g);
+                int p = (y * W + x) * 3;
+                o[p] = s.X; o[p + 1] = s.Y; o[p + 2] = s.Z;
+            }
+        }
+        var small = Image.CreateFromData(W, H, false, Image.Format.Rgbf, System.Runtime.InteropServices.MemoryMarshal.AsBytes(o.AsSpan()).ToArray());
+        small.Convert(Image.Format.Rgbh);
+        small.GenerateMipmaps();
+        smallSkies[key] = ImageTexture.CreateFromImage(small);
+        if (Core.CmdLine.Dev) GD.Print($"[gun sky] {th.Hdri}: {clock.ElapsedMilliseconds} ms");
+        return smallSkies[key];
+
+        static Vector3 Lin(Color c) { c = c.SrgbToLinear(); return new(c.R, c.G, c.B); }
+        static float Luma(Vector3 c) => c.X * 0.2126f + c.Y * 0.7152f + c.Z * 0.0722f;
+    }
+
+    const float ClampLum = 4.5f;
+    static string SkyKey(Theme th) => $"{th.Hdri}|{th.SkyTint}|{th.SkySaturation}|{th.SkyEnergy}|{th.Ground}|{th.SunDisc}";
+
     static ShaderMaterial SkyMaterial(Theme th)
     {
-        string key = $"{th.Hdri}|{th.SkyTint}|{th.SkySaturation}|{th.SkyEnergy}|{th.Ground}|{th.SunDisc}";
+        string key = SkyKey(th);
         if (skyCache.TryGetValue(key, out var m)) return m;
         m = new ShaderMaterial { Shader = SurfaceLib.SkyShader };
         m.SetShaderParameter("panorama", GD.Load<Texture2D>($"res://assets/hdri/{th.Hdri}.hdr"));
         m.SetShaderParameter("exposure", th.SkyEnergy);
-        m.SetShaderParameter("clamp_lum", 4.5f);
+        m.SetShaderParameter("clamp_lum", ClampLum);
         m.SetShaderParameter("saturation", th.SkySaturation);
         m.SetShaderParameter("tint", th.SkyTint);
         m.SetShaderParameter("ground_color", th.Ground);

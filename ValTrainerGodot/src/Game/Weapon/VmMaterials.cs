@@ -53,9 +53,19 @@ public sealed class VmMaterials
     /// <summary>The gun's skin; null = factory. Ignored for <see cref="Gold"/>.</summary>
     public GunSkin? Skin;
     /// <summary>Low quality: the cheaper skin shader (one noise octave, no sparkle or animation).</summary>
-    public bool Lite = (Main.I?.Settings?.Quality ?? 1) <= 0;
+    public bool Lite = LowQuality;
+    public static bool LowQuality => World.EnvDev.Quality(Main.I?.Settings?.Quality ?? 1) <= 0;
     /// <summary>Fraction of the depth range the viewmodel may use (1 = normal depth: the skin picker's preview).</summary>
     public float Depth = 0.01f;
+    /// <summary>In the hands on Low quality: the gun reflects a small copy of the sky itself (see sky_refl in
+    /// viewmodel.gdshaderinc). The skin picker's preview (<see cref="Depth"/> 1) has its own sky.</summary>
+    void ReflectSky(ShaderMaterial m)
+    {
+        if (Depth >= 1f || World.WorldLighting.GunSky is not { } sky) return;
+        m.SetShaderParameter("sky_refl", 1f);
+        m.SetShaderParameter("sky_tex", sky.Tex);
+        m.SetShaderParameter("sky_turn", sky.Turn);
+    }
     readonly List<ShaderMaterial> lit = new();
     readonly List<ShaderMaterial> all = new();
     /// <summary>Skin-shader materials whose look has level effects (<see cref="NeedsDynamics"/>): the only ones that get
@@ -78,6 +88,7 @@ public sealed class VmMaterials
         m.SetShaderParameter("detail_scale", detailScale);
         m.SetShaderParameter("rim", rim);
         m.SetShaderParameter("vm_focal", focal);
+        ReflectSky(m);
         if (Depth != 0.01f) m.SetShaderParameter("vm_depth", Depth);
         lit.Add(m); all.Add(m);
         return m;
@@ -102,6 +113,7 @@ public sealed class VmMaterials
         m.SetShaderParameter("rim", rim);
         m.SetShaderParameter("anim", Lite ? 0f : anim);
         m.SetShaderParameter("vm_focal", focal);
+        ReflectSky(m);
         if (Depth != 0.01f) m.SetShaderParameter("vm_depth", Depth);
         if (react > 0f || killGlow > 0f)
         {
@@ -133,6 +145,7 @@ public sealed class VmMaterials
         var b = skin.B ?? a;
         var c = skin.C ?? b;
         var d = skin.D ?? c;
+        ReflectSky(m);
         m.SetShaderParameter("skin_pattern", (int)skin.Pattern);
         m.SetShaderParameter("col_a", a.Color);
         m.SetShaderParameter("col_b", b.Color);

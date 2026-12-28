@@ -12,7 +12,8 @@ namespace ValTrainer.World;
 /// <c>--roomtheme key</c> builds the training rooms with that theme even if it is locked (<see cref="RoomThemes"/>),
 /// <c>--envtweak a,b</c> toggles for profiling / inspection: noshadow, hardshadow, noglow, nofog, noaerial, noadj, noaa,
 /// msaa2, smaa, noaniso, mipbias, nosky, noreflect, ambcolor, aces, filmic, flat (untextured), fulllite, nodecor,
-/// nobots, nossao, nosdfgi, sdfgilow, novfog, shafts, nossr, nograde (maps without their film look), boxes (a modelled map as its collision boxes), gradeab (with --envperf: film look off / on every 2 s), flashtest (needs --envcam).
+/// nobots, nossao, nosdfgi, sdfgilow, novfog, shafts, nossr, nograde (maps without their film look), boxes (a modelled map as its collision boxes), gradeab / gunskyab (with --envperf: film look / the gun's sky off and on every 2 s), flashtest (needs --envcam),
+/// nogunsky (Low: the gun without its own sky reflection), nbias=N / sbias=N / split=N (the sun's shadow normal bias, bias and first split).
 /// </summary>
 public static class EnvDev
 {
@@ -58,4 +59,11 @@ public static class EnvDev
     public static float? Scale { get { Read(); return scale; } }
     public static string? RoomTheme { get { Read(); return roomTheme; } }
     public static bool Has(string tweak) { Read(); return tweaks.Contains(tweak); }
+    /// <summary>The number of a <c>name=N</c> tweak; null = not given.</summary>
+    public static float? Num(string name)
+    {
+        Read();
+        var t = tweaks.FirstOrDefault(x => x.StartsWith(name + "=", StringComparison.Ordinal));
+        return t != null && float.TryParse(t[(name.Length + 1)..], NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : null;
+    }
 }

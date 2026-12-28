@@ -696,7 +696,7 @@ public partial class Viewmodel : Node3D
     public void Reskin()
     {
         var skin = ResolveSkin();
-        bool lite = (Main.I?.Settings?.Quality ?? 1) <= 0;
+        bool lite = VmMaterials.LowQuality;
         flourish = ResolveFlourish();
         // a modelled skin on or off (or another one): a different gun model, so rebuild the whole viewmodel
         if (gun != null && IsInstanceValid(gun) && !look.Gold && ModelFor(actual, skin) != modelName && VmMaterials.DevModelName == null) { Rebuild(actual); return; }

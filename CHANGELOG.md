@@ -22,6 +22,11 @@ or patch change. Add every change under **Unreleased**; `tools\version.ps1` turn
 - Deathmatch on Bind is now played on the site, Hall, Elbow, Garden and B Long instead of only Hookah and B Short, so it is more than twice as big, with 4 bots instead of 2.
 - You jump higher: 1.12 m instead of 0.90 m, so the 1 m steps and boxes on the maps take one normal jump. A jump still lasts 0.71 s, as in VALORANT. Riot does not publish the height, so this one is an estimate.
 
+### Fixed
+- Low graphics: guns are no longer almost black in the shade. They catch the light of the sky, close to how they look on High, and it costs no measurable FPS.
+- Low and Medium graphics: sunlit floors no longer show thin dotted stripes.
+- Screen sharing (reported on Discord): Settings → Display mode now says what to do when your stream freezes or lags: use Windowed Fullscreen. 4:3 stretched works there too.
+
 ## [1.29.0] - 2026-12-26
 
 ### Added
